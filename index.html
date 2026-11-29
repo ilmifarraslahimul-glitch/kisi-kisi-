@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q3T7G5C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4338ca" />
@@ -185,7 +191,7 @@
       animation: fadeUpSoft 0.28s 0.48s var(--ease) both;
     }
 
-    /* ================= ICE BEAR ANIMATIONS (DARI ice bears.html) ================= */
+    /* ================= ICE BEAR ANIMATIONS ================= */
     .ice-bear-svg {
       display: block;
       overflow: visible;
@@ -695,7 +701,7 @@
     /* ================= SUBJECT GRID & CARDS ================= */
     .subject-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 20px;
     }
 
@@ -915,7 +921,7 @@
       line-height: 1.75;
     }
 
-    /* Math & Visual helpers dari mtk tl.html & sas ski.html */
+    /* Math, Data Table (Ekonomi), Arabic RTL (B. Arab), Visual SVG helpers */
     .math {
       font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
       font-size: 1.06em;
@@ -980,6 +986,53 @@
       margin: 10px 0;
       line-height: 1.85;
       color: var(--text);
+    }
+
+    .data-table {
+      width: 100%;
+      max-width: 420px;
+      border-collapse: collapse;
+      margin: 10px 0 4px;
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .data-table th, .data-table td {
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      text-align: center;
+    }
+
+    .data-table th {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+
+    .arab {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+      font-size: 1.38rem;
+      line-height: 2.1;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0;
+    }
+
+    .arab-inline {
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      font-size: 1.18rem;
+      font-weight: 600;
     }
 
     /* Visual Box agar SVG tetap jelas di Light maupun Dark Mode */
@@ -1912,7 +1965,7 @@
         if (/^b\.$/i.test(word)) return "B.";
         if (/^[a-z]\.[a-z]+$/i.test(word)) {
           const parts = word.split(".");
-          return parts[0].toUpperCase() + "." + parts[1].charAt(0).toUpperCase() + parts[1].slice(1).toLowerCase();
+          return parts[0].toUpperCase() + ". " + parts[1].charAt(0).toUpperCase() + parts[1].slice(1).toLowerCase();
         }
         return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
       }).join(" ");
@@ -2146,7 +2199,7 @@
     })();
 
     /* ============================================================
-       3. BANK SOAL TERINTEGRASI (ASLI DARI mtk tl.html & sas ski.html)
+       3. BANK SOAL TERINTEGRASI (ASLI DARI 4 FILE)
     ============================================================ */
     const MTK_TL_QUESTIONS = [
       {
@@ -2926,7 +2979,7 @@
           "Keempat teori tersebut pada hakikatnya saling melengkapi karena masuknya Islam ke Nusantara berlangsung melalui jalur perdagangan internasional yang beragam."
         ],
         answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.<br/>2) BENAR.<br/>3) BENAR.<br/>4) SALAH (Teori Cina merujuk pada peran perantau/komunitas muslim Tionghoa sejak abad ke-9–15 dan Wali Sanga keturunan Tionghoa, bukan penaklukan militer abad ke-19).<br/>5) BENAR."
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (Teori Cina merujuk pada peran perantau/komunitas muslim Tionghoa sejak abad ke-9–15 dan Wali Sanga keturunan Tionghoa, bukan penaklukan militer abad ke-19).\n5) BENAR."
       },
       {
         no: 32, type: "PGK_BS", cog: "C4 (Lv.3)", topic: "Saluran dan Proses Penyebaran Islam",
@@ -2940,7 +2993,7 @@
           "Saluran kesenian memanfaatkan media lokal seperti wayang, gamelan, dan hikayat untuk menyampaikan ajaran Islam."
         ],
         answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.<br/>2) BENAR.<br/>3) BENAR.<br/>4) SALAH (saluran politik berfungsi memberi perlindungan, fasilitas dakwah, dan keteladanan penguasa, bukan pemaksaan dengan ancaman mati).<br/>5) BENAR."
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (saluran politik berfungsi memberi perlindungan, fasilitas dakwah, dan keteladanan penguasa, bukan pemaksaan dengan ancaman mati).\n5) BENAR."
       },
       {
         no: 33, type: "PGK_BS", cog: "C4 (Lv.3)", topic: "Perkembangan, Kemunduran & Warisan Kerajaan Islam",
@@ -2954,7 +3007,7 @@
           "Pengalaman kemunduran akibat perpecahan internal mengajarkan pentingnya persatuan nasional dalam menjaga stabilitas pemerintahan Indonesia saat ini."
         ],
         answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.<br/>2) BENAR.<br/>3) BENAR.<br/>4) SALAH (banyak masjid agung, keraton, dan naskah kuno yang tetap lestari hingga kini).<br/>5) BENAR."
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (banyak masjid agung, keraton, dan naskah kuno yang tetap lestari hingga kini).\n5) BENAR."
       },
       {
         no: 34, type: "PGK_BS", cog: "C4 (Lv.3)", topic: "Kerajaan Islam di Sulawesi (Gowa-Tallo, Bone, Buton)",
@@ -2968,7 +3021,7 @@
           "Pelabuhan Somba Opu di Gowa-Tallo pernah menjadi salah satu bandar perdagangan maritim terbesar di Indonesia bagian timur."
         ],
         answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.<br/>2) BENAR.<br/>3) BENAR.<br/>4) SALAH (Arung Palakka dari Bone terlibat langsung dalam konflik politik melawan Gowa-Tallo dan bersekutu dengan VOC hingga Perjanjian Bongaya 1667).<br/>5) BENAR."
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (Arung Palakka dari Bone terlibat langsung dalam konflik politik melawan Gowa-Tallo dan bersekutu dengan VOC hingga Perjanjian Bongaya 1667).\n5) BENAR."
       },
       {
         no: 35, type: "PGK_BS", cog: "C4 (Lv.3)", topic: "Peranan Kerajaan Islam & Kemerdekaan Indonesia",
@@ -2982,7 +3035,7 @@
           "Kerajaan-kerajaan Islam di Nusantara mendukung penuh penjajahan Belanda agar Indonesia tidak merdeka."
         ],
         answer: ["B", "B", "B", "B", "S"],
-        bahas: "1) BENAR.<br/>2) BENAR.<br/>3) BENAR.<br/>4) BENAR.<br/>5) SALAH (kerajaan-kerajaan Islam justru menjadi pelopor perlawanan terhadap kolonialisme Portugis dan Belanda)."
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) BENAR.\n5) SALAH (kerajaan-kerajaan Islam justru menjadi pelopor perlawanan terhadap kolonialisme Portugis dan Belanda)."
       },
       {
         no: 36, type: "PGK_CHECK", cog: "C4 (Lv.3)", topic: "Kerajaan Islam Awal (Pasai, Malaka, Demak, Aceh)",
@@ -3056,6 +3109,926 @@
       }
     ];
 
+    const EKONOMI_QUESTIONS = [
+      {
+        no: 1, type: "PG", cog: "C2 (L1)", topic: "Konsep Pertumbuhan & Pembangunan Ekonomi",
+        narasi: "Suatu negara dapat mengalami kenaikan Produk Domestik Bruto (PDB) riil setiap tahun, namun di sisi lain tingkat kemiskinan, pengangguran, dan kesenjangan sosial belum tentu membaik secara otomatis.",
+        question: "Berdasarkan pernyataan tersebut, perbedaan mendasar antara pertumbuhan ekonomi dan pembangunan ekonomi adalah...",
+        options: [
+          "Pertumbuhan ekonomi hanya mengukur kenaikan output/PDB secara kuantitatif, sedangkan pembangunan ekonomi mencakup perubahan struktur ekonomi, pemerataan, dan peningkatan kualitas hidup masyarakat.",
+          "Pertumbuhan ekonomi selalu menurunkan kesenjangan sosial, sedangkan pembangunan ekonomi hanya menaikkan PDB.",
+          "Pertumbuhan ekonomi terjadi di negara berkembang, sedangkan pembangunan ekonomi hanya terjadi di negara maju.",
+          "Pembangunan ekonomi tidak memerlukan kenaikan PDB sama sekali.",
+          "Pertumbuhan ekonomi berfokus pada pendidikan, sedangkan pembangunan ekonomi hanya pada ekspor barang."
+        ],
+        answer: 0,
+        bahas: "Pertumbuhan ekonomi bersifat kuantitatif (kenaikan PDB riil dari tahun ke tahun), sedangkan pembangunan ekonomi bersifat kuantitatif sekaligus kualitatif (mencakup perbaikan struktur ekonomi, pemerataan pendapatan, dan kualitas hidup)."
+      },
+      {
+        no: 2, type: "PG", cog: "C3 (L2)", topic: "Menghitung Laju Pertumbuhan Ekonomi",
+        narasi: `Perhatikan data PDB riil Negara Sejahtera selama dua tahun berikut:<table class="data-table"><thead><tr><th>Tahun</th><th>PDB Riil (Triliun Rp)</th></tr></thead><tbody><tr><td>2024</td><td>1.200</td></tr><tr><td>2025</td><td>1.290</td></tr></tbody></table>`,
+        question: "Besar laju pertumbuhan ekonomi Negara Sejahtera pada tahun 2025 adalah...",
+        options: ["6,5%", "7,0%", "7,5%", "8,0%", "9,0%"],
+        answer: 2,
+        bahas: "Laju Pertumbuhan = [(PDB₂₀₂₅ - PDB₂₀₂₄) / PDB₂₀₂₄] × 100%\n= [(1.290 - 1.200) / 1.200] × 100% = (90 / 1.200) × 100% = 7,5%."
+      },
+      {
+        no: 3, type: "PG", cog: "C4 (L3)", topic: "Analisis Persentase Laju Pertumbuhan Ekonomi",
+        narasi: `Diketahui data PDB riil Negara Makmur: Tahun 2023 sebesar Rp2.000 triliun, Tahun 2024 sebesar Rp2.100 triliun, dan Tahun 2025 sebesar Rp2.268 triliun.`,
+        question: "Analisis yang paling tepat mengenai persentase laju pertumbuhan ekonomi Negara Makmur pada tahun 2025 dibandingkan tahun 2024 adalah...",
+        options: [
+          "Laju pertumbuhan tahun 2025 melambat dari 6% menjadi 5%.",
+          "Laju pertumbuhan tahun 2025 meningkat (mengalami akselerasi) dari 5% pada 2024 menjadi 8% pada 2025.",
+          "Laju pertumbuhan tahun 2025 tetap stabil sebesar 5%.",
+          "Negara Makmur mengalami resesi ekonomi pada tahun 2025.",
+          "Laju pertumbuhan tahun 2025 sebesar 13,4%."
+        ],
+        answer: 1,
+        bahas: "• Laju 2024 = (2.100 - 2.000) / 2.000 × 100% = 5%.\n• Laju 2025 = (2.268 - 2.100) / 2.100 × 100% = 168 / 2.100 × 100% = 8%.\nJadi laju pertumbuhan meningkat dari 5% menjadi 8%."
+      },
+      {
+        no: 4, type: "PG", cog: "C4 (L3)", topic: "Teori Pembangunan Ekonomi W.W. Rostow",
+        narasi: "Sebuah negara berkembang mulai mengalami lonjakan investasi produktif hingga melampaui 10% dari pendapatan nasionalnya. Sektor industri manufaktur menjadi motor penggerak utama, disertai pembaruan sistem politik, hukum, dan kelembagaan yang mendukung modernisasi ekonomi secara mandiri.",
+        question: "Berdasarkan teori pertumbuhan ekonomi W.W. Rostow, kondisi negara tersebut berada pada tahap...",
+        options: [
+          "Masyarakat Tradisional (Traditional Society)",
+          "Prasyarat Lepas Landas (Preconditions for Take-off)",
+          "Lepas Landas (Take-off)",
+          "Menuju Kematangan (Drive to Maturity)",
+          "Konsumsi Tinggi (Age of High Mass Consumption)"
+        ],
+        answer: 2,
+        bahas: "Ciri khas tahap Lepas Landas (Take-off) menurut W.W. Rostow adalah meningkatnya investasi produktif > 10% dari pendapatan nasional, munculnya sektor industri utama, dan dukungan kerangka politik/sosial yang memacu pertumbuhan mandiri."
+      },
+      {
+        no: 5, type: "PGK_BS", cog: "C4 (L3)", topic: "Teori Schumpeter & Teori Ketergantungan",
+        narasi: "Dalam kajian pembangunan ekonomi, Teori Schumpeter menyoroti peran kewirausahaan, sedangkan Teori Ketergantungan (Dependency Theory) menyoroti relasi ekonomi antara negara maju dan negara berkembang.",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan-pernyataan berikut terkait Teori Schumpeter dan Teori Ketergantungan!",
+        statements: [
+          "Menurut Joseph Schumpeter, motor penggerak utama pertumbuhan ekonomi adalah inovasi yang dilakukan oleh para wirausahawan (entrepreneur).",
+          "Teori Ketergantungan menyatakan bahwa keterbelakangan negara berkembang disebabkan oleh struktur ekonomi global yang timpang dan ketergantungan pada negara maju (pusat/inti).",
+          "Menurut Schumpeter, pertumbuhan ekonomi hanya ditentukan oleh jumlah tenaga kerja dan luas tanah tanpa peran inovasi teknologi.",
+          "Teori Ketergantungan mendorong negara berkembang membangun kemandirian industri nasional agar tidak terus mengekspor bahan mentah bernilai rendah.",
+          "Menurut Schumpeter, kondisi stasioner terjadi ketika inovasi baru terus bermunculan tanpa henti."
+        ],
+        answer: ["B", "B", "S", "B", "S"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) SALAH (Schumpeter justru menekankan inovasi dan kewirausahaan).\n4) BENAR.\n5) SALAH (kondisi stasioner terjadi ketika tidak ada lagi inovasi baru)."
+      },
+      {
+        no: 6, type: "PG", cog: "C5 (L3)", topic: "Strategi Pembangunan Daerah Terpencil",
+        narasi: "Sebuah wilayah kepulauan terpencil memiliki potensi hasil perikanan dan perkebunan yang melimpah. Namun, ekonomi masyarakatnya tetap stagnan karena jalan penghubung rusak parah, pasokan listrik terbatas, tidak ada fasilitas penyimpanan dingin (cold storage), serta akses jaringan internet sangat minim.",
+        question: "Langkah strategis paling tepat untuk memecahkan permasalahan pertumbuhan ekonomi di wilayah tersebut adalah...",
+        options: [
+          "Memindahkan seluruh penduduk pulau tersebut ke ibu kota negara.",
+          "Membangun infrastruktur konektivitas (jalan, pelabuhan, listrik, internet), menyediakan fasilitas pengolahan pascapanen (cold storage), serta pendampingan UMKM lokal.",
+          "Melarang nelayan dan petani menjual hasil bumi ke luar pulau.",
+          "Membagikan bantuan konsumtif setiap bulan tanpa memperbaiki infrastruktur.",
+          "Menutup wilayah tersebut dari perdagangan antarpulau."
+        ],
+        answer: 1,
+        bahas: "Pembangunan infrastruktur dasar (konektivitas fisik & digital) dan fasilitas nilai tambah (cold storage) akan menurunkan biaya logistik, menjaga mutu hasil alam, dan membuka akses pasar bagi masyarakat daerah terpencil."
+      },
+      {
+        no: 7, type: "PG", cog: "C4 (L3)", topic: "Hambatan Pembangunan Ekonomi Indonesia",
+        narasi: "Meskipun Indonesia memiliki sumber daya alam yang kaya dan bonus demografi, perencanaan pembangunan ekonomi sering kali menghadapi kendala: ketimpangan infrastruktur antara Jawa dan luar Jawa, rendahnya produktivitas tenaga kerja terampil, serta birokrasi perizinan yang berbelit dan praktik korupsi.",
+        question: "Berdasarkan wacana tersebut, kelompok hambatan struktural utama dalam pembangunan ekonomi Indonesia adalah...",
+        options: [
+          "Terlalu tingginya kualitas SDM dan berlebihnya infrastruktur di luar Jawa.",
+          "Kesenjangan infrastruktur antarwilayah, rendahnya kualitas SDM/keterampilan, dan lemahnya tata kelola birokrasi.",
+          "Banyaknya jumlah penduduk usia produktif yang menguasai teknologi tinggi.",
+          "Kelebihan cadangan devisa negara dan stabilnya iklim investasi.",
+          "Terlalu cepatnya proses perizinan usaha di seluruh daerah."
+        ],
+        answer: 1,
+        bahas: "Wacana menyoroti tiga hambatan struktural: ketimpangan infrastruktur fisik, kesenjangan kualitas SDM, serta inefisiensi birokrasi/korupsi."
+      },
+      {
+        no: 8, type: "PG", cog: "C6 (L3)", topic: "Kebijakan Pembangunan Ekonomi Berkelanjutan",
+        narasi: "Perencanaan pembangunan ekonomi modern menuntut keseimbangan antara pertumbuhan ekonomi, pemerataan kesejahteraan sosial, dan pelestarian lingkungan hidup (prinsip pembangunan berkelanjutan / sustainable development).",
+        question: "Kebijakan pemerintah berikut yang paling mencerminkan prinsip pembangunan ekonomi berkelanjutan adalah...",
+        options: [
+          "Membuka izin penambangan hutan lindung secara bebas tanpa kewajiban reklamasi demi mengejar pertumbuhan PDB jangka pendek.",
+          "Mengakselerasi transisi energi terbarukan, mewajibkan standar AMDAL dan rehabilitasi lahan pascatambang, serta memberdayakan ekonomi hijau masyarakat lokal.",
+          "Mengizinkan pabrik membuang limbah ke sungai agar biaya produksi menjadi murah.",
+          "Memusatkan seluruh pembangunan industri hanya di satu pulau padat penduduk.",
+          "Menghentikan seluruh kegiatan ekonomi masyarakat demi menjaga hutan."
+        ],
+        answer: 1,
+        bahas: "Pembangunan berkelanjutan memadukan tiga pilar: ekonomi (pertumbuhan), sosial (pemberdayaan lokal), dan ekologi (energi terbarukan, AMDAL, reklamasi)."
+      },
+      {
+        no: 9, type: "PG", cog: "C4 (L3)", topic: "Ekonomi Digital & Pertumbuhan Ekonomi",
+        narasi: "Pesatnya perkembangan platform niaga elektronik (e-commerce), sistem pembayaran kode QR (QRIS), dan layanan logistik digital telah mengubah model bisnis modern di Indonesia.",
+        question: "Keterkaitan utama antara perkembangan ekonomi digital tersebut terhadap pertumbuhan ekonomi nasional adalah...",
+        options: [
+          "Menghambat peredaran uang dan menurunkan volume transaksi perdagangan.",
+          "Memperluas jangkauan pasar UMKM lintas daerah, meningkatkan efisiensi biaya transaksi, serta mempercepat perputaran barang dan jasa yang mendorong kenaikan PDB.",
+          "Menghilangkan seluruh sektor produksi barang di dalam negeri.",
+          "Membuat usaha mikro semakin sulit mengakses sistem pembayaran.",
+          "Mengurangi kontribusi sektor konsumsi rumah tangga terhadap PDB."
+        ],
+        answer: 1,
+        bahas: "Ekonomi digital menurunkan hambatan masuk pasar bagi UMKM, mempercepat transaksi lewat fintech/QRIS, dan memperluas jangkauan pasar sehingga mendorong pertumbuhan ekonomi."
+      },
+      {
+        no: 10, type: "PG", cog: "C4 (L3)", topic: "Dampak Ekonomi Digital Terhadap Aktivitas Masyarakat",
+        narasi: "Masyarakat perkotaan maupun pedesaan kini semakin terbiasa memesan makanan secara daring, berbelanja lewat lokapasar (marketplace), dan bertransaksi menggunakan dompet digital. Di sisi lain, beberapa toko ritel konvensional mengalami penurunan pengunjung dan muncul risiko penipuan daring.",
+        question: "Analisis dampak perkembangan ekonomi digital terhadap aktivitas masyarakat berdasarkan wacana tersebut adalah...",
+        options: [
+          "Masyarakat kembali menggunakan sistem barter dalam transaksi harian.",
+          "Terjadi pergeseran pola konsumsi dan sistem pembayaran menjadi lebih cepat dan praktis, muncul peluang kerja baru (ekonomi gig), namun menuntut adaptasi pelaku usaha konvensional dan kewaspadaan keamanan digital.",
+          "Seluruh toko fisik di Indonesia langsung tutup dalam satu hari.",
+          "Aktivitas ekonomi masyarakat menjadi lebih lambat karena menggunakan internet.",
+          "Penggunaan dompet digital hanya berdampak negatif tanpa manfaat efisiensi."
+        ],
+        answer: 1,
+        bahas: "Ekonomi digital mengubah kebiasaan konsumsi dan kerja masyarakat (lebih efisien dan fleksibel), sekaligus menimbulkan tantangan persaingan bagi usaha tradisional serta risiko kejahatan siber."
+      },
+      {
+        no: 11, type: "PGK_BS", cog: "C4 (L3)", topic: "Solusi Dampak Perkembangan Ekonomi Digital",
+        narasi: "Transformasi ekonomi digital memunculkan tantangan berupa penipuan daring, kebocoran data pribadi, pinjaman online ilegal, serta ketertinggalan pelaku usaha tradisional.",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai solusi atas dampak perkembangan ekonomi digital berikut!",
+        statements: [
+          "Peningkatan literasi digital dan edukasi keamanan siber bagi masyarakat penting untuk mencegah penipuan daring dan pencurian data.",
+          "Program pendampingan digitalisasi (onboarding) bagi UMKM tradisional membantu mereka beradaptasi dan bersaing di pasar daring.",
+          "Solusi paling efektif mengatasi pinjaman online ilegal adalah melarang seluruh masyarakat menggunakan internet dan perbankan digital.",
+          "Penguatan regulasi perlindungan data pribadi dan penegakan hukum terhadap fintech ilegal menjaga keamanan aktivitas ekonomi masyarakat.",
+          "Pelatihan keterampilan digital bagi tenaga kerja membantu mengurangi risiko pengangguran akibat otomatisasi."
+        ],
+        answer: ["B", "B", "S", "B", "B"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) SALAH (pelarangan total internet/perbankan digital justru mematikan pertumbuhan ekonomi).\n4) BENAR.\n5) BENAR."
+      },
+      {
+        no: 12, type: "PG", cog: "C5 (L3)", topic: "Evaluasi Ekonomi Digital dalam Aktivitas Masyarakat",
+        narasi: "Integrasi sistem pembayaran digital (QRIS) hingga ke pedagang kaki lima dan pasar tradisional telah mempercepat inklusi keuangan, namun di daerah tertinggal masih terkendala sinyal internet dan literasi keuangan yang rendah.",
+        question: "Evaluasi paling tepat terhadap perkembangan ekonomi digital dalam aktivitas masyarakat Indonesia adalah...",
+        options: [
+          "Ekonomi digital sudah merata sempurna di seluruh pelosok desa Indonesia.",
+          "Ekonomi digital memberikan manfaat besar bagi efisiensi dan inklusi keuangan, namun optimalisasinya menuntut pemerataan infrastruktur internet dan edukasi literasi digital yang merata.",
+          "Pedagang kecil sebaiknya tidak menggunakan pembayaran digital karena merugikan.",
+          "Inklusi keuangan tidak ada hubungannya dengan sistem pembayaran digital.",
+          "Perkembangan ekonomi digital hanya menguntungkan perusahaan asing saja."
+        ],
+        answer: 1,
+        bahas: "Evaluasi objektif melihat dua sisi: manfaat besar bagi inklusi dan efisiensi, disertai prasyarat pemerataan infrastruktur telekomunikasi dan literasi agar tidak terjadi kesenjangan digital."
+      },
+      {
+        no: 13, type: "PG", cog: "C2 (L1)", topic: "Faktor Pendorong Perdagangan Internasional",
+        narasi: "Indonesia mengekspor minyak sawit (CPO) dan kopi ke negara-negara Eropa, sementara Indonesia mengimpor mesin industri presisi tinggi dan pesawat terbang dari negara maju.",
+        question: "Faktor pendorong utama terjadinya perdagangan internasional berdasarkan pernyataan tersebut adalah...",
+        options: [
+          "Kesamaan kondisi iklim dan sumber daya alam di seluruh negara.",
+          "Perbedaan sumber daya alam, kondisi geografis, serta perbedaan penguasaan ilmu pengetahuan dan teknologi antarnegara.",
+          "Keinginan negara maju untuk menghentikan ekspor barang berteknologi.",
+          "Kesamaan mata uang yang digunakan di seluruh benua.",
+          "Larangan memproduksi kopi di negara beriklim tropis."
+        ],
+        answer: 1,
+        bahas: "Perdagangan internasional didorong oleh perbedaan kekayaan sumber daya alam/iklim (kopi, sawit) dan perbedaan penguasaan teknologi (mesin presisi, pesawat)."
+      },
+      {
+        no: 14, type: "PGK_BS", cog: "C4 (L3)", topic: "Ciri Perdagangan Internasional vs Lokal",
+        narasi: "Perdagangan internasional memiliki karakteristik khusus yang membedakannya dengan perdagangan lokal/domestik di dalam satu negara.",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai ciri utama pembeda perdagangan internasional dengan perdagangan lokal berikut!",
+        statements: [
+          "Perdagangan internasional melibatkan penggunaan mata uang yang berbeda sehingga memerlukan mekanisme kurs valuta asing.",
+          "Perdagangan internasional melampaui batas wilayah kedaulatan negara dan tunduk pada regulasi bea cukai serta hukum perdagangan antarnegara.",
+          "Biaya transportasi, risiko pengiriman, dan aturan pajak pada perdagangan internasional sama persis dengan perdagangan antar-kecamatan.",
+          "Perbedaan standar mutu produk, bahasa, dan kebijakan proteksi (tarif/kuota) menjadi ciri khas perdagangan internasional.",
+          "Dalam perdagangan internasional, penjual dan pembeli tidak terpengaruh sama sekali oleh kebijakan politik luar negeri."
+        ],
+        answer: ["B", "B", "S", "B", "S"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) SALAH (biaya logistik, asuransi, dan bea cukai jauh lebih kompleks).\n4) BENAR.\n5) SALAH (hubungan diplomatik dan kebijakan politik luar negeri sangat memengaruhi perdagangan antarnegara)."
+      },
+      {
+        no: 15, type: "PGK_CHECK", cog: "C2 (L1)", topic: "Teori Keunggulan Mutlak (Absolute Advantage)",
+        narasi: "Dalam ilmu ekonomi internasional, Adam Smith memperkenalkan Teori Keunggulan Mutlak (Absolute Advantage) sebagai dasar spesialisasi perdagangan antarnegara.",
+        question: "Pilihlah pernyataan-pernyataan yang BENAR mengenai makna Teori Keunggulan Mutlak! (Pilih lebih dari satu)",
+        options: [
+          "Suatu negara memiliki keunggulan mutlak jika mampu memproduksi suatu barang dengan biaya lebih murah atau jumlah lebih banyak per satuan sumber daya dibanding negara lain.",
+          "Setiap negara sebaiknya melakukan spesialisasi pada produksi barang yang memiliki keunggulan mutlak dan mengimpor barang yang tidak efisien diproduksi sendiri.",
+          "Teori ini dikemukakan oleh Adam Smith dalam karyanya The Wealth of Nations.",
+          "Teori ini menjelaskan bahwa negara yang unggul di kedua jenis barang tetap memperoleh keuntungan jika melakukan perdagangan berdasarkan biaya peluang terkecil.",
+          "Kelemahan teori ini adalah tidak dapat menjelaskan perdagangan jika satu negara memiliki keunggulan mutlak pada semua jenis barang."
+        ],
+        answer: [0, 1, 2, 4],
+        bahas: "Pernyataan 1, 2, 3, dan 5 benar mengenai Teori Keunggulan Mutlak (Adam Smith). Pernyataan 4 adalah konsep Teori Keunggulan Komparatif (David Ricardo)."
+      },
+      {
+        no: 16, type: "PGK_CHECK", cog: "C4 (L3)", topic: "Faktor Penghambat Perdagangan Internasional",
+        narasi: "Meskipun memberikan keuntungan ekonomi, arus perdagangan antarnegara sering kali terhambat oleh berbagai faktor non-ekonomi maupun ekonomi.",
+        question: "Pilihlah pernyataan-pernyataan yang BENAR mengenai faktor penghambat perdagangan internasional! (Pilih lebih dari satu)",
+        options: [
+          "Terjadinya konflik peperangan, ketidakstabilan politik, dan gangguan keamanan jalur pelayaran internasional.",
+          "Penerapan kebijakan proteksi berlebihan seperti tarif bea masuk sangat tinggi, kuota impor, dan embargo.",
+          "Fluktuasi nilai tukar mata uang (kurs) yang tidak stabil dan rumitnya sistem pembayaran lintas negara.",
+          "Kemajuan teknologi informasi dan sistem logistik peti kemas modern.",
+          "Birokrasi kepabeanan yang berbelit-belit serta perbedaan standar kualitas yang diskriminatif."
+        ],
+        answer: [0, 1, 2, 4],
+        bahas: "Pernyataan 1, 2, 3, dan 5 adalah faktor penghambat perdagangan internasional. Pernyataan 4 (kemajuan teknologi & logistik) adalah faktor pendorong."
+      },
+      {
+        no: 17, type: "PGK_CHECK", cog: "C2 (L1)", topic: "Kebijakan Proteksi Perdagangan Internasional",
+        narasi: "Untuk melindungi industri dalam negeri dari gempuran produk impor yang lebih murah, pemerintah suatu negara dapat menerapkan berbagai instrumen kebijakan proteksi.",
+        question: "Pilihlah bentuk-bentuk kebijakan proteksi dalam perdagangan internasional yang TEPAT! (Pilih lebih dari satu)",
+        options: [
+          "Tarif, yaitu pengenaan pajak bea masuk terhadap barang-barang impor.",
+          "Kuota impor, yaitu pembatasan jumlah maksimal unit barang yang boleh masuk dari luar negeri.",
+          "Subsidi, yaitu bantuan pemerintah kepada produsen lokal agar mampu menekan harga jual dan bersaing dengan produk impor.",
+          "Larangan impor (embargo), yaitu pelarangan masuknya jenis barang tertentu dari negara lain.",
+          "Penghapusan seluruh bea masuk dan pembebasan penuh arus barang impor tanpa syarat."
+        ],
+        answer: [0, 1, 2, 3],
+        bahas: "Tarif, kuota, subsidi produksi dalam negeri, dan larangan impor (serta anti-dumping) adalah bentuk kebijakan proteksi. Penghapusan seluruh bea masuk adalah kebijakan perdagangan bebas."
+      },
+      {
+        no: 18, type: "PGK_CHECK", cog: "C4 (L3)", topic: "Ciri-Ciri Defisit Neraca Pembayaran",
+        narasi: "Neraca pembayaran internasional (Balance of Payments) mencatat seluruh transaksi ekonomi penduduk suatu negara dengan penduduk negara lain dalam satu periode.",
+        question: "Pilihlah pernyataan-pernyataan yang merupakan ciri situasi DEFISIT neraca pembayaran suatu negara! (Pilih lebih dari satu)",
+        options: [
+          "Total aliran devisa yang keluar (pembayaran impor, cicilan utang, dll.) lebih besar daripada total aliran devisa yang masuk.",
+          "Nilai impor barang dan jasa secara akumulatif melebihi nilai ekspor.",
+          "Cadangan devisa negara mengalami penurunan atau pengurasan untuk menutup selisih pembayaran.",
+          "Cadangan devisa negara bertambah drastis karena surplus ekspor.",
+          "Timbulnya tekanan pelemahan (depresiasi) terhadap nilai tukar mata uang domestik."
+        ],
+        answer: [0, 1, 2, 4],
+        bahas: "Defisit neraca pembayaran ditandai oleh devisa keluar > devisa masuk, impor > ekspor, berkurangnya cadangan devisa, dan tekanan pelemahan kurs domestik. Opsi 4 adalah ciri surplus."
+      },
+      {
+        no: 19, type: "PG", cog: "C3 (L2)", topic: "Bentuk Kerja Sama Ekonomi Multilateral",
+        narasi: "Indonesia aktif bergabung dalam berbagai organisasi ekonomi dunia, seperti World Trade Organization (WTO) yang mengatur aturan perdagangan global, serta International Monetary Fund (IMF) yang beranggotakan hampir seluruh negara di berbagai benua tanpa dibatasi oleh letak kawasan geografis tertentu.",
+        question: "Berdasarkan cakupan keanggotaannya, bentuk kerja sama ekonomi internasional seperti WTO dan IMF tersebut termasuk kerja sama...",
+        options: ["Bilateral", "Regional", "Multilateral", "Sub-regional", "Lokal"],
+        answer: 2,
+        bahas: "Kerja sama multilateral adalah kerja sama ekonomi yang melibatkan banyak negara di seluruh dunia tanpa dibatasi oleh satu kawasan geografis tertentu (contoh: WTO, IMF, World Bank, PBB)."
+      },
+      {
+        no: 20, type: "PG", cog: "C2 (L1)", topic: "Fungsi APBN",
+        narasi: "Saat terjadi gejolak harga pangan dan perlambatan ekonomi, pemerintah menggunakan instrumen APBN untuk menyalurkan subsidi dan mengendalikan tingkat inflasi agar daya beli masyarakat tetap terjaga.",
+        question: "Fungsi APBN yang tercermin dalam peran menjaga keseimbangan perekonomian nasional dan mengendalikan inflasi tersebut adalah...",
+        options: ["Fungsi Otorisasi", "Fungsi Perencanaan", "Fungsi Pengawasan", "Fungsi Stabilisasi", "Fungsi Alokasi"],
+        answer: 3,
+        bahas: "Fungsi Stabilisasi APBN adalah fungsi anggaran pemerintah sebagai alat memelihara dan mengupayakan keseimbangan fundamental perekonomian (mengendalikan inflasi, pengangguran, dan stabilitas harga)."
+      },
+      {
+        no: 21, type: "PG", cog: "C2 (L1)", topic: "Mekanisme Penyusunan APBN",
+        narasi: "Proses penyusunan APBN dimulai dari penyusunan Rancangan APBN (RAPBN) oleh pemerintah (Kementerian Keuangan), kemudian Presiden menyampaikan Nota Keuangan dan RAPBN tersebut dalam Sidang Paripurna DPR untuk dibahas bersama Badan Anggaran DPR.",
+        question: "Tahap akhir dari proses penyusunan RAPBN sebelum resmi dilaksanakan pada awal tahun anggaran adalah...",
+        options: [
+          "Pembubaran Dewan Perwakilan Rakyat oleh Presiden.",
+          "Persetujuan bersama antara DPR dan Pemerintah, lalu pengesahan dan penetapan RAPBN menjadi Undang-Undang APBN oleh Presiden.",
+          "Penyerahan RAPBN kepada bank swasta untuk didanai.",
+          "Pemungutan suara langsung oleh seluruh warga negara di TPS.",
+          "Pengembalian RAPBN kepada pemerintah daerah masing-masing."
+        ],
+        answer: 1,
+        bahas: "Tahap akhir penyusunan RAPBN adalah persetujuan bersama antara DPR dan Pemerintah yang kemudian disahkan menjadi Undang-Undang APBN."
+      },
+      {
+        no: 22, type: "PG", cog: "C2 (L1)", topic: "Penerimaan Negara Bukan Pajak (PNBP)",
+        narasi: "Selain dari sektor perpajakan, pemerintah pusat memperoleh pendapatan dalam APBN melalui Penerimaan Negara Bukan Pajak (PNBP).",
+        question: "Berikut ini yang merupakan sumber penerimaan negara dari kelompok PNBP adalah...",
+        options: [
+          "Pajak Penghasilan (PPh) dan Pajak Pertambahan Nilai (PPN)",
+          "Laba/dividen BUMN, penerimaan sumber daya alam (migas & pertambangan), serta biaya layanan publik pemerintah pusat (paspor, SIM)",
+          "Pajak Kendaraan Bermotor (PKB) dan Pajak Hotel",
+          "Hibah dari organisasi internasional",
+          "Bea Masuk barang impor dan Cukai rokok"
+        ],
+        answer: 1,
+        bahas: "PNBP meliputi bagian laba BUMN, penerimaan SDA (migas, minerba, kehutanan, perikanan), serta penerimaan dari layanan publik pemerintah pusat (seperti pembuatan paspor, SIM, dan biaya nikah KUA)."
+      },
+      {
+        no: 23, type: "PGK_BS", cog: "C2 (L1)", topic: "Komponen Pendapatan Negara dalam APBN",
+        narasi: "Anggaran Pendapatan dan Belanja Negara (APBN) terdiri atas sisi pendapatan negara, belanja negara, dan pembiayaan anggaran.",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai komponen pendapatan negara dalam APBN berikut!",
+        statements: [
+          "Penerimaan perpajakan (seperti PPh, PPN, dan Bea Cukai) merupakan komponen penyumbang terbesar pendapatan negara dalam APBN.",
+          "Penerimaan Negara Bukan Pajak (PNBP) termasuk ke dalam komponen pendapatan negara dalam APBN.",
+          "Penerimaan hibah dari dalam maupun luar negeri dicatat sebagai bagian dari pendapatan negara dalam APBN.",
+          "Pajak Kendaraan Bermotor (PKB) dan retribusi parkir kabupaten merupakan komponen pendapatan APBN pemerintah pusat.",
+          "Belanja pegawai dan pembayaran bunga utang merupakan bagian dari komponen pendapatan negara dalam APBN."
+        ],
+        answer: ["B", "B", "B", "S", "S"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (PKB dan retribusi parkir masuk ke PAD dalam APBD, bukan APBN).\n5) SALAH (belanja pegawai dan bunga utang adalah komponen Belanja Negara)."
+      },
+      {
+        no: 24, type: "PGK_BS", cog: "C2 (L1)", topic: "Pendapatan Asli Daerah (PAD) dalam APBD",
+        narasi: "Dalam pelaksanaan otonomi daerah, pemerintah daerah menyusun APBD yang salah satu sumber pendapatannya berasal dari Pendapatan Asli Daerah (PAD).",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai sumber Pendapatan Asli Daerah (PAD) dalam APBD berikut!",
+        statements: [
+          "Pajak Daerah (seperti Pajak Hotel, Pajak Restoran, dan Pajak Kendaraan Bermotor) merupakan komponen PAD.",
+          "Retribusi Daerah (seperti retribusi pasar, parkir, dan izin tertentu) merupakan sumber PAD.",
+          "Hasil pengelolaan kekayaan daerah yang dipisahkan, seperti dividen Bank Pembangunan Daerah (BPD)/BUMD, termasuk dalam PAD.",
+          "Pajak Penghasilan (PPh) Pasal 21 dan Bea Masuk Impor merupakan komponen PAD pemerintah kabupaten.",
+          "Dana Alokasi Umum (DAU) dari pemerintah pusat dicatat sebagai bagian dari PAD, bukan Dana Transfer."
+        ],
+        answer: ["B", "B", "B", "S", "S"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (PPh 21 dan Bea Masuk adalah pajak pusat/APBN).\n5) SALAH (DAU adalah bagian dari Dana Transfer/Perimbangan dari pemerintah pusat)."
+      },
+      {
+        no: 25, type: "PGK_CHECK", cog: "C2 (L1)", topic: "Ciri-Ciri dan Unsur Utama Pajak",
+        narasi: "Pajak merupakan instrumen fiskal utama negara yang memiliki karakteristik hukum dan ekonomi tertentu.",
+        question: "Pilihlah pernyataan-pernyataan yang merupakan ciri-ciri atau unsur utama pajak! (Pilih lebih dari satu)",
+        options: [
+          "Merupakan iuran wajib dari rakyat kepada negara yang dipungut berdasarkan undang-undang.",
+          "Bersifat memaksa sehingga apabila dilanggar dapat dikenakan sanksi hukum.",
+          "Tidak terdapat imbalan jasa (kontraprestasi) secara langsung yang dapat ditunjuk seketika oleh pembayar pajak.",
+          "Digunakan untuk membiayai pengeluaran umum negara demi sebesar-besarnya kemakmuran rakyat.",
+          "Pembayar pajak langsung menerima barang atau jasa setara secara seketika seperti transaksi jual beli."
+        ],
+        answer: [0, 1, 2, 3],
+        bahas: "Ciri utama pajak adalah iuran wajib berdasarkan UU, bersifat memaksa, tanpa kontraprestasi langsung, dan digunakan untuk kepentingan umum. Opsi 5 adalah ciri transaksi komersial/retribusi."
+      },
+      {
+        no: 26, type: "PG", cog: "C4 (L3)", topic: "Fungsi Pajak (Fungsi Distribusi)",
+        narasi: "Dana pajak yang dihimpun dari kelompok masyarakat berpenghasilan tinggi digunakan oleh pemerintah untuk membiayai program bantuan sosial, subsidi energi, layanan kesehatan gratis bagi warga kurang mampu, serta pembangunan infrastruktur di daerah tertinggal.",
+        question: "Berdasarkan pernyataan tersebut, fungsi pajak yang paling menonjol adalah...",
+        options: [
+          "Fungsi Budgetair (Sumber Keuangan)",
+          "Fungsi Regulerend (Mengatur)",
+          "Fungsi Distribusi (Pemerataan)",
+          "Fungsi Stabilisasi",
+          "Fungsi Otorisasi"
+        ],
+        answer: 2,
+        bahas: "Fungsi Distribusi (Pemerataan) berarti pajak digunakan sebagai sarana mendistribusikan kembali pendapatan dari kelompok mampu kepada masyarakat luas melalui subsidi, layanan publik, dan pembangunan merata guna mengurangi kesenjangan."
+      },
+      {
+        no: 27, type: "PG", cog: "C3 (L2)", topic: "Menentukan Jenis Pajak",
+        narasi: "Perhatikan karakteristik suatu jenis pajak berikut:<br/>• Dikenakan atas tambahan kemampuan ekonomis yang diterima oleh orang pribadi atau badan usaha.<br/>• Beban pajaknya harus ditanggung sendiri oleh wajib pajak dan tidak dapat dilimpahkan kepada pihak lain.<br/>• Dikelola oleh pemerintah pusat (Direktorat Jenderal Pajak).",
+        question: "Berdasarkan data karakteristik tersebut, jenis pajak yang dimaksud adalah...",
+        options: [
+          "Pajak Pertambahan Nilai (PPN) — Pajak Tidak Langsung",
+          "Pajak Penghasilan (PPh) — Pajak Langsung",
+          "Pajak Bumi dan Bangunan (PBB) — Pajak Daerah",
+          "Pajak Restoran — Pajak Tidak Langsung",
+          "Bea Materai — Pajak Daerah"
+        ],
+        answer: 1,
+        bahas: "Pajak yang dikenakan atas penghasilan (tambahan kemampuan ekonomis) dan tidak dapat dilimpahkan kepada pihak lain adalah Pajak Penghasilan (PPh), yang termasuk kategori Pajak Langsung."
+      },
+      {
+        no: 28, type: "PG", cog: "C2 (L1)", topic: "Asas Pemungutan Pajak",
+        narasi: "Dalam sistem perpajakan yang baik, besarnya pajak yang dibebankan kepada warga negara harus disesuaikan dengan kemampuan ekonomi dan tingkat penghasilan masing-masing secara proporsional serta tidak bersifat diskriminatif.",
+        question: "Asas pemungutan pajak menurut Adam Smith yang sesuai dengan pernyataan tersebut adalah...",
+        options: [
+          "Asas Kepastian (Certainty)",
+          "Asas Keadilan (Equality / Equity)",
+          "Asas Kelayakan (Convenience)",
+          "Asas Efisiensi (Economy)",
+          "Asas Domisili"
+        ],
+        answer: 1,
+        bahas: "Asas Keadilan (Equality/Equity) menuntut pemungutan pajak dilakukan secara adil dan merata sesuai kemampuan membayar (ability to pay) masing-masing wajib pajak."
+      },
+      {
+        no: 29, type: "PG", cog: "C3 (L2)", topic: "Perhitungan Pajak PPN",
+        narasi: "Sebuah toko elektronik menjual barang kena pajak berupa perangkat komputer dengan Harga Jual (Dasar Pengenaan Pajak) sebesar Rp25.000.000. Tarif Pajak Pertambahan Nilai (PPN) yang berlaku adalah 11%.",
+        question: "Besarnya PPN yang harus dipungut atas transaksi tersebut adalah...",
+        options: ["Rp2.250.000", "Rp2.500.000", "Rp2.750.000", "Rp3.000.000", "Rp3.250.000"],
+        answer: 2,
+        bahas: "PPN = Tarif PPN × Dasar Pengenaan Pajak (Harga Jual)\nPPN = 11% × Rp25.000.000 = Rp2.750.000."
+      },
+      {
+        no: 30, type: "PG", cog: "C3 (L2)", topic: "Perhitungan Pajak PPnBM",
+        narasi: "Harga jual sebuah mobil mewah (sebelum dikenai pajak) adalah Rp600.000.000. Kendaraan tersebut termasuk barang mewah yang dikenai Pajak Penjualan atas Barang Mewah (PPnBM) dengan tarif 20% (serta PPN 11%).",
+        question: "Besarnya Pajak Penjualan atas Barang Mewah (PPnBM) yang dikenakan pada mobil tersebut adalah...",
+        options: ["Rp66.000.000", "Rp100.000.000", "Rp120.000.000", "Rp150.000.000", "Rp186.000.000"],
+        answer: 2,
+        bahas: "PPnBM dihitung dari Dasar Pengenaan Pajak (Harga Jual sebelum pajak):\nPPnBM = 20% × Rp600.000.000 = Rp120.000.000."
+      }
+    ];
+
+    const B_ARAB_QUESTIONS = [
+      {
+        no: 1, type: "PG", cog: "C2", topic: "Peradaban Islam • Sejarah Awal Peradaban Islam",
+        narasi: `<div class="arab">بَدَأَتِ الْحَضَارَةُ الْإِسْلَامِيَّةُ مُنْذُ بِعْثَةِ النَّبِيِّ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فِي مَكَّةَ الْمُكَرَّمَةِ، ثُمَّ تَطَوَّرَتْ فِي الْمَدِينَةِ الْمُنَوَّرَةِ بِإِنْشَاءِ الْمُجْتَمَعِ الْمَدَنِيِّ الْأَوَّلِ.</div>`,
+        question: "Berdasarkan teks berbahasa Arab di atas, kapan dimulainya peradaban Islam?",
+        options: [
+          "Sejak berdirinya Dinasti Abbasiyah di Baghdad",
+          "Sejak diutusnya Nabi Muhammad SAW di Makkah al-Mukarramah",
+          "Sejak berakhirnya masa Khulafaur Rasyidin",
+          "Sejak dibangunnya Universitas Al-Azhar di Kairo",
+          "Sejak masuknya Islam ke wilayah Andalusia"
+        ],
+        answer: 1,
+        bahas: "Kalimat 'Bada'atil-ḥaḍāratul-islāmiyyatu munżu bi'ṡatin-nabiyyi Muḥammadin SAW fī Makkatal-Mukarramah' berarti: Peradaban Islam dimulai sejak diutusnya Nabi Muhammad SAW di Makkah al-Mukarramah."
+      },
+      {
+        no: 2, type: "PG", cog: "C3", topic: "Nahwu • Fi'il Mudhari' Manshub setelah أنْ",
+        narasi: `<div class="arab">يَجِبُ عَلَى الطُّلَّابِ أَنْ .......... فِي طَلَبِ الْعِلْمِ بِإِخْلَاصٍ.</div>`,
+        question: "Bentuk fi'il mudhari' manshub yang tepat setelah (أَنْ) sesuai dhamir jamak mudzakkar (هُمْ) adalah...",
+        options: [
+          "<span class='arab-inline'>يَجْتَهِدُونَ</span>",
+          "<span class='arab-inline'>يَجْتَهِدُوا</span>",
+          "<span class='arab-inline'>يَجْتَهِدُ</span>",
+          "<span class='arab-inline'>تَجْتَهِدُوا</span>",
+          "<span class='arab-inline'>يَجْتَهِدَانِ</span>"
+        ],
+        answer: 1,
+        bahas: "Fi'il mudhari' dari af'alul khamsah (jamak mudzakkar يَجْتَهِدُونَ) apabila didahului huruf nashab (أَنْ) menjadi manshub dengan tanda hadzfun-nun (menghilangkan huruf nun) dan ditambah alif fariqah: يَجْتَهِدُوا."
+      },
+      {
+        no: 3, type: "PG", cog: "C3", topic: "Nahwu • Dhamir dan Kesesuaian Fi'il (أنتم)",
+        narasi: `<div class="arab">يَا أَيُّهَا التَّلَامِيذُ، أَنْتُمْ .......... كُتُبَ التَّارِيخِ الْإِسْلَامِيِّ فِي الْمَكْتَبَةِ.</div>`,
+        question: "Bentuk fi'il mudhari' yang tepat sesuai dengan dhamir (أَنْتُمْ) dalam kalimat tersebut adalah...",
+        options: [
+          "<span class='arab-inline'>يَقْرَؤُونَ</span>",
+          "<span class='arab-inline'>تَقْرَأُ</span>",
+          "<span class='arab-inline'>تَقْرَؤُونَ</span>",
+          "<span class='arab-inline'>تَقْرَآنِ</span>",
+          "<span class='arab-inline'>نَقْرَأُ</span>"
+        ],
+        answer: 2,
+        bahas: "Untuk dhamir mukhathab jamak mudzakkar أَنْتُمْ (kalian laki-laki), fi'il mudhari'nya diawali ta' mudhara'ah dan diakhiri wawu jamak serta nun: تَقْرَؤُونَ."
+      },
+      {
+        no: 4, type: "PG", cog: "C3", topic: "Nahwu • Fi'il Mudhari' Majzum setelah لم",
+        narasi: `<div class="arab">لَمْ .......... الطَّالِبُ الْكَسْلَانُ إِلَى الْمَدْرَسَةِ أَمْسِ.</div>`,
+        question: "Bentuk fi'il mudhari' majzum yang tepat setelah huruf jazm (لَمْ) dalam kalimat negatif tersebut adalah...",
+        options: [
+          "<span class='arab-inline'>يَذْهَبُ</span>",
+          "<span class='arab-inline'>يَذْهَبَ</span>",
+          "<span class='arab-inline'>يَذْهَبْ</span>",
+          "<span class='arab-inline'>يَذْهَبُوا</span>",
+          "<span class='arab-inline'>ذَهَبَ</span>"
+        ],
+        answer: 2,
+        bahas: "Huruf لَمْ men-jazm-kan fi'il mudhari'. Karena fi'il shahih akhir untuk dhamir هُوَ, tanda jazmnya adalah sukun: يَذْهَبْ."
+      },
+      {
+        no: 5, type: "PG", cog: "C3", topic: "Nahwu • Dhamir أنتم (Tanggung Jawab Mencari Ilmu)",
+        narasi: `<div class="arab">أَنْتُمْ يَا شَبَابَ الْإِسْلَامِ .......... مَسْؤُولِيَّةَ طَلَبِ الْعِلْمِ وَنَشْرِ الْحَضَارَةِ.</div>`,
+        question: "Bentuk fi'il yang tepat untuk dhamir (أَنْتُمْ) dalam kalimat tentang tanggung jawab mencari ilmu tersebut adalah...",
+        options: [
+          "<span class='arab-inline'>تَتَحَمَّلُ</span>",
+          "<span class='arab-inline'>يَتَحَمَّلُونَ</span>",
+          "<span class='arab-inline'>تَتَحَمَّلُونَ</span>",
+          "<span class='arab-inline'>نَتَحَمَّلُ</span>",
+          "<span class='arab-inline'>تَتَحَمَّلِينَ</span>"
+        ],
+        answer: 2,
+        bahas: "Dhamir أَنْتُمْ berpasangan dengan fi'il mudhari' تَتَحَمَّلُونَ (kalian memikul/bertanggung jawab)."
+      },
+      {
+        no: 6, type: "PG", cog: "C3", topic: "Nahwu • Fi'il Mudhari' setelah أنْ untuk Dhamir أنتما",
+        narasi: `<div class="arab">أَنْتُمَا يَا صَدِيقَيَّ، يَنْبَغِي لَكُمَا أَنْ .......... إِلَى دُرُوسِ الْعُلَمَاءِ.</div>`,
+        question: "Bentuk fi'il mudhari' manshub yang tepat setelah (أَنْ) untuk dhamir mutsanna (أَنْتُمَا) adalah...",
+        options: [
+          "<span class='arab-inline'>تَسْتَمِعَانِ</span>",
+          "<span class='arab-inline'>تَسْتَمِعَا</span>",
+          "<span class='arab-inline'>يَسْتَمِعَا</span>",
+          "<span class='arab-inline'>تَسْتَمِعُوا</span>",
+          "<span class='arab-inline'>تَسْتَمِعَ</span>"
+        ],
+        answer: 1,
+        bahas: "Untuk dhamir أَنْتُمَا (kalian berdua), bentuk asal af'alul khamsahnya adalah تَسْتَمِعَانِ. Setelah dimasuki huruf nashab أَنْ, huruf nun dibuang menjadi: تَسْتَمِعَا."
+      },
+      {
+        no: 7, type: "PG", cog: "C2", topic: "Sejarah Peradaban Islam • Masa Keemasan",
+        narasi: `<div class="arab">بَلَغَتِ الْحَضَارَةُ الْإِسْلَامِيَّةُ ذُرْوَةَ تَقَدُّمِهَا فِي الْعُلُومِ وَالْفُنُونِ وَالثَّقَافَةِ فِي الْعَصْرِ الْعَبَّاسِيِّ، خَاصَّةً فِي عَهْدِ هَارُونَ الرَّشِيدِ وَابْنِهِ الْمَأْمُونِ.</div>`,
+        question: "Berdasarkan teks tersebut, periode yang disebut sebagai masa keemasan (puncak kemajuan) peradaban Islam adalah...",
+        options: [
+          "Masa Bani Umayyah di Damaskus",
+          "Masa Dinasti Abbasiyah (Al-'Ashrul 'Abbasi)",
+          "Masa Kesultanan Utsmaniyah di Turki",
+          "Masa Fatimiyah di Mesir",
+          "Masa Jahiliyah di Jazirah Arab"
+        ],
+        answer: 1,
+        bahas: "Teks menyebutkan 'balaghatil-ḥaḍāratul-islāmiyyatu żurwata taqaddumihā... fil-'aṣril-'abbāsī' (puncak kemajuan pada masa Abbasiyah, khususnya era Harun ar-Rasyid dan Al-Ma'mun)."
+      },
+      {
+        no: 8, type: "PG", cog: "C2", topic: "Sejarah Peradaban Islam • Aspek Kehidupan Material",
+        narasi: `<div class="arab">شَهِدَتِ الْحَضَارَةُ الْإِسْلَامِيَّةُ تَطَوُّرًا كَبِيرًا فِي الْحَيَاةِ الْمَادِّيَّةِ مِثْلَ بِنَاءِ الْمُسْتَشْفَيَاتِ وَالْمَدَارِسِ وَالْمَسَاجِدِ وَتَطْوِيرِ الزِّرَاعَةِ وَالتِّجَارَةِ.</div>`,
+        question: "Aspek kehidupan material yang mengalami perkembangan dalam peradaban Islam berdasarkan teks di atas adalah...",
+        options: [
+          "Pembangunan rumah sakit, sekolah, masjid, serta pengembangan pertanian dan perdagangan",
+          "Hanya penulisan syair-syair cinta di istana",
+          "Penutupan pasar-pasar tradisional di Baghdad",
+          "Penghapusan sistem irigasi dan pertanian",
+          "Larangan membangun sekolah dan rumah sakit umum"
+        ],
+        answer: 0,
+        bahas: "Teks menyebut aspek kehidupan material (al-ḥayāh al-māddiyyah): binā'ul-mustasyfayāt (pembangunan rumah sakit), al-madāris (sekolah), al-masājid (masjid), serta taṭwīruz-zirā'ah wat-tijārah (pertanian dan perdagangan)."
+      },
+      {
+        no: 9, type: "PG", cog: "C1", topic: "Kosakata Bahasa Arab • Antonim (مضاد)",
+        narasi: `<div class="arab">انْتَشَرَتِ الْحَضَارَةُ الْإِسْلَامِيَّةُ فِي الْعَالَمِ بِشَكْلٍ <u>سَرِيعٍ</u>.</div>`,
+        question: "Antonim (مُضَادّ) dari kosakata bergaris bawah (سَرِيعٌ) yang berarti 'cepat' adalah...",
+        options: [
+          "<span class='arab-inline'>كَثِيرٌ</span>",
+          "<span class='arab-inline'>بَطِيءٌ</span>",
+          "<span class='arab-inline'>عَظِيمٌ</span>",
+          "<span class='arab-inline'>قَرِيبٌ</span>",
+          "<span class='arab-inline'>جَدِيدٌ</span>"
+        ],
+        answer: 1,
+        bahas: "سَرِيعٌ berarti cepat, lawan katanya (antonim) adalah بَطِيءٌ yang berarti lambat."
+      },
+      {
+        no: 10, type: "PG", cog: "C1", topic: "Tokoh Ilmuwan Muslim • Biografi Imam Bukhari",
+        narasi: `<div class="arab">.......... الْإِمَامُ الْبُخَارِيُّ فِي مَدِينَةِ بُخَارَى سَنَةَ ١٩٤ هِجْرِيَّةً.</div>`,
+        question: "Kata kerja pasif (fi'il madhi majhul) yang tepat untuk melengkapi informasi kelahiran Imam Bukhari tersebut adalah...",
+        options: [
+          "<span class='arab-inline'>تُوُفِّيَ</span> (wafat)",
+          "<span class='arab-inline'>وُلِدَ</span> (dilahirkan)",
+          "<span class='arab-inline'>سَافَرَ</span> (bepergian)",
+          "<span class='arab-inline'>أَلَّفَ</span> (mengarang)",
+          "<span class='arab-inline'>دَرَسَ</span> (belajar)"
+        ],
+        answer: 1,
+        bahas: "Imam Bukhari dilahirkan di kota Bukhara pada tahun 194 H. Kata kerja untuk 'dilahirkan' adalah وُلِدَ."
+      },
+      {
+        no: 11, type: "PG", cog: "C2", topic: "Nahwu • Isim Tafdhil",
+        narasi: `<div class="arab">يُعَدُّ كِتَابُ صَحِيحِ الْبُخَارِيِّ .......... كِتَابٍ بَعْدَ الْقُرْآنِ الْكَرِيمِ عِنْدَ أَهْلِ السُّنَّةِ.</div>`,
+        question: "Bentuk isim tafdhil yang tepat untuk melengkapi kalimat tentang keunggulan kitab Shahih Bukhari sebagai 'kitab paling sahih' adalah...",
+        options: [
+          "<span class='arab-inline'>صَحِيحُ</span>",
+          "<span class='arab-inline'>أَصَحَّ</span> / <span class='arab-inline'>أَصَحُّ</span>",
+          "<span class='arab-inline'>مَصْحُوحُ</span>",
+          "<span class='arab-inline'>يَصِحُّ</span>",
+          "<span class='arab-inline'>صَاحِبُ</span>"
+        ],
+        answer: 1,
+        bahas: "Isim tafdhil berwazan أَفْعَلُ untuk kata صَحِيح adalah أَصَحُّ (paling sahih): أَصَحُّ كِتَابٍ بَعْدَ الْقُرْآنِ."
+      },
+      {
+        no: 12, type: "PG", cog: "C1", topic: "Tata Bahasa Arab • Bilangan Bertingkat (الأعداد الترتيبية)",
+        narasi: `<div class="arab">الْأَئِمَّةُ الْأَرْبَعَةُ هُمْ: الْإِمَامُ أَبُو حَنِيفَةَ، وَالْإِمَامُ مَالِكٌ، وَالْإِمَامُ الشَّافِعِيُّ، وَالْإِمَامُ أَحْمَدُ بْنُ حَنْبَلٍ.</div>`,
+        question: "Berdasarkan urutan dalam kalimat tersebut, bilangan bertingkat yang tepat untuk urutan Imam Syafi'i adalah...",
+        options: [
+          "<span class='arab-inline'>الْأَوَّلُ</span> (pertama)",
+          "<span class='arab-inline'>الثَّانِي</span> (kedua)",
+          "<span class='arab-inline'>الثَّالِثُ</span> (ketiga)",
+          "<span class='arab-inline'>الرَّابِعُ</span> (keempat)",
+          "<span class='arab-inline'>الْخَامِسُ</span> (kelima)"
+        ],
+        answer: 2,
+        bahas: "Urutan dalam kalimat: 1. Abu Hanifah (الْأَوَّلُ), 2. Malik (الثَّانِي), 3. Asy-Syafi'i (الثَّالِثُ), 4. Ahmad bin Hambal (الرَّابِعُ)."
+      },
+      {
+        no: 13, type: "PG", cog: "C3", topic: "Tokoh Ilmuwan Muslim • Ulama Bidang Ilmu Agama",
+        narasi: "Perhatikan daftar nama tokoh Muslim berikut: (1) Imam Bukhari, (2) Ibnu Sina, (3) Imam Al-Ghazali, (4) Jabir bin Hayyan, (5) Imam Asy-Syafi'i, (6) Al-Khawarizmi.",
+        question: "Kelompok tokoh Muslim yang termasuk ulama bidang ilmu agama (Hadis, Fikih, Tasawuf/Akidah) ditunjukkan oleh nomor...",
+        options: ["(1), (2), dan (4)", "(1), (3), dan (5)", "(2), (4), dan (6)", "(3), (4), dan (6)", "(2), (5), dan (6)"],
+        answer: 1,
+        bahas: "Imam Bukhari (ilmu hadis), Imam Al-Ghazali (tasawuf/fikih/filsafat Islam), dan Imam Asy-Syafi'i (fikih/usul fikih) adalah ulama bidang ilmu agama. Sedangkan Ibnu Sina, Jabir bin Hayyan, dan Al-Khawarizmi adalah ilmuwan ilmu umum."
+      },
+      {
+        no: 14, type: "PG", cog: "C3", topic: "Hiwar • Menyusun Pertanyaan Tentang Gelar Hujjatul Islam",
+        narasi: `<div class="arab">أَحْمَدُ : .......................... ؟<br/>سَلْمَانُ : لُقِّبَ الْإِمَامُ الْغَزَالِيُّ بِـ "حُجَّةِ الْإِسْلَامِ".</div>`,
+        question: "Pertanyaan yang paling sesuai untuk melengkapi dialog tentang gelar Hujjatul Islam tersebut adalah...",
+        options: [
+          "<span class='arab-inline'>أَيْنَ وُلِدَ الْإِمَامُ الْغَزَالِيُّ؟</span>",
+          "<span class='arab-inline'>بِمَاذَا لُقِّبَ الْإِمَامُ الْغَزَالِيُّ؟</span>",
+          "<span class='arab-inline'>مَتَى تُوُفِّيَ الْإِمَامُ الْغَزَالِيُّ؟</span>",
+          "<span class='arab-inline'>كَمْ كِتَابًا أَلَّفَ الْغَزَالِيُّ؟</span>",
+          "<span class='arab-inline'>مَا اسْمُ وَالِدِ الْغَزَالِيِّ؟</span>"
+        ],
+        answer: 1,
+        bahas: "Jawaban Salmān berbunyi 'Luqqibal-Imām al-Ghazālī bi-Ḥujjatil-Islām' (Imam Al-Ghazali digelari Hujjatul Islam). Maka pertanyaannya adalah 'Bimāżā luqqibal-Imām al-Ghazālī?' (Dengan gelar apa Imam Al-Ghazali dijuluki?)."
+      },
+      {
+        no: 15, type: "PG", cog: "C4", topic: "Tokoh Ilmuwan Muslim • Analisis Ketepatan Biografi Imam Bukhari",
+        narasi: `<div class="arab">وُلِدَ الْإِمَامُ الْبُخَارِيُّ فِي بُخَارَى، وَرَحَلَ فِي طَلَبِ الْعِلْمِ، وَأَلَّفَ كِتَابَ "<u>الْقَانُونِ فِي الطِّبِّ</u>" الَّذِي يَجْمَعُ الْأَحَادِيثَ الصَّحِيحَةَ.</div>`,
+        question: "Informasi atau nama kitab yang TIDAK tepat dalam kalimat biografi Imam Bukhari di atas adalah...",
+        options: [
+          "<span class='arab-inline'>بُخَارَى</span>",
+          "<span class='arab-inline'>طَلَبِ الْعِلْمِ</span>",
+          "<span class='arab-inline'>الْقَانُونِ فِي الطِّبِّ</span>",
+          "<span class='arab-inline'>الْأَحَادِيثَ الصَّحِيحَةَ</span>",
+          "<span class='arab-inline'>وُلِدَ</span>"
+        ],
+        answer: 2,
+        bahas: "Kitab hadis sahih karya Imam Bukhari adalah 'Shahih al-Bukhari' (الْجَامِعُ الصَّحِيحُ), sedangkan 'Al-Qanun fi ath-Thibb' (الْقَانُونُ فِي الطِّبِّ) adalah kitab kedokteran karya Ibnu Sina."
+      },
+      {
+        no: 16, type: "PG", cog: "C2", topic: "Tokoh Ilmuwan Muslim • Gagasan Utama Perjalanan Imam Bukhari",
+        narasi: `<div class="arab">رَحَلَ الْإِمَامُ الْبُخَارِيُّ إِلَى كَثِيرٍ مِنَ الْبِلَادِ مِثْلِ مَكَّةَ وَالْمَدِينَةِ وَبَغْدَادَ وَالشَّامِ وَمِصْرَ لِجَمْعِ الْأَحَادِيثِ النَّبَوِيَّةِ وَالتَّأَكُّدِ مِنْ صِحَّتِهَا.</div>`,
+        question: "Gagasan utama paragraf tersebut adalah...",
+        options: [
+          "Keindahan arsitektur kota Baghdad dan Kairo",
+          "Perjalanan Imam Bukhari ke berbagai negeri untuk mengumpulkan dan memverifikasi hadis Nabi SAW",
+          "Perdagangan sutra antara Bukhara dan Makkah",
+          "Biografi guru-guru Imam Bukhari di Andalusia",
+          "Jumlah penduduk kota Madinah pada abad ke-3 Hijriah"
+        ],
+        answer: 1,
+        bahas: "Kalimat menjelaskan rihlah ilmiah Imam Bukhari ke berbagai negeri (Makkah, Madinah, Baghdad, Syam, Mesir) untuk mengumpulkan dan meneliti kesahihan hadis."
+      },
+      {
+        no: 17, type: "PG", cog: "C1", topic: "Kosakata Bahasa Arab • Bentuk Mufrad",
+        narasi: `<div class="arab">سَافَرَ الْإِمَامُ الْبُخَارِيُّ إِلَى <u>الْمُدُنِ</u> الْعِلْمِيَّةِ الْمَشْهُورَةِ.</div>`,
+        question: "Bentuk tunggal (مُفْرَد) dari kosakata (الْمُدُنُ) yang berarti 'kota-kota' adalah...",
+        options: [
+          "<span class='arab-inline'>مَيْدَانٌ</span>",
+          "<span class='arab-inline'>مَدِينَةٌ</span>",
+          "<span class='arab-inline'>دَوْلَةٌ</span>",
+          "<span class='arab-inline'>قَرْيَةٌ</span>",
+          "<span class='arab-inline'>بَلَدٌ</span>"
+        ],
+        answer: 1,
+        bahas: "الْمُدُنُ adalah jamak taksir dari kata tunggal (mufrad) مَدِينَةٌ (kota)."
+      },
+      {
+        no: 18, type: "PG", cog: "C2", topic: "Nahwu • Fi'il Mabni Lil Ma'lum",
+        narasi: `<div class="arab"><u>كَتَبَ</u> الْإِمَامُ الْبُخَارِيُّ الصَّحِيحَ فِي سِتَّ عَشْرَةَ سَنَةً، بَعْدَ أَنْ <u>سُمِعَ</u> كَلَامُ شُيُوخِهِ وَ<u>جُمِعَتِ</u> الْأَحَادِيثُ.</div>`,
+        question: "Berdasarkan kalimat tersebut, kata kerja yang merupakan fi'il mabni lil ma'lum (kata kerja aktif) adalah...",
+        options: [
+          "<span class='arab-inline'>سُمِعَ</span>",
+          "<span class='arab-inline'>جُمِعَتْ</span>",
+          "<span class='arab-inline'>كَتَبَ</span>",
+          "<span class='arab-inline'>سِتَّ عَشْرَةَ</span>",
+          "<span class='arab-inline'>الصَّحِيحَ</span>"
+        ],
+        answer: 2,
+        bahas: "كَتَبَ (telah menulis) adalah fi'il madhi mabni lil ma'lum (aktif) dengan fa'ilnya الْإِمَامُ الْبُخَارِيُّ. Adapun سُمِعَ dan جُمِعَتْ berpola fu'ila (mabni lil majhul / pasif)."
+      },
+      {
+        no: 19, type: "PG", cog: "C1", topic: "Kosakata Bahasa Arab • Sinonim (مرادف)",
+        narasi: `<div class="arab"><u>بَلَغَ</u> الْعُلَمَاءُ الْمُسْلِمُونَ مَكَانَةً رَفِيعَةً فِي تَارِيخِ الْعِلْمِ.</div>`,
+        question: "Sinonim (مُرَادِف) dari kata (بَلَغَ) berdasarkan konteks kalimat tersebut adalah...",
+        options: [
+          "<span class='arab-inline'>تَرَكَ</span> (meninggalkan)",
+          "<span class='arab-inline'>وَصَلَ إِلَى</span> (mencapai/sampai pada)",
+          "<span class='arab-inline'>رَجَعَ</span> (kembali)",
+          "<span class='arab-inline'>نَسِيَ</span> (melupakan)",
+          "<span class='arab-inline'>مَنَعَ</span> (melarang)"
+        ],
+        answer: 1,
+        bahas: "Kata بَلَغَ dalam konteks mencapai kedudukan tinggi bersinonim dengan وَصَلَ إِلَى (mencapai)."
+      },
+      {
+        no: 20, type: "PG", cog: "C2", topic: "Pemahaman Teks • Informasi Rinci dalam Paragraf",
+        narasi: `<div class="arab">زَارَ الْإِمَامُ الْبُخَارِيُّ مُدُنًا عَدِيدَةً لِطَلَبِ الْحَدِيثِ، مِنْهَا: مَكَّةُ، وَالْمَدِينَةُ، وَبَغْدَادُ، وَالْبَصْرَةُ، وَالْكُوفَةُ، وَدِمَشْقُ.</div>`,
+        question: "Berapa jumlah kota yang disebutkan secara tersurat dalam paragraf perjalanan Imam Bukhari tersebut?",
+        options: [
+          "4 kota (أَرْبَعُ مُدُنٍ)",
+          "5 kota (خَمْسُ مُدُنٍ)",
+          "6 kota (سِتُّ مُدُنٍ)",
+          "7 kota (سَبْعُ مُدُنٍ)",
+          "8 kota (ثَمَانِي مُدُنٍ)"
+        ],
+        answer: 2,
+        bahas: "Kota yang disebutkan ada 6: (1) Makkah, (2) Madinah, (3) Baghdad, (4) Bashrah, (5) Kufah, (6) Damaskus."
+      },
+      {
+        no: 21, type: "PG", cog: "C1", topic: "Tokoh Ilmuwan Muslim • Kitab Al-Hawi (Kedokteran)",
+        narasi: `<div class="arab">هُوَ طَبِيبٌ مُسْلِمٌ مَشْهُورٌ، أَلَّفَ الْمَوْسُوعَةَ الطِّبِّيَّةَ الْكَبِيرَةَ الْمَعْرُوفَةَ بِكِتَابِ "الْحَاوِي فِي الطِّبِّ".</div>`,
+        question: "Ilmuwan Muslim bidang kedokteran yang menulis kitab Al-Hawi (الْحَاوِي) berdasarkan informasi tersebut adalah...",
+        options: ["Ibnu Sina", "Abu Bakar Ar-Razi", "Jabir bin Hayyan", "Al-Khawarizmi", "Ibnu Khaldun"],
+        answer: 1,
+        bahas: "Abu Bakar Muhammad bin Zakariya Ar-Razi adalah dokter muslim terkenal penulis kitab ensiklopedia kedokteran 'Al-Hawi fi ath-Thibb'."
+      },
+      {
+        no: 22, type: "PG", cog: "C1", topic: "Tokoh Ilmuwan Muslim • Jabir bin Hayyan & Ilmu Kimia",
+        narasi: `<div class="arab">يُلَقَّبُ بِأَبِي الْكِيمِيَاءِ، وَمِنْ أَشْهَرِ مُؤَلَّفَاتِهِ كِتَابُ "أَسْرَارِ الْكِيمِيَاءِ" وَكِتَابُ "السَّبْعِينَ".</div>`,
+        question: "Ilmuwan Muslim yang menulis kitab Asrar al-Kimiya (أَسْرَارُ الْكِيمِيَاءِ) dan dijuluki Bapak Ilmu Kimia adalah...",
+        options: ["Al-Biruni", "Jabir bin Hayyan", "Al-Kindi", "Ibnu Rusyd", "Al-Idrisi"],
+        answer: 1,
+        bahas: "Jabir bin Hayyan (Geber) adalah perintis ilmu kimia modern dan penulis kitab Asrar al-Kimiya."
+      },
+      {
+        no: 23, type: "PG", cog: "C1", topic: "Tokoh Ilmuwan Muslim • Ibnu Sina & Al-Qanun fi ath-Thibb",
+        narasi: `<div class="arab">يُعَدُّ كِتَابُ "الْقَانُونُ فِي الطِّبِّ" مَرْجِعًا رَئِيسِيًّا فِي الْجَامِعَاتِ الْأُورُوبِّيَّةِ لِعِدَّةِ قُرُونٍ.</div>`,
+        question: "Tokoh ilmuwan Muslim yang menulis kitab Al-Qanun fi ath-Thibb (الْقَانُونُ فِي الطِّبِّ) adalah...",
+        options: ["Imam Al-Ghazali", "Ibnu Sina", "Jabir bin Hayyan", "Al-Farabi", "Al-Khawarizmi"],
+        answer: 1,
+        bahas: "Ibnu Sina (Avicenna) adalah penulis kitab kedokteran monumental Al-Qanun fi ath-Thibb (The Canon of Medicine)."
+      },
+      {
+        no: 24, type: "PG", cog: "C3", topic: "Tokoh Ilmuwan Muslim • Ilmuwan Bidang Ilmu Umum",
+        narasi: "Perhatikan daftar nama berikut: (1) Jabir bin Hayyan, (2) Imam Malik, (3) Ibnu Sina, (4) Al-Khawarizmi, (5) Imam Bukhari, (6) Al-Biruni.",
+        question: "Kelompok tokoh yang berkaitan dengan bidang ilmu umum (Kimia, Kedokteran, Matematika, Astronomi) adalah...",
+        options: ["(1), (2), dan (5)", "(1), (3), (4), dan (6)", "(2), (3), dan (5)", "(2), (4), dan (5)", "(3), (5), dan (6)"],
+        answer: 1,
+        bahas: "Jabir bin Hayyan (kimia), Ibnu Sina (kedokteran), Al-Khawarizmi (matematika), dan Al-Biruni (astronomi/geografi) adalah ilmuwan bidang ilmu umum."
+      },
+      {
+        no: 25, type: "PG", cog: "C3", topic: "Hiwar • Pertanyaan Tentang Karya Terkenal Ibnu Sina",
+        narasi: `<div class="arab">فَاطِمَةُ : .......................... ؟<br/>عَائِشَةُ : أَشْهَرُ مُؤَلَّفَاتِ ابْنِ سِينَا هُوَ كِتَابُ "الْقَانُونُ فِي الطِّبِّ".</div>`,
+        question: "Bentuk pertanyaan yang tepat untuk melengkapi dialog tersebut adalah...",
+        options: [
+          "<span class='arab-inline'>مَتَى وُلِدَ ابْنُ سِينَا؟</span>",
+          "<span class='arab-inline'>مَا أَشْهَرُ مُؤَلَّفَاتِ ابْنِ سِينَا؟</span>",
+          "<span class='arab-inline'>أَيْنَ عَاشَ ابْنُ سِينَا؟</span>",
+          "<span class='arab-inline'>لِمَاذَا دَرَسَ ابْنُ سِينَا الطِّبَّ؟</span>",
+          "<span class='arab-inline'>هَلْ سَافَرَ ابْنُ سِينَا إِلَى مِصْرَ؟</span>"
+        ],
+        answer: 1,
+        bahas: "Pertanyaan 'Mā asyharu mu'allafāti Ibni Sīnā?' (Apa karya paling terkenal Ibnu Sina?) tepat berpasangan dengan jawaban 'Asyharu mu'allafāti Ibni Sīnā huwa kitābul-Qānūn fiṭ-Ṭibb'."
+      },
+      {
+        no: 26, type: "PG", cog: "C4", topic: "Tokoh Ilmuwan Muslim • Analisis Pernyataan Jabir bin Hayyan",
+        narasi: `<div class="arab">جَابِرُ بْنُ حَيَّانَ عَالِمٌ مُسْلِمٌ بَرَعَ فِي عِلْمِ الْكِيمِيَاءِ، وَاعْتَمَدَ عَلَى التَّجْرِبَةِ الْعَمَلِيَّةِ، وَأَلَّفَ كِتَابَ "<u>صَحِيحِ مُسْلِمٍ</u>".</div>`,
+        question: "Informasi atau kata yang TIDAK tepat dalam pernyataan tentang Jabir bin Hayyan di atas adalah...",
+        options: [
+          "<span class='arab-inline'>عَالِمٌ مُسْلِمٌ</span>",
+          "<span class='arab-inline'>عِلْمِ الْكِيمِيَاءِ</span>",
+          "<span class='arab-inline'>التَّجْرِبَةِ الْعَمَلِيَّةِ</span>",
+          "<span class='arab-inline'>صَحِيحِ مُسْلِمٍ</span>",
+          "<span class='arab-inline'>بَرَعَ</span>"
+        ],
+        answer: 3,
+        bahas: "Shahih Muslim adalah kitab hadis karya Imam Muslim, bukan karya Jabir bin Hayyan."
+      },
+      {
+        no: 27, type: "PG", cog: "C1", topic: "Tokoh Ilmuwan Muslim • Informasi Kuantitatif Karya Ibnu Sina",
+        narasi: `<div class="arab">تُرْجِمَتْ كُتُبُ ابْنِ سِينَا إِلَى <u>عَشْرِ</u> لُغَاتٍ أَجْنَبِيَّةٍ مِثْلِ اللَّاتِينِيَّةِ وَالْإِنْجِلِيزِيَّةِ وَالْفَرَنْسِيَّةِ.</div>`,
+        question: "Ungkapan bilangan yang sesuai dengan arti kata bergaris bawah (عَشْرِ لُغَاتٍ) adalah...",
+        options: ["5 bahasa asing", "7 bahasa asing", "10 bahasa asing", "12 bahasa asing", "20 bahasa asing"],
+        answer: 2,
+        bahas: "عَشْرِ لُغَاتٍ berarti 'sepuluh (10) bahasa'."
+      },
+      {
+        no: 28, type: "PG", cog: "C2", topic: "Sharaf • Fi'il Madhi Mabni Lil Majhul",
+        narasi: `<div class="arab"><u>تُرْجِمَ</u> كِتَابُ الْقَانُونِ إِلَى اللُّغَةِ اللَّاتِينِيَّةِ.</div>`,
+        question: "Klasifikasi bentuk kata (تُرْجِمَ) berdasarkan jenis waktu dan bentuk pelakunya adalah...",
+        options: [
+          "Fi'il madhi mabni lil ma'lum (kata kerja aktif lampau)",
+          "Fi'il madhi mabni lil majhul (kata kerja pasif lampau)",
+          "Fi'il mudhari' mabni lil majhul (kata kerja pasif sekarang)",
+          "Fi'il amr (kata kerja perintah)",
+          "Isim maf'ul (kata benda pasif)"
+        ],
+        answer: 1,
+        bahas: "تُرْجِمَ (telah diterjemahkan) berwazan فُعْلِلَ (dhammah huruf pertama, kasrah sebelum akhir) yang merupakan fi'il madhi mabni lil majhul."
+      },
+      {
+        no: 29, type: "PG", cog: "C1", topic: "Kosakata Bahasa Arab • Antonim (مضاد)",
+        narasi: `<div class="arab">بَلَغَتْ نَهْضَةُ الْعُلُومِ مَرْحَلَةً مُهِمَّةً وَلَمْ تَكُنْ <u>نِهَايَةً</u> لِلْإِبْدَاعِ.</div>`,
+        question: "Antonim (مُضَادّ) dari kosakata (نِهَايَةٌ) yang berarti 'akhir' adalah...",
+        options: [
+          "<span class='arab-inline'>بِدَايَةٌ</span> (awal/permulaan)",
+          "<span class='arab-inline'>خَاتِمَةٌ</span> (penutup)",
+          "<span class='arab-inline'>غَايَةٌ</span> (tujuan)",
+          "<span class='arab-inline'>نَتِيجَةٌ</span> (hasil)",
+          "<span class='arab-inline'>وَسَطٌ</span> (tengah)"
+        ],
+        answer: 0,
+        bahas: "نِهَايَةٌ berarti akhir/penghujung, antonimnya adalah بِدَايَةٌ (permulaan/awal)."
+      },
+      {
+        no: 30, type: "PG", cog: "C2", topic: "Sharaf • Fi'il Mudhari' Mabni Lil Majhul",
+        narasi: `<div class="arab"><u>يُدْرَسُ</u> كِتَابُ ابْنِ سِينَا فِي الْجَامِعَاتِ الْأُورُوبِّيَّةِ.</div>`,
+        question: "Jenis fi'il dari kata (يُدْرَسُ) berdasarkan bentuk waktu dan konstruksi pasifnya adalah...",
+        options: [
+          "Fi'il madhi mabni lil majhul",
+          "Fi'il mudhari' mabni lil ma'lum",
+          "Fi'il mudhari' mabni lil majhul",
+          "Fi'il madhi mabni lil ma'lum",
+          "Fi'il amr"
+        ],
+        answer: 2,
+        bahas: "يُدْرَسُ (dipelajari/sedang dipelajari) diawali ya' mudhara'ah berharakat dhammah dan huruf sebelum akhir berharakat fathah (يُفْعَلُ), sehingga merupakan fi'il mudhari' mabni lil majhul."
+      },
+      {
+        no: 31, type: "PGK_BS", cog: "C2", topic: "Faktor Perkembangan Peradaban Islam",
+        narasi: "Peradaban Islam mengalami kemajuan pesat pada abad pertengahan karena berbagai faktor pendorong internal maupun eksternal.",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan berikut tentang faktor yang memengaruhi perkembangan peradaban Islam!",
+        statements: [
+          "Dorongan ajaran Al-Qur'an dan Hadis untuk menuntut ilmu, meneliti alam, dan menggunakan akal menjadi faktor utama kemajuan.",
+          "Gerakan penerjemahan buku-buku ilmu pengetahuan dari Yunani, Persia, dan India ke dalam bahasa Arab di Baitul Hikmah.",
+          "Dukungan penuh para khalifah terhadap ilmuwan, pendirian perpustakaan, observatorium, dan rumah sakit.",
+          "Kebijakan khalifah Abbasiyah melarang umat Islam mempelajari ilmu kedokteran, matematika, dan astronomi.",
+          "Keterbukaan peradaban Islam dalam berinteraksi dengan budaya lain tanpa meninggalkan prinsip tauhid."
+        ],
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (justru ilmu pengetahuan umum didorong dan difasilitasi penuh).\n5) BENAR."
+      },
+      {
+        no: 32, type: "PGK_BS", cog: "C3", topic: "Nahwu • Al-Asma' Al-Khamsah (الأسماء الخمسة)",
+        narasi: "Al-Asma' Al-Khamsah (أَبُو، أَخُو، حَمُو، فُو، ذُو) di-i'rab dengan huruf: rafa' dengan wawu (و), nashab dengan alif (ا), dan jar dengan ya' (ي) apabila bersambung dengan selain ya' mutakallim.",
+        question: "Tentukan ketepatan (Benar/Salah) penggunaan Al-Asma' Al-Khamsah dalam kalimat-kalimat berikut!",
+        statements: [
+          "جَاءَ أَبُوكَ إِلَى الْمَدْرَسَةِ — Tepat karena أَبُوكَ berkedudukan rafa' (fa'il) dengan tanda wawu.",
+          "رَأَيْتُ أَخَاكَ فِي الْمَسْجِدِ — Tepat karena أَخَاكَ berkedudukan nashab (maf'ul bih) dengan tanda alif.",
+          "سَلَّمْتُ عَلَى أَبِيكَ — Tepat karena أَبِيكَ berkedudukan jar setelah huruf عَلَى dengan tanda ya'.",
+          "إِنَّ أَبُوكَ عَالِمٌ كَبِيرٌ — Tepat karena isim إِنَّ harus rafa' dengan wawu.",
+          "هٰذَا الرَّجُلُ ذُو عِلْمٍ وَاسِعٍ — Tepat karena ذُو berkedudukan rafa' (khabar) dengan tanda wawu."
+        ],
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (isim إِنَّ harus nashab dengan alif: إِنَّ أَبَاكَ عَالِمٌ).\n5) BENAR."
+      },
+      {
+        no: 33, type: "PGK_BS", cog: "C3", topic: "Nahwu • Al-Af'al Al-Khamsah (الأفعال الخمسة)",
+        narasi: "Al-Af'al Al-Khamsah adalah setiap fi'il mudhari' yang bersambung dengan alif itsnain (ان), wawu jama'ah (ون), atau ya' mukhathabah (ين).",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai keberadaan Al-Af'al Al-Khamsah dalam kalimat berikut!",
+        statements: [
+          "Kalimat (الطُّلَّابُ يَكْتُبُونَ الدَّرْسَ) mengandung al-af'al al-khamsah yaitu يَكْتُبُونَ.",
+          "Kalimat (الطَّالِبَانِ يَذْهَبَانِ إِلَى الْمَكْتَبَةِ) mengandung al-af'al al-khamsah yaitu يَذْهَبَانِ.",
+          "Kalimat (أَنْتِ تَقْرَئِينَ الْكِتَابَ) mengandung al-af'al al-khamsah yaitu تَقْرَئِينَ.",
+          "Kalimat (الطَّالِبُ يَكْتُبُ الدَّرْسَ) mengandung al-af'al al-khamsah yaitu يَكْتُبُ.",
+          "Kalimat (أَنْتُمْ تَجْتَهِدُونَ فِي الطَّلَبِ) mengandung al-af'al al-khamsah yaitu تَجْتَهِدُونَ."
+        ],
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (يَكْتُبُ adalah fi'il mudhari' mufrad biasa, bukan af'alul khamsah).\n5) BENAR."
+      },
+      {
+        no: 34, type: "PGK_BS", cog: "C2", topic: "Biografi dan Karya Imam Bukhari",
+        narasi: "Imam Muhammad bin Ismail Al-Bukhari (194–256 H) adalah ulama hadis terkemuka sepanjang sejarah Islam.",
+        question: "Nilailah kebenaran (Benar/Salah) pernyataan tentang identitas, gelar, dan karya Imam Bukhari berikut!",
+        statements: [
+          "Nama lengkap beliau adalah Abu Abdillah Muhammad bin Ismail Al-Bukhari.",
+          "Beliau mendapat gelar 'Amirul Mukminin fil Hadis' karena ketelitian dan hafalannya yang luar biasa.",
+          "Karya terbesar beliau adalah Al-Jami' ash-Shahih yang dikenal luas sebagai Shahih al-Bukhari.",
+          "Imam Bukhari menyusun kitab Shahih-nya dengan menyeleksi hadis-hadis secara sangat ketat selama sekitar 16 tahun.",
+          "Imam Bukhari lahir di kota Kairo dan menulis kitab Ihya' Ulumiddin."
+        ],
+        answer: ["B", "B", "B", "B", "S"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) BENAR.\n5) SALAH (Imam Bukhari lahir di Bukhara; Ihya' Ulumiddin adalah karya Imam Al-Ghazali)."
+      },
+      {
+        no: 35, type: "PGK_BS", cog: "C2", topic: "Biografi dan Pemikiran Imam Al-Ghazali",
+        narasi: "Abu Hamid Muhammad bin Muhammad Al-Ghazali (450–505 H) merupakan ulama besar yang pemikirannya memengaruhi dunia Islam.",
+        question: "Nilailah kebenaran (Benar/Salah) pernyataan tentang biografi, gelar, karya, dan pemikiran Imam Al-Ghazali berikut!",
+        statements: [
+          "Imam Al-Ghazali lahir di kota Thus, Khurasan (Persia) dan pernah mengajar di Madrasah Nizhamiyah Baghdad.",
+          "Beliau dijuluki 'Hujjatul Islam' karena kepiawaiannya membela akidah Islam dengan argumen rasional dan spiritual.",
+          "Karya monumental beliau yang memadukan fikih, akhlak, dan tasawuf adalah kitab Ihya' Ulumiddin.",
+          "Dalam kitab Tahafut al-Falasifah, beliau mengkritik pemikiran filsafat yang bertentangan dengan akidah Islam.",
+          "Imam Al-Ghazali merupakan penemu rumus aljabar dan penulis kitab Al-Jabr wal-Muqabalah."
+        ],
+        answer: ["B", "B", "B", "B", "S"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) BENAR.\n5) SALAH (penulis Al-Jabr wal-Muqabalah adalah Al-Khawarizmi)."
+      },
+      {
+        no: 36, type: "PGK_CHECK", cog: "C3", topic: "Nahwu • Fi'il Mabni Lil Ma'lum (Kata Kerja Aktif)",
+        narasi: "Fi'il mabni lil ma'lum adalah kata kerja aktif yang menyebutkan pelakunya (fa'il) dalam kalimat.",
+        question: "Pilihlah kalimat-kalimat yang mengandung fi'il mabni lil ma'lum (kata kerja aktif)! (Pilih lebih dari satu)",
+        options: [
+          "<span class='arab-inline'>قَرَأَ الطَّالِبُ كِتَابَ التَّارِيخِ.</span>",
+          "<span class='arab-inline'>يَشْرَحُ الْأُسْتَاذُ الدَّرْسَ بِوُضُوحٍ.</span>",
+          "<span class='arab-inline'>فُتِحَ بَابُ الْمَكْتَبَةِ صَبَاحًا.</span>",
+          "<span class='arab-inline'>كَتَبَتْ عَائِشَةُ مَقَالَةً عِلْمِيَّةً.</span>",
+          "<span class='arab-inline'>أَلَّفَ ابْنُ سِينَا كِتَابَ الْقَانُونِ.</span>"
+        ],
+        answer: [0, 1, 3, 4],
+        bahas: "Kalimat 1 (قَرَأَ), 2 (يَشْرَحُ), 4 (كَتَبَتْ), dan 5 (أَلَّفَ) adalah fi'il mabni lil ma'lum (aktif). Kalimat 3 (فُتِحَ) adalah fi'il mabni lil majhul (pasif: dibuka)."
+      },
+      {
+        no: 37, type: "PGK_CHECK", cog: "C2", topic: "Ulama Bidang Ilmu Agama & Kontribusinya",
+        narasi: "Para ulama Muslim mewariskan karya dan kontribusi penting dalam ilmu-ilmu keislaman (Hadis, Fikih, Tafsir, dan Tasawuf).",
+        question: "Pilihlah pernyataan yang SESUAI antara tokoh Muslim bidang ilmu agama dengan kontribusinya! (Pilih lebih dari satu)",
+        options: [
+          "Imam Bukhari — Ulama ahli hadis yang menyusun kitab Shahih al-Bukhari.",
+          "Imam Asy-Syafi'i — Ulama fikih yang merumuskan kaidah Usul Fikih dalam kitab Ar-Risalah.",
+          "Imam Al-Ghazali — Ulama yang memadukan ilmu fikih dan tasawuf dalam kitab Ihya' Ulumiddin.",
+          "Jabir bin Hayyan — Ulama ahli hadis yang menyusun kitab Shahih Muslim.",
+          "Imam Malik bin Anas — Ulama pendiri Mazhab Maliki yang menyusun kitab Al-Muwaththa'."
+        ],
+        answer: [0, 1, 2, 4],
+        bahas: "Pernyataan 1, 2, 3, dan 5 benar. Pernyataan 4 salah karena Jabir bin Hayyan adalah ilmuwan kimia, sedangkan penyusun Shahih Muslim adalah Imam Muslim."
+      },
+      {
+        no: 38, type: "PGK_CHECK", cog: "C3", topic: "Sharaf • Fi'il Madhi Mabni Lil Majhul",
+        narasi: "Fi'il madhi mabni lil majhul (kata kerja pasif lampau) dibentuk dengan mendhammahkan huruf pertama dan mengkasrahkan huruf sebelum akhir (seperti فُعِلَ atau تُرْجِمَ).",
+        question: "Pilihlah kalimat-kalimat yang mengandung fi'il madhi mabni lil majhul! (Pilih lebih dari satu)",
+        options: [
+          "<span class='arab-inline'>كُتِبَ الدَّرْسُ عَلَى السَّبُّورَةِ.</span>",
+          "<span class='arab-inline'>وُلِدَ الْإِمَامُ الشَّافِعِيُّ فِي غَزَّةَ.</span>",
+          "<span class='arab-inline'>تُرْجِمَتْ كُتُبُ الْعُلَمَاءِ إِلَى اللَّاتِينِيَّةِ.</span>",
+          "<span class='arab-inline'>دَرَسَ الطُّلَّابُ فِي الْمَعْمَلِ.</span>",
+          "<span class='arab-inline'>بُنِيَتْ مَدِينَةُ بَغْدَادَ فِي الْعَصْرِ الْعَبَّاسِيِّ.</span>"
+        ],
+        answer: [0, 1, 2, 4],
+        bahas: "Kalimat 1 (كُتِبَ = ditulis), 2 (وُلِدَ = dilahirkan), 3 (تُرْجِمَتْ = diterjemahkan), dan 5 (بُنِيَتْ = dibangun) adalah fi'il madhi mabni lil majhul. Kalimat 4 (دَرَسَ) adalah mabni lil ma'lum (aktif)."
+      },
+      {
+        no: 39, type: "PGK_CHECK", cog: "C1", topic: "Biografi dan Karya Ibnu Sina",
+        narasi: "Ibnu Sina (370–428 H / 980–1037 M) adalah salah satu ilmuwan polimatik terbesar dalam sejarah peradaban Islam.",
+        question: "Pilihlah pernyataan-pernyataan yang SESUAI dengan identitas, bidang keilmuan, dan karya Ibnu Sina! (Pilih lebih dari satu)",
+        options: [
+          "Di dunia Barat, Ibnu Sina dikenal dengan nama Avicenna dan dijuluki Bapak Kedokteran Modern.",
+          "Beliau lahir di Afshana dekat Bukhara dan menguasai berbagai ilmu sejak usia muda.",
+          "Karya utamanya di bidang kedokteran adalah Al-Qanun fi ath-Thibb (The Canon of Medicine).",
+          "Di bidang filsafat dan sains, beliau menulis kitab ensiklopedis berjudul Asy-Syifa'.",
+          "Ibnu Sina hanya menekuni ilmu nahwu dan tidak pernah menulis di bidang kedokteran."
+        ],
+        answer: [0, 1, 2, 3],
+        bahas: "Pernyataan 1, 2, 3, dan 4 sesuai dengan biografi dan karya Ibnu Sina. Pernyataan 5 salah."
+      },
+      {
+        no: 40, type: "PGK_CHECK", cog: "C1", topic: "Biografi dan Kontribusi Al-Biruni",
+        narasi: "Abu Raihan Muhammad bin Ahmad Al-Biruni (362–440 H / 973–1048 M) adalah ilmuwan Muslim serba bisa pada masa keemasan Islam.",
+        question: "Pilihlah pernyataan-pernyataan yang SESUAI dengan bidang keilmuan, penemuan, dan karya Al-Biruni! (Pilih lebih dari satu)",
+        options: [
+          "Al-Biruni unggul dalam bidang astronomi, matematika, fisika, geografi, dan sejarah.",
+          "Beliau berhasil menghitung jari-jari dan keliling bumi dengan tingkat akurasi sangat tinggi pada masanya.",
+          "Salah satu karyanya yang terkenal tentang sejarah dan budaya India adalah kitab Tahqiq ma lil-Hind.",
+          "Beliau juga menulis kitab Al-Qanun al-Mas'udi di bidang astronomi.",
+          "Al-Biruni adalah seorang pelukis Eropa abad ke-19 yang menentang ilmu astronomi."
+        ],
+        answer: [0, 1, 2, 3],
+        bahas: "Pernyataan 1, 2, 3, dan 4 benar mengenai keilmuan, kontribusi pengukuran bumi, dan karya Al-Biruni. Pernyataan 5 salah."
+      }
+    ];
+
     /* ============================================================
        4. DAFTAR MATA PELAJARAN (OTOMATIS DARI NAMA FILE ASLI)
     ============================================================ */
@@ -3077,6 +4050,24 @@
         formats: "PG, Benar/Salah, PG Kompleks",
         questions: SKI_QUESTIONS,
         iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 9.75 9.75 0 0 1-9-9Z"/><path d="M17 4v4"/><path d="M15 6h4"/></svg>`
+      },
+      {
+        id: "ekonomi",
+        sourceFile: "sas ekonomi.html",
+        name: formatSubjectName("sas ekonomi.html"),
+        subtitle: "Kelas XII (Fase F) • Pertumbuhan & Pembangunan, Ekonomi Digital, Perdagangan, APBN & Pajak",
+        formats: "PG, Benar/Salah, PG Kompleks",
+        questions: EKONOMI_QUESTIONS,
+        iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>`
+      },
+      {
+        id: "b_arab",
+        sourceFile: "sas b.arab.html",
+        name: formatSubjectName("sas b.arab.html"),
+        subtitle: "Kelas XII • Peradaban Islam, Ilmuwan Muslim, Nahwu & Sharaf",
+        formats: "PG, Benar/Salah, Checklist",
+        questions: B_ARAB_QUESTIONS,
+        iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
       }
     ];
 
