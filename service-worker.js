@@ -1,5 +1,5 @@
 javascript
-const CACHE_NAME = "rasfarilmi-edu-shell-v1";
+const CACHE_NAME = "rasfarilmi-edu-shell-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -27,14 +27,15 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Strategi Network-First dengan fallback Cache agar update lancar dan aman bagi localStorage
+// Hanya tangani aset origin lokal agar GTM / Google Analytics langsung lewat jaringan
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (!event.request.url.startsWith(self.location.origin)) return;
 
   event.respondWith(
     fetch(event.request)
       .then((networkRes) => {
-        if (networkRes && networkRes.status === 200 && event.request.url.startsWith(self.location.origin)) {
+        if (networkRes && networkRes.status === 200) {
           const clone = networkRes.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
