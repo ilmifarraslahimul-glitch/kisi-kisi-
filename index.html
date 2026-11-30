@@ -701,7 +701,7 @@
     /* ================= SUBJECT GRID & CARDS ================= */
     .subject-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 20px;
     }
 
@@ -921,80 +921,14 @@
       line-height: 1.75;
     }
 
-    /* Math, Data Table (Ekonomi), Arabic RTL (B. Arab), Visual SVG helpers */
-    .math {
-      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
-      font-size: 1.06em;
-    }
-
-    .lim {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 4px;
-      line-height: 1.05;
-    }
-
-    .lim-top {
-      font-size: 1.02em;
-      font-weight: 600;
-    }
-
-    .lim-sub {
-      font-size: 0.75em;
-      margin-top: 1px;
-    }
-
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 3px;
-      font-size: 0.9em;
-      line-height: 1.15;
-    }
-
-    .frac .num {
-      border-bottom: 1.5px solid currentColor;
-      padding: 0 4px 2px;
-      text-align: center;
-    }
-
-    .frac .den {
-      padding: 2px 4px 0;
-      text-align: center;
-    }
-
-    .sqrt {
-      display: inline-flex;
-      align-items: baseline;
-    }
-
-    .sqrt-rad {
-      border-top: 1.5px solid currentColor;
-      padding: 0 3px;
-      margin-left: 1px;
-    }
-
-    .step-box {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin: 10px 0;
-      line-height: 1.85;
-      color: var(--text);
-    }
-
+    /* Data Table (Ekonomi & Biologi), Code Sequence (Biologi), Arabic RTL (B. Arab), Visual SVG */
     .data-table {
       width: 100%;
-      max-width: 420px;
+      max-width: 580px;
       border-collapse: collapse;
-      margin: 10px 0 4px;
+      margin: 12px auto;
       background: var(--surface);
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border-strong);
       font-size: 0.9rem;
@@ -1011,6 +945,19 @@
       background: var(--primary-soft);
       color: var(--primary-ink);
       font-weight: 700;
+    }
+
+    .code-seq {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 8px 14px;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 6px 0;
+      letter-spacing: 0.6px;
+      color: var(--text);
     }
 
     .arab {
@@ -1035,7 +982,7 @@
       font-weight: 600;
     }
 
-    /* Visual Box agar SVG tetap jelas di Light maupun Dark Mode */
+    /* Visual Box agar SVG Biologi tetap jelas di Light maupun Dark Mode */
     .visual-box {
       background: #ffffff;
       color: #0f172a;
@@ -1050,7 +997,7 @@
       margin-top: 10px;
       font-size: 0.84rem;
       color: #334155;
-      background: #f0f9ff;
+      background: #f7fee7;
       padding: 8px 12px;
       border-radius: 8px;
       text-align: left;
@@ -1993,1122 +1940,183 @@
     }
 
     /* ============================================================
-       2. HELPER MATEMATIKA & GRAFIK SVG DARI mtk tl.html
+       2. SVG VISUAL DARI biologi.html
     ============================================================ */
-    const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
-    const sqrt = (inner) => `<span class="sqrt">√<span class="sqrt-rad">${inner}</span></span>`;
-    const lim = (sub) => `<span class="lim"><span class="lim-top">lim</span><span class="lim-sub">${sub}</span></span>`;
-
-    function buildCurvePath(fn, xStart, xEnd, step, mapX, mapY) {
-      let d = "";
-      for (let x = xStart; x <= xEnd + 1e-6; x += step) {
-        const px = mapX(x).toFixed(1);
-        const py = mapY(fn(x)).toFixed(1);
-        d += (d === "" ? `M ${px} ${py}` : ` L ${px} ${py}`);
-      }
-      return d;
-    }
-
-    const SVG_Q1 = (() => {
-      const ox = 80, oy = 215, sx = 40, sy = 28;
-      const px = x => ox + x * sx;
-      const py = y => oy - y * sy;
-      let grid = "";
-      for (let x = -1; x <= 7; x++) {
-        grid += `<line x1="${px(x)}" y1="${py(6)}" x2="${px(x)}" y2="${py(-0.6)}" stroke="#e4e4e7" stroke-width="1"/>`;
-        if (x !== 0) grid += `<text x="${px(x)}" y="${oy + 15}" text-anchor="middle" font-size="10.5" fill="#475569">${x}</text>`;
-      }
-      for (let y = 0; y <= 6; y++) {
-        grid += `<line x1="${px(-1)}" y1="${py(y)}" x2="${px(7)}" y2="${py(y)}" stroke="#e4e4e7" stroke-width="1"/>`;
-        if (y !== 0) grid += `<text x="${ox - 9}" y="${py(y) + 4}" text-anchor="end" font-size="10.5" fill="#475569">${y}</text>`;
-      }
-      return `
-        <div class="visual-box">
-          <svg width="420" height="260" viewBox="0 0 420 260" style="width:100%; max-width:420px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L7,3 z" fill="#18181b"/>
-              </marker>
-            </defs>
-            ${grid}
-            <line x1="${px(-1.2)}" y1="${oy}" x2="${px(7.4)}" y2="${oy}" stroke="#18181b" stroke-width="1.8" marker-end="url(#arr1)"/>
-            <line x1="${ox}" y1="${py(-0.8)}" x2="${ox}" y2="${py(6.4)}" stroke="#18181b" stroke-width="1.8" marker-end="url(#arr1)"/>
-            <text x="${px(7.5)}" y="${oy + 4}" font-size="12" font-weight="bold" fill="#18181b">x</text>
-            <text x="${ox + 7}" y="${py(6.3)}" font-size="12" font-weight="bold" fill="#18181b">y = f(x)</text>
-            <text x="${ox - 10}" y="${oy + 14}" font-size="10.5" fill="#475569">0</text>
-            <line x1="${px(2)}" y1="${oy}" x2="${px(2)}" y2="${py(5)}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.3"/>
-            <line x1="${ox}" y1="${py(3)}" x2="${px(2)}" y2="${py(3)}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.3"/>
-            <line x1="${ox}" y1="${py(5)}" x2="${px(2)}" y2="${py(5)}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.3"/>
-            <line x1="${px(5)}" y1="${oy}" x2="${px(5)}" y2="${py(4)}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.3"/>
-            <line x1="${ox}" y1="${py(4)}" x2="${px(5)}" y2="${py(4)}" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.3"/>
-            <line x1="${px(-1)}" y1="${py(0)}" x2="${px(2)}" y2="${py(3)}" stroke="#0284c7" stroke-width="2.8"/>
-            <line x1="${px(2)}" y1="${py(3)}" x2="${px(5)}" y2="${py(0)}" stroke="#0284c7" stroke-width="2.8"/>
-            <line x1="${px(5)}" y1="${py(4)}" x2="${px(7)}" y2="${py(6)}" stroke="#0284c7" stroke-width="2.8"/>
-            <circle cx="${px(2)}" cy="${py(3)}" r="5" fill="#ffffff" stroke="#0284c7" stroke-width="2.4"/>
-            <circle cx="${px(2)}" cy="${py(5)}" r="5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.2"/>
-            <circle cx="${px(5)}" cy="${py(0)}" r="5" fill="#ffffff" stroke="#0284c7" stroke-width="2.4"/>
-            <circle cx="${px(5)}" cy="${py(4)}" r="5" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>
-            <text x="${px(2) + 8}" y="${py(5) + 4}" font-size="10.5" font-weight="bold" fill="#4f46e5">(2, 5)</text>
-            <text x="${px(2) + 8}" y="${py(3) - 6}" font-size="10.5" font-weight="bold" fill="#0369a1">(2, 3)</text>
-            <text x="${px(5) + 8}" y="${py(4) + 12}" font-size="10.5" font-weight="bold" fill="#0369a1">(5, 4)</text>
-          </svg>
-          <div class="visual-caption"><b>Keterangan Grafik:</b> Bulatan kosong (○) berarti titik tidak termasuk dalam grafik fungsi, sedangkan bulatan penuh (●) berarti nilai fungsi terdefinisi pada titik tersebut (seperti f(2) = 5 dan f(5) = 4).</div>
-        </div>
-      `;
-    })();
-
-    const SVG_Q13 = (() => {
-      const ox = 85, oy = 210, sx = 46, sy = 20;
-      const px = x => ox + x * sx;
-      const py = y => oy - y * sy;
-      return `
-        <div class="visual-box">
-          <svg width="390" height="250" viewBox="0 0 390 250" style="width:100%; max-width:390px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="arr13" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L7,3 z" fill="#18181b"/>
-              </marker>
-            </defs>
-            <line x1="${px(-0.6)}" y1="${oy}" x2="${px(5.2)}" y2="${oy}" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr13)"/>
-            <line x1="${ox}" y1="${py(-1.2)}" x2="${ox}" y2="${py(9.5)}" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr13)"/>
-            <text x="${px(5.3)}" y="${oy + 4}" font-size="11.5" font-weight="bold" fill="#18181b">x</text>
-            <text x="${ox + 7}" y="${py(9.3)}" font-size="11.5" font-weight="bold" fill="#18181b">y</text>
-            <line x1="${px(3)}" y1="${oy}" x2="${px(3)}" y2="${py(4)}" stroke="#94a3b8" stroke-dasharray="4 3"/>
-            <line x1="${ox}" y1="${py(4)}" x2="${px(3)}" y2="${py(4)}" stroke="#94a3b8" stroke-dasharray="4 3"/>
-            <path d="${buildCurvePath(x => x * x - 4 * x + 7, -0.3, 4.3, 0.1, px, py)}" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
-            <line x1="${px(0.5)}" y1="${py(-1)}" x2="${px(4.8)}" y2="${py(7.6)}" stroke="#4f46e5" stroke-width="2.4" stroke-dasharray="6 3"/>
-            <circle cx="${px(3)}" cy="${py(4)}" r="4.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.4"/>
-            <text x="${px(3)}" y="${oy + 15}" text-anchor="middle" font-size="11" font-weight="bold" fill="#18181b">3</text>
-            <text x="${ox - 9}" y="${py(4) + 4}" text-anchor="end" font-size="11" font-weight="bold" fill="#18181b">4</text>
-            <text x="${px(3) + 8}" y="${py(4) + 12}" font-size="11" font-weight="bold" fill="#4f46e5">P(3, 4)</text>
-            <text x="${px(0.3)}" y="${py(8.2)}" font-size="10.5" font-weight="bold" fill="#0369a1">f(x) = x² − 4x + 7</text>
-            <text x="${px(3.5)}" y="${py(7.9)}" font-size="10.5" font-weight="bold" fill="#4f46e5">Garis singgung</text>
-          </svg>
-          <div class="visual-caption"><b>Keterangan Grafik:</b> Kurva parabola f(x) = x² − 4x + 7 disinggung oleh garis lurus di titik P(3, 4).</div>
-        </div>
-      `;
-    })();
-
-    const SVG_Q19 = (() => {
-      const ox = 155, oy = 132, sx = 38, sy = 14;
-      const px = x => ox + x * sx;
-      const py = y => oy - y * sy;
-      return `
-        <div class="visual-box">
-          <svg width="410" height="245" viewBox="0 0 410 245" style="width:100%; max-width:410px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="arr19" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L7,3 z" fill="#18181b"/>
-              </marker>
-            </defs>
-            <line x1="${px(-3.2)}" y1="${oy}" x2="${px(5.4)}" y2="${oy}" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr19)"/>
-            <line x1="${ox}" y1="${py(-6.8)}" x2="${ox}" y2="${py(7.6)}" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr19)"/>
-            <text x="${px(5.5)}" y="${oy + 4}" font-size="11.5" font-weight="bold" fill="#18181b">x</text>
-            <text x="${ox + 7}" y="${py(7.4)}" font-size="11.5" font-weight="bold" fill="#18181b">y</text>
-            <line x1="${px(-1)}" y1="${oy}" x2="${px(-1)}" y2="${py(5.67)}" stroke="#94a3b8" stroke-dasharray="4 3"/>
-            <line x1="${px(3)}" y1="${oy}" x2="${px(3)}" y2="${py(-5)}" stroke="#94a3b8" stroke-dasharray="4 3"/>
-            <path d="${buildCurvePath(x => (x * x * x) / 3 - x * x - 3 * x + 4, -3.1, 5.1, 0.12, px, py)}" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="${px(-1)}" cy="${py(5.67)}" r="4.5" fill="#4f46e5" stroke="#fff" stroke-width="1.2"/>
-            <circle cx="${px(3)}" cy="${py(-5)}" r="4.5" fill="#4f46e5" stroke="#fff" stroke-width="1.2"/>
-            <text x="${px(-1)}" y="${oy + 14}" text-anchor="middle" font-size="11" font-weight="bold" fill="#18181b">-1</text>
-            <text x="${px(3)}" y="${oy - 7}" text-anchor="middle" font-size="11" font-weight="bold" fill="#18181b">3</text>
-            <text x="${px(-1) - 52}" y="${py(5.67) - 6}" font-size="10.5" font-weight="bold" fill="#4f46e5">Maks lokal (-1, 17/3)</text>
-            <text x="${px(3) - 34}" y="${py(-5) + 15}" font-size="10.5" font-weight="bold" fill="#4f46e5">Min lokal (3, -5)</text>
-          </svg>
-          <div class="visual-caption"><b>Keterangan Grafik:</b> Sketsa fungsi kubik f(x) = ⅓x³ − x² − 3x + 4 dengan titik stasioner di x = −1 dan x = 3.</div>
-        </div>
-      `;
-    })();
-
-    const SVG_Q20 = (() => {
-      const ox = 85, oy = 115, sx = 46, sy = 12;
-      const px = x => ox + x * sx;
-      const py = y => oy - y * sy;
-      return `
-        <div class="visual-box">
-          <svg width="390" height="240" viewBox="0 0 390 240" style="width:100%; max-width:390px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="arr20" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L7,3 z" fill="#18181b"/>
-              </marker>
-            </defs>
-            <line x1="${px(-0.6)}" y1="${oy}" x2="${px(5.8)}" y2="${oy}" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr20)"/>
-            <line x1="${ox}" y1="${py(-9)}" x2="${ox}" y2="${py(8.5)}" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr20)"/>
-            <text x="${px(5.9)}" y="${oy + 4}" font-size="11.5" font-weight="bold" fill="#18181b">x</text>
-            <text x="${ox + 7}" y="${py(8.3)}" font-size="11.5" font-weight="bold" fill="#18181b">y</text>
-            <line x1="${px(3)}" y1="${oy}" x2="${px(3)}" y2="${py(-7)}" stroke="#94a3b8" stroke-dasharray="4 3"/>
-            <line x1="${ox}" y1="${py(-7)}" x2="${px(3)}" y2="${py(-7)}" stroke="#94a3b8" stroke-dasharray="4 3"/>
-            <path d="${buildCurvePath(x => 2 * x * x - 12 * x + 11, 0.3, 5.7, 0.1, px, py)}" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="${px(3)}" cy="${py(-7)}" r="4.8" fill="#4f46e5" stroke="#fff" stroke-width="1.3"/>
-            <text x="${px(3)}" y="${oy - 6}" text-anchor="middle" font-size="11" font-weight="bold" fill="#18181b">x_min</text>
-            <text x="${ox - 8}" y="${py(-7) + 4}" text-anchor="end" font-size="11" font-weight="bold" fill="#18181b">y_min</text>
-            <text x="${px(3) + 10}" y="${py(-7) + 14}" font-size="11" font-weight="bold" fill="#4f46e5">Titik Balik Minimum (? , ?)</text>
-          </svg>
-          <div class="visual-caption"><b>Keterangan Grafik:</b> Parabola f(x) = 2x² − 12x + 11 terbuka ke atas sehingga memiliki titik balik minimum.</div>
-        </div>
-      `;
-    })();
-
-    const SVG_Q24 = `
+    const SVG_BIO_Q1 = `
       <div class="visual-box">
-        <svg width="390" height="165" viewBox="0 0 390 165" style="width:100%; max-width:390px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-          <rect x="75" y="34" width="240" height="96" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.8"/>
-          <line x1="195" y1="34" x2="195" y2="130" stroke="#4f46e5" stroke-width="2.6" stroke-dasharray="6 3"/>
-          <text x="195" y="24" text-anchor="middle" font-size="12" font-weight="bold" fill="#18181b">y meter</text>
-          <text x="195" y="149" text-anchor="middle" font-size="12" font-weight="bold" fill="#18181b">y meter</text>
-          <text x="58" y="86" text-anchor="end" font-size="12" font-weight="bold" fill="#0369a1">x m</text>
-          <text x="202" y="86" font-size="11.5" font-weight="bold" fill="#4f46e5">x m (sekat)</text>
-          <text x="323" y="86" font-size="12" font-weight="bold" fill="#0369a1">x m</text>
-          <text x="135" y="86" text-anchor="middle" font-size="11" fill="#0c4a6e">Petak 1</text>
-          <text x="255" y="86" text-anchor="middle" font-size="11" fill="#0c4a6e">Petak 2</text>
+        <svg width="490" height="205" viewBox="0 0 490 205" style="width:100%; max-width:490px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrBio1" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#3f6212"/>
+            </marker>
+          </defs>
+          <rect x="10" y="10" width="470" height="88" rx="10" fill="#f7fee7" stroke="#bef264"/>
+          <text x="22" y="29" font-size="11" font-weight="bold" fill="#1a2e05">Percobaan 1: Enzim X + Substrat A</text>
+          <path d="M 35 42 L 105 42 L 105 85 L 35 85 Z" fill="#3f6212" stroke="#1a2e05" stroke-width="1.5"/>
+          <polygon points="75,42 105,63 75,85" fill="#f7fee7"/>
+          <text x="55" y="68" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">Enzim X</text>
+          <text x="122" y="68" font-size="15" font-weight="bold" fill="#1a2e05">+</text>
+          <polygon points="145,42 175,63 145,85" fill="#0d9488" stroke="#115e59" stroke-width="1.4"/>
+          <text x="160" y="94" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#115e59">Substrat A</text>
+          <line x1="190" y1="63" x2="225" y2="63" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio1)"/>
+          <path d="M 240 42 L 310 42 L 310 85 L 240 85 Z" fill="#3f6212"/>
+          <polygon points="280,42 310,63 280,85" fill="#0d9488"/>
+          <text x="275" y="95" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#3f6212">Kompleks E-S</text>
+          <line x1="322" y1="63" x2="355" y2="63" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio1)"/>
+          <rect x="368" y="45" width="28" height="32" rx="6" fill="#99f6e4" stroke="#0d9488"/>
+          <circle cx="422" cy="61" r="14" fill="#ccfbf1" stroke="#0d9488"/>
+          <text x="405" y="93" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#115e59">Terbentuk Produk</text>
+
+          <rect x="10" y="108" width="470" height="88" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="22" y="127" font-size="11" font-weight="bold" fill="#334155">Percobaan 2: Enzim X + Substrat B</text>
+          <path d="M 35 140 L 105 140 L 105 183 L 35 183 Z" fill="#3f6212" stroke="#1a2e05" stroke-width="1.5"/>
+          <polygon points="75,140 105,161 75,183" fill="#f8fafc"/>
+          <text x="55" y="166" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">Enzim X</text>
+          <text x="122" y="166" font-size="15" font-weight="bold" fill="#334155">+</text>
+          <circle cx="162" cy="161" r="19" fill="#64748b" stroke="#334155" stroke-width="1.4"/>
+          <text x="162" y="191" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">Substrat B</text>
+          <line x1="195" y1="161" x2="238" y2="161" stroke="#475569" stroke-width="2.2" marker-end="url(#arrBio1)"/>
+          <rect x="252" y="140" width="212" height="44" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+          <text x="358" y="159" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Tidak Berikatan di Sisi Aktif</text>
+          <text x="358" y="175" text-anchor="middle" font-size="10" fill="#475569">Tidak Ada Reaksi / Tanpa Produk</text>
         </svg>
-        <div class="visual-caption"><b>Keterangan Gambar:</b> Kebun persegi panjang dibagi menjadi dua petak dengan satu sekat di tengah, sehingga total panjang kawat adalah 3 sisi lebar (x) + 2 sisi panjang (y) = 120 meter.</div>
+        <div class="visual-caption"><b>Keterangan Gambar:</b> Enzim X memiliki sisi aktif berbentuk cekungan segitiga lancip; bereaksi aktif dengan Substrat A namun gagal mengolah Substrat B yang berbentuk bulat.</div>
       </div>
     `;
 
-    const SVG_Q25 = (() => {
-      const ox = 55, oy = 110, sx = 90, sy = 24;
-      const px = t => ox + t * sx;
-      const py = y => oy - y * sy;
-      return `
-        <div class="visual-box">
-          <svg width="430" height="210" viewBox="0 0 430 210" style="width:100%; max-width:430px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="arr25" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L7,3 z" fill="#18181b"/>
-              </marker>
-            </defs>
-            <line x1="${ox - 15}" y1="${oy}" x2="${px(3.55)}" y2="${oy}" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr25)"/>
-            <line x1="${ox}" y1="${py(-3.6)}" x2="${ox}" y2="${py(3.8)}" stroke="#18181b" stroke-width="1.6" marker-end="url(#arr25)"/>
-            <text x="${px(3.62)}" y="${oy + 4}" font-size="11.5" font-weight="bold" fill="#18181b">t (s)</text>
-            <text x="${ox + 7}" y="${py(3.6)}" font-size="11.5" font-weight="bold" fill="#18181b">y(t) (m)</text>
-            <path d="${buildCurvePath(t => 3 * Math.sin(2 * t), 0, Math.PI + 0.15, 0.06, px, py)}" fill="none" stroke="#0284c7" stroke-width="2.8"/>
-            <line x1="${px(Math.PI / 4)}" y1="${oy}" x2="${px(Math.PI / 4)}" y2="${py(3)}" stroke="#94a3b8" stroke-dasharray="4 3"/>
-            <circle cx="${px(0)}" cy="${py(0)}" r="4.2" fill="#4f46e5"/>
-            <circle cx="${px(Math.PI / 4)}" cy="${py(3)}" r="4.5" fill="#4f46e5"/>
-            <text x="${ox - 9}" y="${py(3) + 4}" text-anchor="end" font-size="11" font-weight="bold" fill="#18181b">3</text>
-            <text x="${ox - 9}" y="${py(-3) + 4}" text-anchor="end" font-size="11" font-weight="bold" fill="#18181b">-3</text>
-            <text x="${px(Math.PI / 4)}" y="${oy + 16}" text-anchor="middle" font-size="11" font-weight="bold" fill="#4f46e5">π/4</text>
-            <text x="${px(Math.PI / 2)}" y="${oy + 16}" text-anchor="middle" font-size="11" fill="#475569">π/2</text>
-            <text x="${px(Math.PI)}" y="${oy + 16}" text-anchor="middle" font-size="11" fill="#475569">π</text>
-            <text x="${px(Math.PI / 4) + 10}" y="${py(3) - 4}" font-size="10.5" font-weight="bold" fill="#4f46e5">Puncak (π/4, 3)</text>
-          </svg>
-          <div class="visual-caption"><b>Keterangan Grafik:</b> Simpangan pelampung pada gelombang laut mengikuti fungsi y(t) = 3 sin(2t) meter terhadap waktu t (detik).</div>
-        </div>
-      `;
-    })();
+    const SVG_BIO_Q3 = `
+      <div class="visual-box">
+        <svg width="430" height="235" viewBox="0 0 430 235" style="width:100%; max-width:430px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrBio3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" fill="#1a2e05"/>
+            </marker>
+          </defs>
+          <line x1="65" y1="42" x2="375" y2="42" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+          <line x1="65" y1="116" x2="375" y2="116" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+          <line x1="230" y1="42" x2="230" y2="190" stroke="#94a3b8" stroke-dasharray="4 3"/>
+          <line x1="50" y1="190" x2="392" y2="190" stroke="#1a2e05" stroke-width="1.8" marker-end="url(#arrBio3)"/>
+          <line x1="65" y1="205" x2="65" y2="20" stroke="#1a2e05" stroke-width="1.8" marker-end="url(#arrBio3)"/>
+          <text x="396" y="194" font-size="11.5" font-weight="bold" fill="#1a2e05">Suhu (°C)</text>
+          <text x="20" y="16" font-size="11" font-weight="bold" fill="#1a2e05">Aktivitas Enzim (%)</text>
+          <path d="M 65 182 Q 140 160 185 98 Q 212 50 230 42 Q 252 44 275 118 Q 295 178 320 190"
+                fill="none" stroke="#3f6212" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="110" cy="166" r="4" fill="#0d9488"/>
+          <circle cx="230" cy="42" r="5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="320" cy="190" r="4" fill="#475569"/>
+          <text x="65" y="206" text-anchor="middle" font-size="10.5" fill="#475569">0</text>
+          <text x="110" y="206" text-anchor="middle" font-size="10.5" fill="#475569">10</text>
+          <text x="155" y="206" text-anchor="middle" font-size="10.5" fill="#475569">20</text>
+          <text x="230" y="206" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a2e05">37</text>
+          <text x="275" y="206" text-anchor="middle" font-size="10.5" fill="#475569">48</text>
+          <text x="320" y="206" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#475569">60</text>
+          <text x="57" y="46" text-anchor="end" font-size="10.5" font-weight="bold" fill="#1a2e05">100%</text>
+          <text x="57" y="120" text-anchor="end" font-size="10.5" fill="#475569">50%</text>
+          <text x="230" y="31" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f766e">Puncak Optimum (37°C)</text>
+          <text x="322" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Denaturasi</text>
+        </svg>
+        <div class="visual-caption"><b>Keterangan Grafik:</b> Kurva hubungan suhu (°C) terhadap persentase aktivitas enzim tubuh manusia dengan puncak aktivitas pada suhu 37°C.</div>
+      </div>
+    `;
+
+    const SVG_BIO_Q18 = `
+      <div class="visual-box">
+        <svg width="360" height="175" viewBox="0 0 360 175" style="width:100%; max-width:360px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="12" width="320" height="150" rx="10" fill="#f7fee7" stroke="#bef264"/>
+          <text x="180" y="32" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a2e05">Struktur Kromosom pada Tahap Metafase</text>
+          <rect x="155" y="44" width="16" height="28" rx="8" fill="#3f6212"/>
+          <rect x="185" y="44" width="16" height="28" rx="8" fill="#3f6212"/>
+          <rect x="155" y="84" width="16" height="62" rx="8" fill="#3f6212"/>
+          <rect x="185" y="84" width="16" height="62" rx="8" fill="#3f6212"/>
+          <ellipse cx="178" cy="78" rx="22" ry="8" fill="#0d9488" stroke="#115e59" stroke-width="1.5"/>
+          <line x1="210" y1="58" x2="245" y2="58" stroke="#475569"/>
+          <text x="250" y="61" font-size="10.5" font-weight="bold" fill="#1a2e05">Lengan pendek (p)</text>
+          <line x1="205" y1="78" x2="245" y2="78" stroke="#0d9488"/>
+          <text x="250" y="82" font-size="10.5" font-weight="bold" fill="#0f766e">Sentromer (agak ke ujung)</text>
+          <line x1="210" y1="115" x2="245" y2="115" stroke="#475569"/>
+          <text x="250" y="119" font-size="10.5" font-weight="bold" fill="#1a2e05">Lengan panjang (q)</text>
+          <text x="88" y="96" text-anchor="middle" font-size="10" fill="#475569">Kromatid</text>
+          <text x="88" y="110" text-anchor="middle" font-size="10" fill="#475569">saudara</text>
+          <line x1="116" y1="100" x2="150" y2="100" stroke="#64748b"/>
+        </svg>
+        <div class="visual-caption"><b>Keterangan Gambar:</b> Sentromer terletak agak jauh dari bagian tengah sehingga membagi kromosom menjadi satu lengan pendek (p) dan satu lengan panjang (q) yang jelas tidak sama panjang (menyerupai huruf L/J saat anafase).</div>
+      </div>
+    `;
+
+    const SVG_BIO_Q22 = `
+      <div class="visual-box">
+        <svg width="500" height="205" viewBox="0 0 500 205" style="width:100%; max-width:500px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrBio22" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#3f6212"/>
+            </marker>
+          </defs>
+          <rect x="12" y="14" width="185" height="175" rx="14" fill="#ecfccb" stroke="#3f6212" stroke-width="1.8" stroke-dasharray="6 3"/>
+          <text x="104" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a2e05">NUKLEUS (Transkripsi)</text>
+          <rect x="30" y="48" width="148" height="32" rx="6" fill="#ffffff" stroke="#3f6212"/>
+          <text x="104" y="68" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a2e05">DNA Cetakan (3'→5')</text>
+          <line x1="104" y1="82" x2="104" y2="106" stroke="#3f6212" stroke-width="2" marker-end="url(#arrBio22)"/>
+          <text x="150" y="98" font-size="9" font-weight="bold" fill="#3f6212">RNA Polimerase</text>
+          <rect x="30" y="112" width="148" height="30" rx="6" fill="#0d9488"/>
+          <text x="104" y="131" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">mRNA (Kodon)</text>
+          <text x="104" y="168" text-anchor="middle" font-size="9.5" fill="#334155">Keluar lewat pori nukleus</text>
+
+          <line x1="199" y1="127" x2="235" y2="127" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arrBio22)"/>
+
+          <rect x="242" y="14" width="246" height="175" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+          <text x="365" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#115e59">SITOPLASMA / RIBOSOM (Translasi)</text>
+          <ellipse cx="365" cy="122" rx="95" ry="42" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+          <text x="365" y="156" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#115e59">Ribosom (rRNA)</text>
+          <rect x="275" y="114" width="180" height="22" rx="4" fill="#0d9488"/>
+          <text x="365" y="129" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">mRNA: AUG - GCU - UAC - UAG</text>
+          <rect x="330" y="68" width="70" height="34" rx="6" fill="#ffffff" stroke="#3f6212" stroke-width="1.5"/>
+          <text x="365" y="83" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1a2e05">tRNA</text>
+          <text x="365" y="96" text-anchor="middle" font-size="8.8" fill="#3f6212">(Antikodon)</text>
+          <circle cx="365" cy="52" r="10" fill="#3f6212"/>
+          <text x="415" y="56" font-size="9.5" font-weight="bold" fill="#1a2e05">Asam Amino → Polipeptida</text>
+        </svg>
+        <div class="visual-caption"><b>Keterangan Ilustrasi:</b> Alur Dogma Sentral sintesis protein dari DNA menjadi mRNA di dalam nukleus (transkripsi) hingga penerjemahan kodon oleh tRNA di ribosom menjadi rantai polipeptida (translasi).</div>
+      </div>
+    `;
+
+    const SVG_BIO_Q28 = `
+      <div class="visual-box">
+        <svg width="470" height="180" viewBox="0 0 470 180" style="width:100%; max-width:470px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrBio28" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L8,3.5 z" fill="#3f6212"/>
+            </marker>
+          </defs>
+          <rect x="25" y="95" width="115" height="58" rx="10" fill="#3f6212"/>
+          <text x="82" y="120" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">Fotosistem I</text>
+          <text x="82" y="138" text-anchor="middle" font-size="10.5" fill="#d9f99d">(P700)</text>
+          <path d="M 30 35 L 55 92" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrBio28)"/>
+          <text x="36" y="27" font-size="10" font-weight="bold" fill="#0f766e">Energi Cahaya</text>
+          <rect x="115" y="22" width="110" height="36" rx="8" fill="#ecfccb" stroke="#3f6212" stroke-width="1.5"/>
+          <text x="170" y="44" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a2e05">Akseptor Primer</text>
+          <line x1="100" y1="94" x2="145" y2="62" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio28)"/>
+          <text x="108" y="74" font-size="10" font-weight="bold" fill="#3f6212">e⁻</text>
+          <rect x="260" y="22" width="76" height="36" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+          <text x="298" y="44" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0c4a6e">Fd</text>
+          <line x1="227" y1="40" x2="255" y2="40" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio28)"/>
+          <rect x="255" y="102" width="120" height="44" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
+          <text x="315" y="122" text-anchor="middle" font-size="10" font-weight="bold" fill="#115e59">Kompleks Sitokrom</text>
+          <text x="315" y="137" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f766e">→ Menghasilkan ATP</text>
+          <line x1="304" y1="58" x2="312" y2="96" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio28)"/>
+          <rect x="170" y="110" width="52" height="30" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+          <text x="196" y="129" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Pc</text>
+          <line x1="252" y1="125" x2="226" y2="125" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio28)"/>
+          <line x1="168" y1="125" x2="145" y2="125" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio28)"/>
+          <text x="424" y="75" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">Tanpa Fotolisis H₂O</text>
+          <text x="424" y="92" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">Tanpa NADPH &amp; O₂</text>
+        </svg>
+        <div class="visual-caption"><b>Keterangan Diagram:</b> Alur perputaran elektron pada fotofosforilasi siklik di membran tilakoid kloroplas.</div>
+      </div>
+    `;
 
     /* ============================================================
-       3. BANK SOAL TERINTEGRASI (ASLI DARI 4 FILE)
+       3. BANK SOAL TERINTEGRASI (EKONOMI, B. ARAB, BIOLOGI)
     ============================================================ */
-    const MTK_TL_QUESTIONS = [
-      {
-        no: 1, type: "PG", cog: "C4 • Level 3", topic: "Analisis Definisi Limit dari Grafik",
-        narasi: `Perhatikan grafik fungsi <span class="math">y = f(x)</span> berikut ini:` + SVG_Q1,
-        question: `Berdasarkan analisis definisi limit fungsi pada grafik di atas, pernyataan yang <b>PALING TEPAT</b> mengenai nilai limit di <span class="math">x = 2</span> dan <span class="math">x = 5</span> adalah...`,
-        options: [
-          `Nilai ${lim("x &rarr; 2")} f(x) = 5 karena titik penuh berada di (2, 5), sedangkan ${lim("x &rarr; 5")} f(x) = 4.`,
-          `Nilai ${lim("x &rarr; 2")} f(x) = 3 meskipun f(2) = 5 (karena limit kiri dan limit kanan sama-sama mendekati 3), sedangkan ${lim("x &rarr; 5")} f(x) tidak ada karena limit kiri (0) tidak sama dengan limit kanan (4).`,
-          `Nilai ${lim("x &rarr; 2")} f(x) tidak ada karena terdapat lubang di (2, 3), sedangkan ${lim("x &rarr; 5")} f(x) = 4.`,
-          `Nilai ${lim("x &rarr; 2")} f(x) = 3 dan ${lim("x &rarr; 5")} f(x) = 0.`,
-          `Baik ${lim("x &rarr; 2")} f(x) maupun ${lim("x &rarr; 5")} f(x) sama-sama tidak ada.`
-        ],
-        answer: 1,
-        bahas: `• Pada <span class="math">x = 2</span>: saat <span class="math">x</span> mendekati <span class="math">2</span> dari kiri (<span class="math">x &rarr; 2<sup>&minus;</sup></span>) maupun dari kanan (<span class="math">x &rarr; 2<sup>+</sup></span>), nilai <span class="math">f(x)</span> sama-sama mendekati <b>3</b>. Nilai limit hanya ditentukan oleh perilaku pendekatan di sekitar titik, tidak bergantung pada nilai titik <span class="math">f(2) = 5</span>, sehingga <span class="math">${lim("x &rarr; 2")} f(x) = 3</span>.<br/>• Pada <span class="math">x = 5</span>: limit kiri <span class="math">${lim("x &rarr; 5<sup>&minus;</sup>")} f(x) = 0</span> sedangkan limit kanan <span class="math">${lim("x &rarr; 5<sup>+</sup>")} f(x) = 4</span>. Karena limit kiri &ne; limit kanan, maka <span class="math">${lim("x &rarr; 5")} f(x)</span> <b>tidak ada</b>.`
-      },
-      {
-        no: 2, type: "PG", cog: "C2 • Level 1", topic: "Penulisan Bentuk Limit Fungsi",
-        narasi: `Suhu sebuah ruang pendingin laboratorium setelah <span class="math">t</span> menit dimodelkan oleh fungsi <span class="math">T(t) = ${frac("t<sup>2</sup> &minus; 9", "t &minus; 3")}</span> (dalam °C). Pada menit ke-3 terjadi gangguan sensor sehingga petugas ingin menyatakan nilai pendekatan suhu saat waktu <span class="math">t</span> mendekati 3 menit.`,
-        question: "Penulisan notasi limit fungsi yang paling tepat untuk menggambarkan pernyataan cerita tersebut adalah...",
-        options: [
-          `<span class="math">T(3) = ${frac("t<sup>2</sup> &minus; 9", "t &minus; 3")}</span>`,
-          `<span class="math">${lim("t &rarr; 0")} ${frac("t<sup>2</sup> &minus; 9", "t &minus; 3")}</span>`,
-          `<span class="math">${lim("t &rarr; 3")} ${frac("t<sup>2</sup> &minus; 9", "t &minus; 3")}</span>`,
-          `<span class="math">${lim("t &rarr; &infin;")} ${frac("t<sup>2</sup> &minus; 9", "t &minus; 3")}</span>`,
-          `<span class="math">${frac("dT", "dt")} = ${frac("t<sup>2</sup> &minus; 9", "t &minus; 3")}</span>`
-        ],
-        answer: 2,
-        bahas: `Nilai pendekatan fungsi <span class="math">T(t)</span> ketika peubah <span class="math">t</span> semakin mendekati <span class="math">3</span> ditulis secara matematis sebagai <span class="math"><b>${lim("t &rarr; 3")} ${frac("t<sup>2</sup> &minus; 9", "t &minus; 3")}</b></span>.`
-      },
-      {
-        no: 3, type: "PG", cog: "C3 • Level 2", topic: "Menghitung Limit Fungsi di Titik Tinggi",
-        narasi: `Diketahui fungsi aljabar rasional <span class="math">f(x) = ${frac("x<sup>2</sup> &minus; 12x &minus; 45", "x &minus; 15")}</span>.`,
-        question: `Nilai pendekatan fungsi di titik <span class="math">x</span> mendekati <span class="math">15</span>, yaitu <span class="math">${lim("x &rarr; 15")} ${frac("x<sup>2</sup> &minus; 12x &minus; 45", "x &minus; 15")}</span>, adalah...`,
-        options: ["3", "12", "15", "18", "21"],
-        answer: 3,
-        bahas: `Substitusi langsung <span class="math">x = 15</span> menghasilkan bentuk tak tentu <span class="math">0/0</span>, sehingga perlu pemfaktoran:<br/><span class="math">${lim("x &rarr; 15")} ${frac("(x &minus; 15)(x + 3)", "x &minus; 15")} = ${lim("x &rarr; 15")} (x + 3) = 15 + 3 = <b>18</b></span>.`
-      },
-      {
-        no: 4, type: "PG", cog: "C3 • Level 2", topic: "Menghitung Limit Fungsi di Titik Rendah",
-        narasi: `Diberikan fungsi aljabar rasional <span class="math">g(x) = ${frac("2x<sup>2</sup> + 4x &minus; 6", "x<sup>2</sup> &minus; 1")}</span>.`,
-        question: `Nilai pendekatan fungsi di titik <span class="math">x</span> mendekati <span class="math">1</span>, yaitu <span class="math">${lim("x &rarr; 1")} ${frac("2x<sup>2</sup> + 4x &minus; 6", "x<sup>2</sup> &minus; 1")}</span>, adalah...`,
-        options: ["1", "2", "3", "4", "6"],
-        answer: 3,
-        bahas: `Faktorkan pembilang dan penyebut untuk menghilangkan pembuat nol <span class="math">(x &minus; 1)</span>:<br/><span class="math">${lim("x &rarr; 1")} ${frac("2(x &minus; 1)(x + 3)", "(x &minus; 1)(x + 1)")} = ${lim("x &rarr; 1")} ${frac("2(x + 3)", "x + 1")} = ${frac("2(1 + 3)", "1 + 1")} = ${frac("8", "2")} = <b>4</b></span>.`
-      },
-      {
-        no: 5, type: "PG", cog: "C4 • Level 3", topic: "Limit Ketakhinggaan Fungsi Rasional",
-        narasi: `Konsentrasi rata-rata zat nutrisi (dalam mg/L) dalam suatu tangki pencampuran setelah <span class="math">t</span> jam dimodelkan oleh persamaan polinomial rasional <span class="math">C(t) = ${frac("12t<sup>3</sup> &minus; 5t + 8", "4t<sup>3</sup> + 2t<sup>2</sup> &minus; 3")}</span>. Peneliti ingin memprediksi konsentrasi kestabilan larutan untuk jangka waktu sangat lama (<span class="math">t &rarr; &infin;</span>).`,
-        question: `Nilai pendekatan konsentrasi zat nutrisi tersebut saat <span class="math">t &rarr; &infin;</span> adalah...`,
-        options: ["0 mg/L", "2 mg/L", "3 mg/L", "4 mg/L", "8 mg/L"],
-        answer: 2,
-        bahas: `Karena derajat polinomial tertinggi pembilang dan penyebut sama-sama <span class="math">t<sup>3</sup></span>, bagi setiap suku dengan <span class="math">t<sup>3</sup></span>:<br/><span class="math">${lim("t &rarr; &infin;")} ${frac("12 &minus; 5/t<sup>2</sup> + 8/t<sup>3</sup>", "4 + 2/t &minus; 3/t<sup>3</sup>")} = ${frac("12", "4")} = <b>3 mg/L</b></span>.`
-      },
-      {
-        no: 6, type: "PG", cog: "C4 • Level 3", topic: "Limit Ketakhinggaan Bentuk Akar",
-        narasi: `Selisih prediksi panjang lintasan dua partikel (dalam meter) pada nilai parameter <span class="math">x</span> sangat besar dirumuskan oleh <span class="math">L(x) = ${sqrt("4x<sup>2</sup> + 12x &minus; 5")} &minus; ${sqrt("4x<sup>2</sup> &minus; 4x + 9")}</span>.`,
-        question: `Nilai pendekatan selisih lintasan saat <span class="math">x</span> mendekati tak hingga (<span class="math">${lim("x &rarr; &infin;")} L(x)</span>) adalah...`,
-        options: ["2 meter", "3 meter", "4 meter", "8 meter", "16 meter"],
-        answer: 2,
-        bahas: `Gunakan rumus limit tak hingga <span class="math">${lim("x &rarr; &infin;")} (${sqrt("ax<sup>2</sup> + bx + c")} &minus; ${sqrt("ax<sup>2</sup> + qx + r")}) = ${frac("b &minus; q", `2${sqrt("a")}`)}</span>:<br/>Diketahui <span class="math">a = 4, b = 12, q = &minus;4</span>, maka:<br/><span class="math">L = ${frac("12 &minus; (&minus;4)", `2${sqrt("4")}`)} = ${frac("16", "4")} = <b>4 meter</b></span>.`
-      },
-      {
-        no: 7, type: "PG", cog: "C3 • Level 2", topic: "Limit Fungsi Trigonometri Mendekati 0",
-        narasi: `Diberikan fungsi trigonometri rasional <span class="math">f(x) = ${frac("1 &minus; cos 4x", "x sin 2x")}</span>.`,
-        question: `Nilai dari <span class="math">${lim("x &rarr; 0")} ${frac("1 &minus; cos 4x", "x sin 2x")}</span> adalah...`,
-        options: ["1", "2", "4", "8", "16"],
-        answer: 2,
-        bahas: `Ubah <span class="math">1 &minus; cos 4x = 2 sin<sup>2</sup> 2x</span>:<br/><span class="math">${lim("x &rarr; 0")} ${frac("2 sin 2x &middot; sin 2x", "x &middot; sin 2x")} = ${lim("x &rarr; 0")} ${frac("2 sin 2x", "x")} = 2(2) = <b>4</b></span>.`
-      },
-      {
-        no: 8, type: "PG", cog: "C3 • Level 2", topic: "Limit Fungsi Trigonometri di Ketakhinggan",
-        narasi: `Perhatikan bentuk limit fungsi trigonometri di ketakhinggaan berikut:<div class="step-box math" style="text-align:center;">${lim("x &rarr; &infin;")} ${frac("5x sin(4/x) + 4", "3 + cos(6/x)")}</div>`,
-        question: "Nilai limit fungsi trigonometri di ketakhinggaan tersebut adalah...",
-        options: ["2", "4", "5", "6", "8"],
-        answer: 3,
-        bahas: `Misalkan <span class="math">u = ${frac("1", "x")}</span>; saat <span class="math">x &rarr; &infin;</span> maka <span class="math">u &rarr; 0</span>:<br/>• <span class="math">${lim("u &rarr; 0")} 5 ${frac("sin 4u", "u")} = 5(4) = 20</span><br/>• <span class="math">${lim("u &rarr; 0")} cos(6u) = cos 0 = 1</span><br/>Sehingga nilainya = <span class="math">${frac("20 + 4", "3 + 1")} = ${frac("24", "4")} = <b>6</b></span>.`
-      },
-      {
-        no: 9, type: "PG", cog: "C3 • Level 2", topic: "Turunan Pertama Fungsi Irrasional",
-        narasi: `Diketahui suatu fungsi irrasional <span class="math">f(x) = 5${sqrt("x<sup>2</sup> + 9")}</span>.`,
-        question: `Nilai turunan pertama fungsi tersebut pada titik <span class="math">x = 4</span>, yaitu <span class="math">f'(4)</span>, adalah...`,
-        options: ["2", "3", "4", "5", "8"],
-        answer: 2,
-        bahas: `Tulis <span class="math">f(x) = 5(x<sup>2</sup> + 9)<sup>1/2</sup></span>, lalu terapkan aturan rantai:<br/><span class="math">f'(x) = 5 &middot; ${frac("1", "2")}(x<sup>2</sup> + 9)<sup>&minus;1/2</sup> &middot; (2x) = ${frac("5x", sqrt("x<sup>2</sup> + 9"))}</span>.<br/>Untuk <span class="math">x = 4</span>: <span class="math">f'(4) = ${frac("5(4)", sqrt("16 + 9"))} = ${frac("20", "5")} = <b>4</b></span>.`
-      },
-      {
-        no: 10, type: "PG", cog: "C3 • Level 2", topic: "Turunan Pertama Fungsi Polinomial",
-        narasi: `Jarak tempuh suatu benda (dalam meter) pada waktu <span class="math">t</span> detik mengikuti fungsi polinomial <span class="math">s(t) = t<sup>3</sup> &minus; 4t<sup>2</sup> + 7t + 5</span>.`,
-        question: `Nilai turunan pertama <span class="math">s'(t)</span> pada saat <span class="math">t = 3</span> adalah...`,
-        options: ["6", "8", "10", "14", "17"],
-        answer: 2,
-        bahas: `<span class="math">s'(t) = 3t<sup>2</sup> &minus; 8t + 7</span>.<br/>Untuk <span class="math">t = 3</span>: <span class="math">s'(3) = 3(3)<sup>2</sup> &minus; 8(3) + 7 = 27 &minus; 24 + 7 = <b>10</b></span>.`
-      },
-      {
-        no: 11, type: "PG", cog: "C3 • Level 2", topic: "Turunan Kedua Fungsi Polinomial",
-        narasi: `Posisi suatu partikel yang bergerak sepanjang garis lurus terhadap waktu <span class="math">t</span> detik dinyatakan oleh fungsi polinomial <span class="math">s(t) = 2t<sup>4</sup> &minus; 3t<sup>3</sup> + 5t<sup>2</sup> &minus; 4t + 1</span>.`,
-        question: `Nilai turunan kedua <span class="math">s''(t)</span> pada saat <span class="math">t = 2</span> adalah...`,
-        options: ["44", "58", "64", "70", "82"],
-        answer: 3,
-        bahas: `• Turunan pertama: <span class="math">s'(t) = 8t<sup>3</sup> &minus; 9t<sup>2</sup> + 10t &minus; 4</span><br/>• Turunan kedua: <span class="math">s''(t) = 24t<sup>2</sup> &minus; 18t + 10</span><br/>• Untuk <span class="math">t = 2</span>: <span class="math">s''(2) = 24(4) &minus; 18(2) + 10 = 96 &minus; 36 + 10 = <b>70</b></span>.`
-      },
-      {
-        no: 12, type: "PG", cog: "C4 • Level 3", topic: "Analisis Gradien Kurva Polinomial",
-        narasi: `Lintasan wahana seluncur dirancang mengikuti kurva polinomial <span class="math">f(x) = x<sup>3</sup> &minus; 4x<sup>2</sup> + 6x &minus; 2</span>. Seorang teknisi memeriksa nilai kemiringan (gradien) lintasan tepat pada absis <span class="math">x = 3</span>.`,
-        question: `Analisis yang tepat mengenai nilai gradien (<span class="math">m</span>) dan kondisi kurva pada titik berabsis <span class="math">x = 3</span> adalah...`,
-        options: [
-          "m = &minus;3, artinya kurva sedang menurun ke kanan.",
-          "m = 0, artinya kurva berada tepat pada titik stasioner mendatar.",
-          "m = 6, artinya kurva menanjak ke kanan dengan kemiringan landai.",
-          "m = 9, artinya kurva sedang menanjak ke kanan dengan kemiringan positif sebesar 9.",
-          "m = 15, artinya kurva memotong sumbu-x di x = 3."
-        ],
-        answer: 3,
-        bahas: `Gradien kurva ditentukan oleh turunan pertama <span class="math">f'(x) = 3x<sup>2</sup> &minus; 8x + 6</span>.<br/>Pada <span class="math">x = 3</span>: <span class="math">m = f'(3) = 3(9) &minus; 8(3) + 6 = 27 &minus; 24 + 6 = <b>9</b></span>.<br/>Karena <span class="math">m = 9 &gt; 0</span>, kurva pada <span class="math">x = 3</span> sedang <b>menanjak ke kanan</b>.`
-      },
-      {
-        no: 13, type: "PG", cog: "C4 • Level 3", topic: "Persamaan Garis Singgung Kurva",
-        narasi: `Perhatikan grafik parabola <span class="math">f(x) = x<sup>2</sup> &minus; 4x + 7</span> beserta garis singgungnya di titik <span class="math">P(3, 4)</span>:` + SVG_Q13,
-        question: `Persamaan garis singgung kurva <span class="math">f(x)</span> di titik <span class="math">P(3, 4)</span> adalah...`,
-        options: [
-          `<span class="math">y = 2x + 2</span>`,
-          `<span class="math">y = 2x &minus; 2</span>`,
-          `<span class="math">y = 4x &minus; 8</span>`,
-          `<span class="math">y = &minus;2x + 10</span>`,
-          `<span class="math">y = x + 1</span>`
-        ],
-        answer: 1,
-        bahas: `• Gradien garis singgung di <span class="math">x = 3</span>: <span class="math">m = f'(x) = 2x &minus; 4 &rArr; m = 2(3) &minus; 4 = 2</span>.<br/>• Persamaan garis melalui <span class="math">P(3, 4)</span> dengan gradien <span class="math">m = 2</span>:<br/><span class="math">y &minus; 4 = 2(x &minus; 3) &rArr; y = 2x &minus; 6 + 4 &rArr; <b>y = 2x &minus; 2</b></span>.`
-      },
-      {
-        no: 14, type: "PG", cog: "C4 • Level 3", topic: "Analisis Kelajuan Maksimum",
-        narasi: `Gerak sebuah mobil uji sepanjang lintasan lurus pada interval waktu <span class="math">0 &le; t &le; 6</span> detik dinyatakan oleh fungsi posisi <span class="math">s(t) = &minus;${frac("1", "3")}t<sup>3</sup> + 3t<sup>2</sup> + 7t</span> (dalam meter).`,
-        question: "Waktu pencapaian dan besar kelajuan maksimum mobil uji tersebut berturut-turut adalah...",
-        options: [
-          "t = 2 detik dengan kelajuan maksimum 15 m/s",
-          "t = 3 detik dengan kelajuan maksimum 16 m/s",
-          "t = 3 detik dengan kelajuan maksimum 25 m/s",
-          "t = 4 detik dengan kelajuan maksimum 15 m/s",
-          "t = 6 detik dengan kelajuan maksimum 7 m/s"
-        ],
-        answer: 1,
-        bahas: `• Fungsi kecepatan adalah turunan pertama posisi: <span class="math">v(t) = s'(t) = &minus;t<sup>2</sup> + 6t + 7</span>.<br/>• Syarat stasioner kecepatan: <span class="math">v'(t) = &minus;2t + 6 = 0 &rArr; <b>t = 3 detik</b></span> (uji turunan kedua <span class="math">v''(3) = &minus;2 &lt; 0</span>, menjamin nilai maksimum).<br/>• Kelajuan maksimum: <span class="math">v(3) = &minus;(3)<sup>2</sup> + 6(3) + 7 = &minus;9 + 18 + 7 = <b>16 m/s</b></span>.`
-      },
-      {
-        no: 15, type: "PG", cog: "C4 • Level 3", topic: "Analisis Kelajuan Minimum",
-        narasi: `Sebuah partikel bergerak pada sumbu mendatar selama selang waktu <span class="math">0 &le; t &le; 5</span> detik dengan persamaan posisi <span class="math">s(t) = ${frac("1", "3")}t<sup>3</sup> &minus; 2t<sup>2</sup> + 12t + 4</span> (dalam meter).`,
-        question: "Waktu pencapaian dan besar kelajuan minimum partikel tersebut berturut-turut adalah...",
-        options: [
-          "t = 2 detik dengan kelajuan minimum 4 m/s",
-          "t = 2 detik dengan kelajuan minimum 8 m/s",
-          "t = 4 detik dengan kelajuan minimum 12 m/s",
-          "t = 2 detik dengan kelajuan minimum 16 m/s",
-          "t = 0 detik dengan kelajuan minimum 12 m/s"
-        ],
-        answer: 1,
-        bahas: `• Kecepatan: <span class="math">v(t) = s'(t) = t<sup>2</sup> &minus; 4t + 12</span> (selalu positif karena <span class="math">(t &minus; 2)<sup>2</sup> + 8 &ge; 8</span>).<br/>• Syarat minimum: <span class="math">v'(t) = 2t &minus; 4 = 0 &rArr; <b>t = 2 detik</b></span> (<span class="math">v''(2) = 2 &gt; 0</span>, minimum).<br/>• Kelajuan minimum: <span class="math">v(2) = 2<sup>2</sup> &minus; 4(2) + 12 = 4 &minus; 8 + 12 = <b>8 m/s</b></span>.`
-      },
-      {
-        no: 16, type: "PG", cog: "C3 • Level 3", topic: "Aturan Rantai Turunan Fungsi Polinomial",
-        narasi: `Diberikan suatu fungsi polinomial berpangkat <span class="math">f(x) = (2x<sup>3</sup> &minus; 5x + 1)<sup>4</sup></span>.`,
-        question: `Turunan pertama <span class="math">f'(x)</span> dengan menerapkan aturan rantai adalah...`,
-        options: [
-          `<span class="math">4(2x<sup>3</sup> &minus; 5x + 1)<sup>3</sup></span>`,
-          `<span class="math">4(6x<sup>2</sup> &minus; 5)<sup>3</sup></span>`,
-          `<span class="math">(24x<sup>2</sup> &minus; 20)(2x<sup>3</sup> &minus; 5x + 1)<sup>3</sup></span>`,
-          `<span class="math">(6x<sup>2</sup> &minus; 5)(2x<sup>3</sup> &minus; 5x + 1)<sup>3</sup></span>`,
-          `<span class="math">(24x<sup>2</sup> + 20)(2x<sup>3</sup> &minus; 5x + 1)<sup>3</sup></span>`
-        ],
-        answer: 2,
-        bahas: `Misalkan <span class="math">u = 2x<sup>3</sup> &minus; 5x + 1</span> sehingga <span class="math">u' = 6x<sup>2</sup> &minus; 5</span>:<br/><span class="math">f'(x) = 4u<sup>3</sup> &middot; u' = 4(2x<sup>3</sup> &minus; 5x + 1)<sup>3</sup>(6x<sup>2</sup> &minus; 5) = <b>(24x<sup>2</sup> &minus; 20)(2x<sup>3</sup> &minus; 5x + 1)<sup>3</sup></b></span>.`
-      },
-      {
-        no: 17, type: "PG", cog: "C3 • Level 2", topic: "Turunan Fungsi Trigonometri dengan Sifat Trigonometri",
-        narasi: `Diketahui suatu fungsi trigonometri <span class="math">f(x) = cos<sup>2</sup> x &minus; sin<sup>2</sup> x</span>.`,
-        question: `Bentuk turunan pertama <span class="math">f'(x)</span> yang paling sederhana dengan memanfaatkan sifat sudut rangkap trigonometri adalah...`,
-        options: [
-          `<span class="math">2 sin 2x</span>`,
-          `<span class="math">&minus;2 sin 2x</span>`,
-          `<span class="math">2 cos 2x</span>`,
-          `<span class="math">&minus;2 cos 2x</span>`,
-          `<span class="math">0</span>`
-        ],
-        answer: 1,
-        bahas: `Gunakan identitas sudut rangkap <span class="math">cos<sup>2</sup> x &minus; sin<sup>2</sup> x = cos 2x</span>, sehingga:<br/><span class="math">f(x) = cos 2x &rArr; f'(x) = &minus;sin(2x) &middot; 2 = <b>&minus;2 sin 2x</b></span>.`
-      },
-      {
-        no: 18, type: "PG", cog: "C4 • Level 3", topic: "Aturan Turunan Perkalian Fungsi Trigonometri",
-        narasi: `Diberikan suatu fungsi perkalian aljabar dan trigonometri <span class="math">f(x) = x<sup>2</sup> sin(3x)</span>.`,
-        question: `Bentuk turunan pertama <span class="math">f'(x)</span> yang tepat adalah...`,
-        options: [
-          `<span class="math">2x cos(3x)</span>`,
-          `<span class="math">6x cos(3x)</span>`,
-          `<span class="math">2x sin(3x) + 3x<sup>2</sup> cos(3x)</span>`,
-          `<span class="math">2x sin(3x) &minus; 3x<sup>2</sup> cos(3x)</span>`,
-          `<span class="math">2x sin(3x) + x<sup>2</sup> cos(3x)</span>`
-        ],
-        answer: 2,
-        bahas: `Gunakan aturan perkalian <span class="math">f'(x) = u'v + uv'</span> dengan <span class="math">u = x<sup>2</sup> &rArr; u' = 2x</span> dan <span class="math">v = sin(3x) &rArr; v' = 3 cos(3x)</span>:<br/><span class="math">f'(x) = <b>2x sin(3x) + 3x<sup>2</sup> cos(3x)</b></span>.`
-      },
-      {
-        no: 19, type: "PG", cog: "C4 • Level 3", topic: "Interval Fungsi Kubik Selalu Naik",
-        narasi: `Perhatikan fungsi aljabar kubik <span class="math">f(x) = ${frac("1", "3")}x<sup>3</sup> &minus; x<sup>2</sup> &minus; 3x + 4</span> beserta sketsa grafiknya berikut:` + SVG_Q19,
-        question: `Interval nilai <span class="math">x</span> agar grafik fungsi kubik <span class="math">f(x)</span> selalu naik adalah...`,
-        options: [
-          `<span class="math">&minus;1 &lt; x &lt; 3</span>`,
-          `<span class="math">&minus;3 &lt; x &lt; 1</span>`,
-          `<span class="math">x &lt; &minus;1 atau x &gt; 3</span>`,
-          `<span class="math">x &lt; &minus;3 atau x &gt; 1</span>`,
-          `<span class="math">x &gt; 1</span>`
-        ],
-        answer: 2,
-        bahas: `Syarat fungsi selalu naik adalah <span class="math">f'(x) &gt; 0</span>:<br/><span class="math">f'(x) = x<sup>2</sup> &minus; 2x &minus; 3 &gt; 0</span><br/><span class="math">(x &minus; 3)(x + 1) &gt; 0</span><br/>Pembuat nol: <span class="math">x = &minus;1</span> dan <span class="math">x = 3</span>. Dengan uji tanda (terlihat pula pada grafik naik sebelum puncak lokal <span class="math">x = &minus;1</span> dan naik kembali setelah lembah lokal <span class="math">x = 3</span>), diperoleh interval: <span class="math"><b>x &lt; &minus;1 atau x &gt; 3</b></span>.`
-      },
-      {
-        no: 20, type: "PG", cog: "C4 • Level 3", topic: "Titik Balik Minimum Kurva Parabola",
-        narasi: `Diketahui suatu fungsi aljabar parabola <span class="math">f(x) = 2x<sup>2</sup> &minus; 12x + 11</span> dengan sketsa grafik berikut:` + SVG_Q20,
-        question: "Koordinat titik balik minimum kurva parabola tersebut adalah...",
-        options: ["(3, &minus;7)", "(&minus;3, 65)", "(3, 7)", "(6, 11)", "(3, &minus;11)"],
-        answer: 0,
-        bahas: `• Syarat stasioner: <span class="math">f'(x) = 4x &minus; 12 = 0 &rArr; x = 3</span>.<br/>• Uji turunan kedua: <span class="math">f''(3) = 4 &gt; 0</span> (titik balik minimum).<br/>• Ordinat minimum: <span class="math">f(3) = 2(3)<sup>2</sup> &minus; 12(3) + 11 = 18 &minus; 36 + 11 = &minus;7</span>.<br/>Jadi koordinat titik balik minimumnya adalah <b>(3, &minus;7)</b>.`
-      },
-      {
-        no: 21, type: "PGK_BS", cog: "C4 • Level 3", topic: "Limit Ketakhinggaan Bentuk Akar",
-        narasi: `Selisih jarak tempuh dua wahana otonom (dalam meter) pada parameter waktu <span class="math">x</span> sangat besar dimodelkan oleh fungsi irrasional <span class="math">S(x) = ${sqrt("9x<sup>2</sup> + 12x + 5")} &minus; ${sqrt("9x<sup>2</sup> &minus; 6x + 1")}</span>.`,
-        question: `Analisislah kebenaran (Benar/Salah) 5 pernyataan mengenai nilai pendekatan <span class="math">${lim("x &rarr; &infin;")} S(x)</span> tersebut!`,
-        statements: [
-          "Koefisien x² pada kedua suku bentuk akar bernilai sama (a = p = 9), sehingga limitnya berhingga dan dapat dihitung dengan rumus (b − q) / (2√a).",
-          "Metode perkalian akar sekawan mengubah bentuk tak tentu ∞ − ∞ menjadi pecahan rasional agar pembilang dan penyebut dapat dibagi dengan pangkat tertinggi x.",
-          "Nilai pendekatan selisih jarak lim(x → ∞) S(x) adalah 1 meter.",
-          "Nilai pendekatan selisih jarak lim(x → ∞) S(x) adalah 3 meter.",
-          "Jika koefisien x² pada akar pertama lebih besar daripada akar kedua (misalnya 16x² dibanding 9x²), maka limit di ketakhinggaan bernilai 0."
-        ],
-        answer: ["B", "B", "S", "B", "S"],
-        bahas: `1) BENAR (a = p = 9).\n2) BENAR.\n3) SALAH (hasilnya 3 meter).\n4) BENAR: (12 − (−6)) / (2√9) = 18 / 6 = 3 meter.\n5) SALAH (jika a > p, nilai limitnya +∞, bukan 0).`
-      },
-      {
-        no: 22, type: "PGK_BS", cog: "C5 • Level 3", topic: "Evaluasi Hasil Limit Fungsi Trigonometri Dasar",
-        narasi: `Berikut disajikan lima hasil perhitungan limit fungsi trigonometri dasar untuk <span class="math">x &rarr; 0</span>.`,
-        question: "Periksa dan tentukan kebenaran (Benar/Salah) masing-masing hasil limit fungsi trigonometri berikut!",
-        statements: [
-          "lim(x → 0) [ sin(6x) / (2x) ] = 3",
-          "lim(x → 0) [ tan(5x) / sin(10x) ] = 2",
-          "lim(x → 0) [ (3x + sin 4x) / (2x − tan x) ] = 7",
-          "lim(x → 0) [ (1 − cos 2x) / x² ] = 2",
-          "lim(x → 0) [ cos(4x) / x ] = 4"
-        ],
-        answer: ["B", "S", "B", "B", "S"],
-        bahas: `1) BENAR (6/2 = 3).\n2) SALAH (5/10 = 1/2, bukan 2).\n3) BENAR ((3 + 4)/(2 − 1) = 7/1 = 7).\n4) BENAR (1 − cos 2x = 2 sin²x, sehingga lim 2(sin x / x)² = 2).\n5) SALAH (cos 0 / 0 = 1 / 0, limit tidak ada/divergen menuju ±∞, bukan 4).`
-      },
-      {
-        no: 23, type: "PGK_BS", cog: "C5 • Level 3", topic: "Evaluasi Sifat-Sifat Turunan Pertama Fungsi Aljabar",
-        narasi: `Diketahui suatu fungsi aljabar kubik <span class="math">f(x) = x<sup>3</sup> &minus; 6x<sup>2</sup> + 9x + 2</span>.`,
-        question: "Periksalah kebenaran (Benar/Salah) 5 pernyataan mengenai sifat-sifat turunan pertama fungsi f(x) tersebut!",
-        statements: [
-          "Turunan pertama fungsi tersebut adalah f'(x) = 3x² − 12x + 9.",
-          "Titik stasioner (f'(x) = 0) dari kurva f(x) terjadi pada x = 1 dan x = 3.",
-          "Pada interval 1 < x < 3, kurva f(x) bersifat selalu naik karena f'(x) > 0.",
-          "Gradien garis singgung kurva f(x) pada titik berabsis x = 2 bernilai −3.",
-          "Pada x = 1 terdapat titik balik maksimum lokal karena f'(x) berubah tanda dari positif menjadi negatif."
-        ],
-        answer: ["B", "B", "S", "B", "B"],
-        bahas: `f'(x) = 3x² − 12x + 9 = 3(x − 1)(x − 3).\n1) BENAR.\n2) BENAR.\n3) SALAH (untuk 1 < x < 3, misal x = 2, f'(2) = −3 < 0 sehingga kurva TURUN).\n4) BENAR (f'(2) = 3(4) − 24 + 9 = −3).\n5) BENAR (untuk x < 1 positif, melewati x = 1 menjadi negatif → maksimum lokal).`
-      },
-      {
-        no: 24, type: "PGK_BS", cog: "C5 • Level 3", topic: "Evaluasi Luas Maksimum Bidang Datar",
-        narasi: `Seorang petani menggunakan kawat pagar sepanjang <span class="math">120 meter</span> untuk memagari kebun persegi panjang yang dibagi menjadi dua petak sejajar oleh satu pagar penyekat di tengah seperti pada gambar:` + SVG_Q24,
-        question: "Periksalah kebenaran (Benar/Salah) 5 pernyataan mengenai ukuran dan luas maksimum kebun tersebut!",
-        statements: [
-          "Hubungan panjang kawat pagar yang digunakan memenuhi persamaan 3x + 2y = 120.",
-          "Model fungsi luas seluruh kebun dalam variabel x adalah L(x) = 60x − (3/2)x².",
-          "Ukuran kebun agar diperoleh luas maksimum adalah lebar x = 20 meter dan panjang y = 30 meter.",
-          "Luas maksimum kebun yang dapat dipagari adalah 900 m².",
-          "Uji turunan kedua L''(x) = −3 < 0 membuktikan bahwa ukuran tersebut menghasilkan luas maksimum."
-        ],
-        answer: ["B", "B", "B", "S", "B"],
-        bahas: `1) BENAR (3 sisi lebar x + 2 sisi panjang y = 120).\n2) BENAR (y = 60 − 1,5x → L(x) = x(60 − 1,5x) = 60x − (3/2)x²).\n3) BENAR (L'(x) = 60 − 3x = 0 → x = 20 m, y = 60 − 30 = 30 m).\n4) SALAH (luas maksimum = 20 × 30 = 600 m², bukan 900 m²).\n5) BENAR.`
-      },
-      {
-        no: 25, type: "PGK_BS", cog: "C5 • Level 3", topic: "Kecepatan & Percepatan Gelombang Laut (Trigonometri)",
-        narasi: `Simpangan vertikal sebuah pelampung akibat gelombang laut (dalam meter) pada waktu <span class="math">t</span> detik dimodelkan oleh fungsi trigonometri <span class="math">y(t) = 3 sin(2t)</span>:` + SVG_Q25,
-        question: "Periksalah kebenaran (Benar/Salah) 5 pernyataan mengenai kecepatan v(t) = y'(t) dan percepatan a(t) = v'(t) gelombang laut tersebut!",
-        statements: [
-          "Fungsi kecepatan vertikal gelombang laut adalah v(t) = 6 cos(2t) m/s.",
-          "Fungsi percepatan vertikal gelombang laut adalah a(t) = 12 sin(2t) m/s².",
-          "Pada saat t = 0 detik, kelajuan gelombang mencapai nilai maksimumnya sebesar 6 m/s.",
-          "Pada saat t = π/4 detik, kecepatan sesaat pelampung bernilai 0 m/s karena berada di puncak gelombang.",
-          "Pada saat t = π/4 detik, percepatan gelombang bernilai −12 m/s² (besar percepatan maksimum 12 m/s² berarah ke bawah)."
-        ],
-        answer: ["B", "S", "B", "B", "B"],
-        bahas: `1) BENAR: v(t) = y'(t) = 3 · 2 cos(2t) = 6 cos(2t).\n2) SALAH: a(t) = v'(t) = −12 sin(2t) (bertanda negatif, bukan positif).\n3) BENAR: v(0) = 6 cos 0 = 6 m/s.\n4) BENAR: v(π/4) = 6 cos(π/2) = 0 m/s.\n5) BENAR: a(π/4) = −12 sin(π/2) = −12 m/s².`
-      },
-      {
-        no: 26, type: "PGK_CHECK", cog: "C4 • Level 3", topic: "Limit Ketakhinggaan Fungsi Rasional Polinomial",
-        narasi: `Biaya produksi rata-rata per unit barang (dalam juta rupiah) pada sebuah pabrik ketika memproduksi <span class="math">x</span> ribu unit dimodelkan oleh fungsi rasional <span class="math">B(x) = ${frac("6x<sup>2</sup> + 15x + 40", "2x<sup>2</sup> + 3x + 5")}</span>.`,
-        question: `Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai nilai pendekatan <span class="math">${lim("x &rarr; &infin;")} B(x)</span> dalam kasus tersebut! (Pilih 3 jawaban yang benar)`,
-        options: [
-          "Karena derajat polinomial tertinggi pembilang dan penyebut sama-sama x², nilai pendekatan saat x → ∞ ditentukan oleh rasio koefisien x² yaitu 6/2.",
-          "Nilai pendekatan lim(x → ∞) B(x) adalah 3 juta rupiah per unit barang.",
-          "Garis horizontal y = 3 merupakan asimtot datar bagi grafik fungsi biaya rata-rata B(x) untuk x → ∞.",
-          "Nilai pendekatan lim(x → ∞) B(x) bernilai tak hingga (∞) karena pembilang memuat suku kuadrat 6x².",
-          "Nilai pendekatan lim(x → ∞) B(x) sama dengan perbandingan suku konstanta 40/5 = 8 juta rupiah."
-        ],
-        answer: [0, 1, 2],
-        bahas: `Dengan membagi pembilang dan penyebut oleh <span class="math">x<sup>2</sup></span>, diperoleh <span class="math">${lim("x &rarr; &infin;")} B(x) = ${frac("6 + 0 + 0", "2 + 0 + 0")} = 3</span>. Jadi opsi 1, 2, dan 3 benar.`
-      },
-      {
-        no: 27, type: "PGK_CHECK", cog: "C5 • Level 3", topic: "Evaluasi Limit Perkalian Trigonometri & Aljabar",
-        narasi: `Diberikan lima hasil evaluasi limit fungsi trigonometri yang melibatkan perkalian aljabar dan trigonometri untuk <span class="math">x &rarr; 0</span>.`,
-        question: "Pilihlah seluruh hasil limit perkalian trigonometri di bawah ini yang <b>BENAR</b>! (Pilih 3 jawaban yang benar)",
-        options: [
-          `<span class="math">${lim("x &rarr; 0")} x &middot; cot(3x) = ${frac("1", "3")}</span>`,
-          `<span class="math">${lim("x &rarr; 0")} ${frac("sin(4x) &middot; tan(3x)", "2x<sup>2</sup>")} = 6</span>`,
-          `<span class="math">${lim("x &rarr; 0")} x<sup>2</sup> &middot; csc(2x) &middot; cot(5x) = ${frac("1", "10")}</span>`,
-          `<span class="math">${lim("x &rarr; 0")} ${frac("x &middot; sin(6x)", "1 &minus; cos(2x)")} = 6</span>`,
-          `<span class="math">${lim("x &rarr; 0")} x &middot; sin(${frac("4", "x")}) = 4</span>`
-        ],
-        answer: [0, 1, 2],
-        bahas: `• <b>Opsi 1 BENAR:</b> <span class="math">${lim("x &rarr; 0")} ${frac("x cos 3x", "sin 3x")} = ${frac("1", "3")}</span>.<br/>• <b>Opsi 2 BENAR:</b> <span class="math">${frac("4 &times; 3", "2")} = 6</span>.<br/>• <b>Opsi 3 BENAR:</b> <span class="math">${lim("x &rarr; 0")} ${frac("x", "sin 2x")} &middot; ${frac("x cos 5x", "sin 5x")} = ${frac("1", "2")} &times; ${frac("1", "5")} = ${frac("1", "10")}</span>.<br/>• <b>Opsi 4 SALAH:</b> <span class="math">1 &minus; cos 2x = 2 sin<sup>2</sup>x</span> sehingga hasilnya <span class="math">${frac("6", "2")} = 3</span> (bukan 6).<br/>• <b>Opsi 5 SALAH:</b> untuk <span class="math">x &rarr; 0</span>, <span class="math">|sin(4/x)| &le; 1</span> sehingga berdasarkan teorema apit <span class="math">x sin(4/x) &rarr; 0</span> (bukan 4).`
-      },
-      {
-        no: 28, type: "PGK_CHECK", cog: "C5 • Level 3", topic: "Evaluasi Sifat-Sifat Turunan Kedua Trigonometri",
-        narasi: `Diketahui suatu fungsi trigonometri <span class="math">f(x) = 4 sin(2x)</span> pada interval <span class="math">0 &le; x &le; &pi;</span>.`,
-        question: "Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai sifat-sifat turunan kedua fungsi f(x) tersebut! (Pilih 3 jawaban yang benar)",
-        options: [
-          `<span class="math">Turunan kedua fungsi tersebut adalah f''(x) = &minus;16 sin(2x), sehingga memenuhi identitas f''(x) + 4f(x) = 0.</span>`,
-          `<span class="math">Pada x = ${frac("&pi;", "4")}, nilai f''(${frac("&pi;", "4")}) = &minus;16 &lt; 0 sehingga kurva cekung ke bawah dan mencapai titik balik maksimum lokal.</span>`,
-          `<span class="math">Titik belok kurva pada interval 0 &lt; x &lt; &pi; terjadi di x = ${frac("&pi;", "2")} karena f''(${frac("&pi;", "2")}) = 0 disertai perubahan kecekungan.</span>`,
-          `<span class="math">Turunan kedua fungsi tersebut adalah f''(x) = 16 sin(2x) yang selalu bernilai positif di seluruh interval 0 &lt; x &lt; ${frac("&pi;", "2")}.</span>`,
-          `<span class="math">Pada x = ${frac("3&pi;", "4")}, nilai f''(${frac("3&pi;", "4")}) &lt; 0 sehingga kurva mencapai titik balik maksimum lokal.</span>`
-        ],
-        answer: [0, 1, 2],
-        bahas: `<span class="math">f'(x) = 8 cos(2x)</span> &rArr; <span class="math">f''(x) = &minus;16 sin(2x)</span>.<br/>• Opsi 1 benar karena <span class="math">&minus;16 sin(2x) + 4(4 sin 2x) = 0</span>.<br/>• Opsi 2 benar (<span class="math">f''(&pi;/4) = &minus;16 &lt; 0</span>, cekung ke bawah &amp; maksimum lokal).<br/>• Opsi 3 benar (pada <span class="math">x = &pi;/2</span>, kecekungan berubah dari cekung ke bawah menjadi cekung ke atas).<br/>• Opsi 4 salah tanda, dan Opsi 5 salah karena <span class="math">f''(3&pi;/4) = +16 &gt; 0</span> (minimum lokal).`
-      },
-      {
-        no: 29, type: "PGK_CHECK", cog: "C5 • Level 3", topic: "Evaluasi Semua Turunan Fungsi Trigonometri",
-        narasi: "Dalam memodelkan gerak osilasi dan sudut kemiringan lintasan gelombang, seorang peneliti perlu memeriksa ketepatan rumus turunan pertama berbagai fungsi trigonometri.",
-        question: "Pilihlah seluruh hasil turunan pertama fungsi trigonometri berikut yang <b>BENAR</b>! (Pilih 3 jawaban yang benar)",
-        options: [
-          `<span class="math">Jika f(x) = tan(3x), maka f'(x) = 3 sec<sup>2</sup>(3x).</span>`,
-          `<span class="math">Jika g(x) = sec(2x), maka g'(x) = 2 sec(2x) tan(2x).</span>`,
-          `<span class="math">Jika h(x) = cot(4x), maka h'(x) = &minus;4 csc<sup>2</sup>(4x).</span>`,
-          `<span class="math">Jika p(x) = cos(5x), maka p'(x) = 5 sin(5x).</span>`,
-          `<span class="math">Jika q(x) = csc(2x), maka q'(x) = 2 csc(2x) cot(2x).</span>`
-        ],
-        answer: [0, 1, 2],
-        bahas: `Opsi 1, 2, dan 3 benar sesuai aturan rantai turunan fungsi trigonometri. Opsi 4 salah karena turunan <span class="math">cos(5x)</span> adalah <span class="math">&minus;5 sin(5x)</span>, dan opsi 5 salah karena turunan <span class="math">csc(2x)</span> adalah <span class="math">&minus;2 csc(2x) cot(2x)</span>.`
-      },
-      {
-        no: 30, type: "PGK_CHECK", cog: "C5 • Level 3", topic: "Evaluasi Turunan Perkalian Fungsi Trigonometri",
-        narasi: `Diberikan fungsi perkalian dua bentuk trigonometri <span class="math">f(x) = sin(2x) &middot; cos(3x)</span>.`,
-        question: "Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai hasil turunan pertama fungsi perkalian trigonometri tersebut! (Pilih 3 jawaban yang benar)",
-        options: [
-          `<span class="math">Dengan aturan perkalian (u'v + uv'), diperoleh f'(x) = 2 cos(2x) cos(3x) &minus; 3 sin(2x) sin(3x).</span>`,
-          `<span class="math">Menggunakan identitas sin(A)cos(B) = ${frac("1","2")}[sin(A+B) + sin(A&minus;B)], f(x) ekuivalen dengan ${frac("1","2")}[sin(5x) &minus; sin(x)], sehingga f'(x) = ${frac("5","2")} cos(5x) &minus; ${frac("1","2")} cos(x).</span>`,
-          `<span class="math">Nilai turunan pertama pada x = 0 adalah f'(0) = 2.</span>`,
-          `<span class="math">Dengan aturan perkalian, diperoleh f'(x) = 2 cos(2x) &middot; (&minus;3 sin(3x)) = &minus;6 cos(2x) sin(3x).</span>`,
-          `<span class="math">Nilai turunan pertama pada x = &pi; adalah f'(&pi;) = 2.</span>`
-        ],
-        answer: [0, 1, 2],
-        bahas: `• <b>Opsi 1 BENAR:</b> <span class="math">u = sin(2x) &rArr; u' = 2 cos(2x)</span>; <span class="math">v = cos(3x) &rArr; v' = &minus;3 sin(3x)</span>, sehingga <span class="math">f'(x) = 2 cos(2x) cos(3x) &minus; 3 sin(2x) sin(3x)</span>.<br/>• <b>Opsi 2 BENAR:</b> Bentuk ekuivalen <span class="math">${frac("1","2")}[sin(5x) &minus; sin(x)]</span> memiliki turunan <span class="math">${frac("5","2")} cos(5x) &minus; ${frac("1","2")} cos(x)</span>.<br/>• <b>Opsi 3 BENAR:</b> <span class="math">f'(0) = 2(1)(1) &minus; 0 = 2</span>.<br/>• <b>Opsi 4 SALAH:</b> Keliru mengalikan <span class="math">u' &middot; v'</span> secara langsung.<br/>• <b>Opsi 5 SALAH:</b> <span class="math">f'(&pi;) = 2(1)(&minus;1) &minus; 0 = &minus;2</span>.`
-      }
-    ];
-
-    const SKI_QUESTIONS = [
-      {
-        no: 1, type: "PG", cog: "C4 (Lv.3)", topic: "Teori Masuknya Islam • Teori Gujarat",
-        narasi: "Menurut Snouck Hurgronje dan W.F. Stutterheim, Islam masuk ke Nusantara sekitar abad ke-13 Masehi dibawa oleh para pedagang muslim dari wilayah Gujarat, India. Teori ini diperkuat oleh penemuan artefak arkeologis di beberapa wilayah pesisir Nusantara.",
-        question: "Hubungan antara aktivitas perdagangan dengan ditemukannya bukti-bukti pendukung Teori Gujarat tersebut adalah...",
-        options: [
-          "Para pedagang Gujarat membawa serta pengrajin batu nisan bermotif khas Cambay (Gujarat), seperti yang ditemukan pada makam Sultan Malik as-Saleh di Samudra Pasai dan Maulana Malik Ibrahim di Gresik.",
-          "Pedagang Gujarat hanya berdagang senjata perang tanpa pernah menetap di pelabuhan Nusantara.",
-          "Kerajaan Majapahit mengimpor seluruh kitab fikih mazhab Hanafi langsung dari Persia melalui jalur darat.",
-          "Tradisi Tabuik di Sumatera Barat merupakan bukti utama yang dibawa oleh pedagang Gujarat pada abad ke-7.",
-          "Catatan Dinasti Tang abad ke-7 membuktikan adanya perkampungan pedagang Gujarat di pedalaman Kalimantan."
-        ],
-        answer: 0,
-        bahas: "Teori Gujarat menekankan peran pedagang muslim asal Gujarat (India) yang berinteraksi di jalur perdagangan maritim abad ke-13, dibuktikan dengan kesamaan corak batu nisan khas Cambay (Gujarat) pada makam Sultan Malik as-Saleh (Samudra Pasai) dan Maulana Malik Ibrahim (Gresik)."
-      },
-      {
-        no: 2, type: "PG", cog: "C4 (Lv.3)", topic: "Kerajaan Islam Pertama • Samudra Pasai",
-        narasi: "Pada akhir abad ke-13 Masehi, di pesisir utara Pulau Sumatera tumbuh sebuah kesultanan maritim yang ramai dikunjungi pedagang dari Arab, India, dan Tiongkok. Bukti sejarah berupa nisan bertuliskan nama Sultan Malik as-Saleh (wafat 1297 M), mata uang emas dirham, serta catatan perjalanan Marcopolo tahun 1292 M mengonfirmasi eksistensi kerajaan ini.",
-        question: "Berdasarkan bukti-bukti sejarah tersebut, kerajaan yang dikenal sebagai kerajaan Islam pertama di Indonesia adalah...",
-        options: ["Kesultanan Aceh Darussalam", "Kerajaan Samudra Pasai", "Kerajaan Demak", "Kesultanan Ternate", "Kerajaan Perlak"],
-        answer: 1,
-        bahas: "Berdasarkan bukti arkeologis (nisan Sultan Malik as-Saleh tahun 1297 M), mata uang dirham, dan catatan Marcopolo (1292 M), Kerajaan Samudra Pasai di Aceh Utara diakui secara luas sebagai kerajaan Islam pertama yang berdaulat penuh di Indonesia."
-      },
-      {
-        no: 3, type: "PG", cog: "C4 (Lv.3)", topic: "Berdirinya Kerajaan Demak",
-        narasi: "Pada akhir abad ke-15, Kerajaan Majapahit mengalami kemunduran drastis akibat konflik internal (Perang Paregreg) dan merosotnya kontrol atas kota-kota pelabuhan di pesisir utara Jawa. Di sisi lain, komunitas muslim di pesisir Demak berkembang pesat secara ekonomi dan mendapat dukungan penuh dari para Wali Sanga.",
-        question: "Faktor-faktor utama yang melatarbelakangi berdirinya Kerajaan Demak sebagai kerajaan Islam pertama di Pulau Jawa adalah...",
-        options: [
-          "Serangan langsung dari pasukan Portugis yang menghancurkan ibu kota Majapahit.",
-          "Melemahnya kekuasaan pusat Majapahit, menguatnya posisi ekonomi-politik kota pelabuhan pesisir utara Jawa, serta dukungan dakwah Wali Sanga yang dipimpin Raden Patah.",
-          "Perintah dari Kaisar Dinasti Ming agar Demak menggantikan Kerajaan Sriwijaya.",
-          "Pemindahan pusat pemerintahan Kerajaan Samudra Pasai ke Pulau Jawa.",
-          "Keinginan VOC untuk menjadikan Demak sebagai pusat monopoli rempah-rempah."
-        ],
-        answer: 1,
-        bahas: "Berdirinya Demak dilatarbelakangi oleh melemahnya Majapahit, berkembangnya jaringan perdagangan muslim di pesisir utara Jawa (Pantura), dan peran strategis Wali Sanga yang mendukung Raden Patah."
-      },
-      {
-        no: 4, type: "PG", cog: "C4 (Lv.3)", topic: "Pola Pemerintahan Mataram Islam",
-        narasi: "Kerajaan Mataram Islam yang berpusat di pedalaman Jawa Tengah memadukan sistem kekuasaan tradisional Jawa dengan nilai-nilai keislaman. Raja bergelar Sultan dan Panatagama (pengatur urusan agama), sementara dalam penyelenggaraan pemerintahan terdapat struktur pejabat keagamaan (penghulu) dan tradisi budaya lokal yang diislamisasi.",
-        question: "Analisis yang tepat mengenai pola pemerintahan Kerajaan Mataram Islam tersebut adalah...",
-        options: [
-          "Mataram Islam menolak seluruh tradisi lokal Jawa dan menerapkan sistem demokrasi parlementer.",
-          "Raja memegang otoritas politik sekaligus legitimasi keagamaan (Sayidin Panatagama), menciptakan harmoni antara struktur birokrasi kerajaan, rakyat, dan akulturasi budaya Islam-Jawa.",
-          "Kekuasaan raja sepenuhnya berada di bawah kendali para pedagang maritim pesisir utara.",
-          "Hubungan antara penguasa dan rakyat bersifat setara tanpa adanya hierarki keraton.",
-          "Penyelenggaraan pemerintahan diserahkan seluruhnya kepada pihak kolonial Belanda."
-        ],
-        answer: 1,
-        bahas: "Pola pemerintahan Mataram Islam bercorak monarki yang memadukan legitimasi politik dan keagamaan (Sultan sebagai Sayidin Panatagama), menjaga ikatan budaya dengan rakyat melalui akulturasi tradisi Islam-Jawa (seperti Grebeg, Sekaten, dan Kalender Jawa-Islam)."
-      },
-      {
-        no: 5, type: "PG", cog: "C4 (Lv.3)", topic: "Kerajaan Islam Pertama di Indonesia Timur",
-        narasi: "Sejak abad ke-15, wilayah kepulauan Maluku menjadi pusat perhatian pedagang muslim dari Jawa, Melayu, dan Arab karena komoditas cengkeh dan palanya. Melalui interaksi dagang serta peran ulama seperti Datu Maulana Husain, para penguasa lokal mulai memeluk Islam dan mengubah struktur kerajaannya menjadi kesultanan Islam.",
-        question: "Kerajaan Islam yang berkembang paling awal di kawasan Indonesia bagian timur berdasarkan latar belakang tersebut adalah...",
-        options: ["Kesultanan Gowa-Tallo", "Kesultanan Ternate", "Kesultanan Banjar", "Kesultanan Bima", "Kesultanan Buton"],
-        answer: 1,
-        bahas: "Kesultanan Ternate (dengan raja pertamanya yang bergelar Sultan, yaitu Sultan Zainal Abidin pada akhir abad ke-15) merupakan kerajaan Islam paling awal yang berkembang di wilayah Indonesia Timur, didorong oleh perdagangan rempah-rempah."
-      },
-      {
-        no: 6, type: "PG", cog: "C4 (Lv.3)", topic: "Strategi Dakwah Budaya dan Kesenian",
-        narasi: "Para pendakwah Islam di Nusantara, khususnya Wali Sanga seperti Sunan Kalijaga dan Sunan Bonang, tidak serta-merta menghapus tradisi yang telah mengakar di masyarakat. Mereka menyisipkan nilai-nilai ketauhidan dan akhlak ke dalam pertunjukan wayang kulit, alunan gamelan Sekaten, serta tembang-tembang Jawa.",
-        question: "Keunggulan strategi dakwah melalui pendekatan budaya dan kesenian lokal tersebut adalah...",
-        options: [
-          "Menyebabkan ajaran Islam bercampur dengan penyembahan berhala tanpa batas.",
-          "Memudahkan masyarakat menerima ajaran Islam secara sukarela dan damai karena disampaikan melalui media yang akrab dengan kehidupan mereka sehari-hari.",
-          "Memaksa masyarakat meninggalkan seluruh bahasa daerah dan menggantinya dengan bahasa Arab.",
-          "Hanya dapat dinikmati oleh kalangan bangsawan keraton saja.",
-          "Menghambat perkembangan seni tradisional di Pulau Jawa."
-        ],
-        answer: 1,
-        bahas: "Pendekatan kultural dan kesenian menjembatani nilai-nilai Islam dengan kearifan lokal masyarakat secara halus, tanpa gejolak sosial, sehingga ajaran Islam mudah dipahami dan diterima secara damai."
-      },
-      {
-        no: 7, type: "PG", cog: "C4 (Lv.3)", topic: "Peranan Kerajaan Pajang",
-        narasi: "Setelah runtuhnya kekuasaan Demak, Sultan Hadiwijaya (Jaka Tingkir) memindahkan pusat kekuasaan Islam dari wilayah pesisir ke pedalaman Jawa Tengah, tepatnya di Pajang (1568–1586). Pajang menjalin hubungan erat dengan para adipati daerah serta mendukung tokoh-tokoh ulama dan penyebaran ajaran Islam.",
-        question: "Peranan strategis Kerajaan Pajang dalam sejarah perkembangan Islam di Pulau Jawa adalah...",
-        options: [
-          "Memulai serangan terhadap Kerajaan Samudra Pasai di Sumatera.",
-          "Mempertahankan kesinambungan kekuasaan politik Islam pasca-Demak dan memperluas jangkauan Islamisasi ke wilayah pedalaman Jawa melalui konsolidasi antardaerah dan dukungan keagamaan.",
-          "Menyerahkan seluruh wilayah pesisir utara Jawa kepada Portugis.",
-          "Mengubah seluruh kerajaan di Jawa menjadi kerajaan bercorak Hindu-Buddha kembali.",
-          "Menutup seluruh pesantren dan pusat kajian Islam di pedalaman."
-        ],
-        answer: 1,
-        bahas: "Pajang menjadi jembatan historis antara Demak (pesisir) dan Mataram Islam (pedalaman), memperluas pengaruh politik dan dakwah Islam hingga ke wilayah pedalaman Jawa Tengah dan Jawa Timur."
-      },
-      {
-        no: 8, type: "PG", cog: "C4 (Lv.3)", topic: "Saluran Perkawinan dalam Islamisasi",
-        narasi: "Banyak pedagang muslim dari Arab, Gujarat, dan Persia yang berlabuh dalam waktu lama di Nusantara menunggu pergantian angin musim. Selama menetap, mereka menjalin ikatan perkawinan dengan perempuan setempat, termasuk putri-putri bangsawan atau penguasa lokal, setelah calon mempelai mengucapkan kalimat syahadat.",
-        question: "Alasan saluran perkawinan menjadi strategi yang sangat efektif dalam penyebaran Islam di Nusantara adalah...",
-        options: [
-          "Karena pernikahan mewajibkan pembayaran pajak tinggi kepada kerajaan.",
-          "Karena terbentuknya ikatan kekeluargaan dan keturunan muslim yang memperluas pengaruh sosial serta mempercepat Islamisasi di lingkungan keluarga bangsawan maupun masyarakat luas.",
-          "Karena pedagang asing hanya boleh berdagang jika menikahi penduduk lokal.",
-          "Karena perkawinan menghapus seluruh jalur perdagangan maritim.",
-          "Karena tidak memerlukan proses pengenalan ajaran Islam sama sekali."
-        ],
-        answer: 1,
-        bahas: "Perkawinan melahirkan keluarga-keluarga muslim baru dan mempererat hubungan sosial-politik, terlebih jika terjadi dengan kalangan bangsawan/penguasa sehingga berdampak luas pada masyarakatnya."
-      },
-      {
-        no: 9, type: "PG", cog: "C5 (Lv.3)", topic: "Evaluasi Bukti Teori Persia",
-        narasi: "Sejarawan Hoessein Djajadiningrat mengemukakan Teori Persia tentang masuknya Islam ke Nusantara dengan merujuk pada adanya persamaan tradisi budaya keagamaan, seperti upacara Tabut di Bengkulu dan Tabuik di Pariaman yang memperingati wafatnya cucu Nabi SAW pada 10 Muharram (Asyura).",
-        question: "Evaluasi yang tepat mengenai ketepatan bukti tradisi Tabut/Tabuik dalam mendukung Teori Persia adalah...",
-        options: [
-          "Bukti tersebut tidak valid sama sekali karena tidak ada tradisi peringatan 10 Muharram di Persia.",
-          "Persamaan tradisi Tabut/Tabuik dengan peringatan Asyura di Persia—bersama bukti penggunaan istilah bahasa Persia dalam mengeja huruf Arab (jabar, jer, pes) dan gelar 'Syah'—merupakan argumen kultural yang kuat bagi adanya pengaruh Persia, meski tidak menafikan peran wilayah lain.",
-          "Tradisi Tabuik membuktikan bahwa seluruh penduduk Nusantara menganut ajaran Syiah.",
-          "Bukti tersebut lebih tepat digunakan untuk mendukung Teori Cina.",
-          "Tradisi Tabut hanya berasal dari pengaruh kebudayaan Portugis abad ke-16."
-        ],
-        answer: 1,
-        bahas: "Tradisi Tabut/Tabuik (peringatan 10 Muharram), kesamaan ajaran sufi, serta istilah harakat Persia (jabar, jer, pes) menjadi bukti kultural kuat pengaruh Persia, yang melengkapi teori lain."
-      },
-      {
-        no: 10, type: "PG", cog: "C5 (Lv.3)", topic: "Faktor Islam Mudah Diterima di Nusantara",
-        narasi: "Islam masuk ke Nusantara melalui saluran perdagangan, perkawinan, pendidikan, dan budaya tanpa melalui ekspedisi penaklukan militer. Hingga kini, Indonesia menjadi negara dengan penduduk muslim terbesar di dunia dengan karakter keberagamaan yang beragam namun rukun.",
-        question: "Penilaian yang paling logis terhadap faktor utama yang mendukung mudahnya penerimaan Islam oleh masyarakat Nusantara tersebut adalah...",
-        options: [
-          "Karena Islam datang dengan kekuatan militer yang memaksa seluruh raja tunduk.",
-          "Karena ajaran Islam bersifat egaliter (tidak mengenal sistem kasta), syarat masuknya mudah (cukup syahadat), dan disebarkan secara damai serta akomodatif terhadap budaya lokal.",
-          "Karena masyarakat Nusantara sebelum Islam tidak memiliki kebudayaan dan kepercayaan sama sekali.",
-          "Karena seluruh pedagang asing membagikan emas secara cuma-cuma kepada penduduk.",
-          "Karena bahasa Arab langsung menggantikan seluruh bahasa daerah di Nusantara."
-        ],
-        answer: 1,
-        bahas: "Sifat Islam yang egalitarian (anti-kasta), ritual yang sederhana, syarat masuk mudah, serta metode dakwah damai dan akulturatif membuat Islam cepat diterima seluruh lapisan masyarakat Nusantara—nilai yang relevan dengan Islam moderat masa kini."
-      },
-      {
-        no: 11, type: "PG", cog: "C4 (Lv.3)", topic: "Bukti Teori Persia & Tradisi Lokal",
-        narasi: "Pengaruh kebudayaan Persia dalam tradisi Islam di Indonesia terlihat dari adanya tradisi peringatan 10 Muharram yang diwarnai pembuatan bubur Suro di Jawa serta arak-arakan Tabuik di Pariaman, Sumatera Barat.",
-        question: "Ketepatan penggunaan tradisi lokal tersebut sebagai bukti sejarah masuknya Islam melalui Persia adalah...",
-        options: [
-          "Tepat, karena menunjukkan jejak akulturasi tradisi peringatan Asyura khas Persia yang beradaptasi dengan budaya lokal masyarakat pesisir dan Jawa.",
-          "Tidak tepat, karena bubur Suro hanya dibuat oleh masyarakat Gujarat.",
-          "Tidak tepat, karena Pariaman tidak pernah dikunjungi pedagang muslim.",
-          "Tepat, karena tradisi Tabuik berasal dari bahasa Tiongkok kuno.",
-          "Tidak tepat, karena Persia tidak memiliki tradisi memperingati bulan Muharram."
-        ],
-        answer: 0,
-        bahas: "Tradisi Tabuik/Tabot dan peringatan 10 Muharram (Suro) mencerminkan jejak kultural Persia yang terakulturasi ke dalam tradisi masyarakat lokal Indonesia."
-      },
-      {
-        no: 12, type: "PG", cog: "C4 (Lv.3)", topic: "Kepemimpinan Kerajaan Demak",
-        narasi: "Sebuah negara akan mencapai kemajuan pesat apabila dipimpin oleh sosok yang visioner, tegas menjaga kedaulatan, dan memperhatikan kesejahteraan rakyatnya. Pada masa Kerajaan Demak, puncak kejayaan politik, perluasan wilayah hingga Jawa Barat dan Jawa Timur, serta penguatan syiar Islam tercapai pada masa pemerintahan salah satu sultannya (1521–1546).",
-        question: "Evaluasi terhadap masa pemerintahan Kerajaan Demak tersebut merujuk pada kepemimpinan...",
-        options: [
-          "Pati Unus yang fokus membangun angkatan laut saja tanpa memperluas wilayah darat.",
-          "Sultan Trenggono yang berhasil memperluas pengaruh Islam, menaklukkan Sunda Kelapa melalui Fatahillah, dan membawa Demak ke puncak kejayaan.",
-          "Sunan Prawoto yang memerintah di tengah konflik internal keluarga.",
-          "Arya Penangsang yang memindahkan pusat pemerintahan ke Jipang.",
-          "Raden Patah pada masa awal perintisan kerajaan sebelum berdiri penuh."
-        ],
-        answer: 1,
-        bahas: "Puncak kejayaan Kerajaan Demak terjadi pada masa Sultan Trenggono (1521–1546), yang berhasil memperluas wilayah kekuasaan Islam hingga ke Jawa Barat (Sunda Kelapa) dan Jawa Timur, meneladankan kepemimpinan visioner dan tegas."
-      },
-      {
-        no: 13, type: "PG", cog: "C4 (Lv.3)", topic: "Relevansi Dakwah Kesenian dengan Era Digital",
-        narasi: "Di era digital saat ini, media dakwah berkembang pesat melalui video pendek, siniar (podcast), animasi, dan musik religi. Dahulu, para Wali Sanga juga memanfaatkan seni pertunjukan wayang, gamelan, dan tembang sebagai media dakwah.",
-        question: "Penilaian yang paling tepat mengenai relevansi strategi dakwah kesenian masa lalu dengan metode dakwah digital masa kini adalah...",
-        options: [
-          "Tidak relevan sama sekali karena masyarakat modern tidak menyukai seni.",
-          "Sangat relevan, karena keduanya memiliki prinsip yang sama yaitu memanfaatkan media kreatif yang paling diminati masyarakat di zamannya untuk menyampaikan nilai Islam secara menarik dan ramah.",
-          "Dakwah digital harus menghentikan penggunaan teknologi dan kembali hanya memakai wayang kulit.",
-          "Kesenian tradisional lebih unggul sehingga dakwah di media sosial harus dilarang.",
-          "Kedua metode tersebut sama-sama mengabaikan isi ajaran tauhid dan akhlak."
-        ],
-        answer: 1,
-        bahas: "Prinsip dasar dakwah Wali Sanga adalah kontekstualisasi media: memakai medium yang paling dekat dan digemari masyarakat zamannya. Di era digital, media kreatif seperti video, podcast, dan desain visual adalah penerus semangat dakwah kultural tersebut."
-      },
-      {
-        no: 14, type: "PG", cog: "C5 (Lv.3)", topic: "Strategi Perdagangan Ternate-Tidore",
-        narasi: "Banyak daerah di Indonesia saat ini memiliki potensi hasil alam melimpah namun masih bergantung pada penjualan bahan mentah tanpa nilai tambah. Pada abad ke-16, Kesultanan Ternate dan Tidore menjadi pusat perdagangan internasional yang disegani karena mampu mengelola komoditas cengkeh dan pala melalui jaringan pelayaran strategis.",
-        question: "Pelajaran paling bernilai dari strategi perdagangan Kesultanan Ternate-Tidore bagi pengembangan ekonomi daerah saat ini adalah...",
-        options: [
-          "Menutup pelabuhan daerah dari seluruh investor dan pedagang luar.",
-          "Mengoptimalkan komoditas unggulan daerah dengan membangun jaringan niaga yang luas, tata kelola pelabuhan/distribusi yang mandiri, serta menjaga posisi tawar agar tidak didikte monopoli pihak luar.",
-          "Menyerahkan seluruh pengelolaan hasil alam daerah kepada perusahaan asing.",
-          "Menjual hasil alam dengan harga serendah mungkin tanpa memperhatikan kualitas.",
-          "Menghentikan sektor pertanian dan perkebunan daerah."
-        ],
-        answer: 1,
-        bahas: "Kesultanan Ternate-Tidore menunjukkan bahwa kekayaan alam harus dikelola dengan kemandirian jaringan dagang dan diplomasi yang kuat agar daerah memiliki posisi tawar tinggi dan tidak terjebak monopoli."
-      },
-      {
-        no: 15, type: "PG", cog: "C5 (Lv.3)", topic: "Ilustrasi Jaringan Kesultanan Cirebon & Era Digital",
-        narasi: `Perhatikan ilustrasi perbandingan jaringan penyebaran dakwah Kesultanan Cirebon dengan jaringan komunikasi era digital berikut:<div class="visual-box"><svg width="560" height="190" viewBox="0 0 560 190" style="width:100%; max-width:560px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="560" height="190" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><rect x="15" y="14" width="250" height="162" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/><text x="140" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#022c22">MASA KESULTANAN CIREBON</text><circle cx="140" cy="96" r="26" fill="#059669"/><text x="140" y="100" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Cirebon</text><line x1="114" y1="86" x2="66" y2="68" stroke="#059669" stroke-width="2"/><circle cx="52" cy="64" r="18" fill="#0284c7"/><text x="52" y="68" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">Banten</text><line x1="166" y1="86" x2="212" y2="68" stroke="#059669" stroke-width="2"/><circle cx="226" cy="64" r="18" fill="#0284c7"/><text x="226" y="68" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">Demak</text><line x1="140" y1="122" x2="140" y2="144" stroke="#059669" stroke-width="2"/><rect x="85" y="142" width="110" height="22" rx="6" fill="#065f46"/><text x="140" y="157" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">Priangan &amp; Sunda Kelapa</text><rect x="295" y="14" width="250" height="162" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="1.5"/><text x="420" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0c4a6e">ERA KOMUNIKASI DIGITAL</text><circle cx="420" cy="96" r="28" fill="#0284c7"/><text x="420" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Pusat</text><text x="420" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">Konten</text><line x1="392" y1="86" x2="346" y2="68" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2"/><rect x="312" y="54" width="54" height="22" rx="6" fill="#059669"/><text x="339" y="69" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">Web/Portal</text><line x1="448" y1="86" x2="494" y2="68" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2"/><rect x="474" y="54" width="54" height="22" rx="6" fill="#059669"/><text x="501" y="69" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">Medsos</text><line x1="420" y1="124" x2="420" y2="144" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 2"/><rect x="355" y="142" width="130" height="22" rx="6" fill="#0c4a6e"/><text x="420" y="157" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">Komunitas Lintas Daerah</text></svg><div class="visual-caption"><b>Penjelasan Ilustrasi:</b> Sebagaimana Kesultanan Cirebon (Sunan Gunung Jati) memanfaatkan simpul pelabuhan dan jaringan antardaerah (Banten, Sunda Kelapa, Priangan, Demak), penyebaran dakwah di era modern memanfaatkan simpul komunikasi digital lintas platform dan komunitas.</div></div>`,
-        question: "Keterkaitan antara pola jaringan penyebaran Islam Kesultanan Cirebon dengan strategi dakwah memanfaatkan jaringan komunikasi masa sekarang adalah...",
-        options: [
-          "Dakwah masa kini cukup dilakukan secara tertutup tanpa membangun jejaring antarwilayah.",
-          "Sebagaimana Cirebon memanfaatkan simpul pelabuhan dan kolaborasi antardaerah, dakwah era digital perlu membangun jejaring komunikasi lintas platform dan komunitas agar pesan keagamaan menjangkau wilayah yang luas secara efektif.",
-          "Kesultanan Cirebon hanya menyebarkan Islam di dalam tembok keraton saja.",
-          "Media digital membuat kolaborasi antarlembaga dakwah menjadi tidak diperlukan lagi.",
-          "Jaringan komunikasi modern hanya efektif digunakan untuk perdagangan, bukan dakwah."
-        ],
-        answer: 1,
-        bahas: "Kesuksesan Cirebon bertumpu pada pemanfaatan simpul strategis (pelabuhan) dan jejaring antardaerah (Banten–Cirebon–Demak). Di era digital, hal ini analog dengan membangun jejaring kolaboratif lintas platform komunikasi."
-      },
-      {
-        no: 16, type: "PG", cog: "C5 (Lv.3)", topic: "Peran Pesantren di Era Media Sosial",
-        narasi: "Meningkatnya penggunaan media sosial di kalangan remaja membawa tantangan besar berupa maraknya hoaks keagamaan, ujaran kebencian, dan pergaulan bebas. Sejak masa awal Islamisasi di Nusantara hingga kini, pesantren berperan sentral sebagai pusat pendidikan Islam.",
-        question: "Evaluasi peran strategis pesantren dalam membentuk generasi muda menghadapi tantangan era digital tersebut adalah...",
-        options: [
-          "Melarang seluruh santri mengenal teknologi informasi selamanya.",
-          "Membekali generasi muda dengan fondasi ilmu agama yang kokoh (sanad keilmuan jelas), akhlakul karimah, serta literasi digital agar mampu menyaring informasi dan berdakwah secara bijak di media sosial.",
-          "Membiarkan remaja belajar agama hanya dari potongan video pendek tanpa bimbingan guru.",
-          "Mengubah pesantren menjadi lembaga pelatihan gim daring semata.",
-          "Menghapus kajian kitab klasik karena dianggap tidak sesuai dengan internet."
-        ],
-        answer: 1,
-        bahas: "Pesantren berperan memadukan tafaqquh fid-din (pendalaman agama bersanad), pembentukan karakter/akhlak, dan pembekalan literasi teknologi agar santri menjadi penyaring hoaks dan teladan di ruang digital."
-      },
-      {
-        no: 17, type: "PG", cog: "C4 (Lv.3)", topic: "Bukti Pendukung Teori Arab / Mekkah",
-        narasi: "Buya Hamka dan J.C. van Leur mengemukakan bahwa Islam masuk ke Nusantara langsung dari Arab/Mekkah sejak abad ke-7 Masehi. Pendapat ini didasarkan pada catatan Dinasti Tang tentang adanya pemukiman pedagang Arab (Ta-shih) di pesisir barat Sumatera, gelar raja-raja Samudra Pasai ('Al-Malik'), serta dominasi mazhab Syafi'i.",
-        question: "Keterkaitan bukti-bukti tersebut dalam memperkuat Teori Arab adalah...",
-        options: [
-          "Membuktikan bahwa hubungan dagang dan interaksi langsung komunitas muslim Arab dengan penduduk Nusantara telah berlangsung jauh sebelum abad ke-13, disertai transmisi keilmuan mazhab Syafi'i yang berpusat di Mekkah/Mesir.",
-          "Menunjukkan bahwa Islam baru masuk ke Indonesia pada abad ke-16 melalui Portugis.",
-          "Membuktikan bahwa seluruh raja di Sumatera berasal dari Gujarat, India.",
-          "Menunjukkan bahwa mazhab Syafi'i berasal dari tradisi Persia kuno.",
-          "Membuktikan bahwa catatan Dinasti Tang ditulis oleh pedagang Belanda."
-        ],
-        answer: 0,
-        bahas: "Keberadaan perkampungan Arab abad ke-7 dalam kronik Dinasti Tang, gelar Al-Malik (khas Mesir/Arab), dan kesamaan mazhab Syafi'i secara kuat mengaitkan awal masuknya Islam di Nusantara langsung dengan dunia Arab."
-      },
-      {
-        no: 18, type: "PG", cog: "C5 (Lv.3)", topic: "Evaluasi Tahapan Saluran Islamisasi",
-        narasi: "Seorang siswa berpendapat bahwa proses Islamisasi di Nusantara dimulai dari penaklukan politik oleh kerajaan Islam, baru setelah itu para pedagang muslim berdatangan untuk berdagang dan menikah dengan penduduk setempat.",
-        question: "Evaluasi yang tepat terhadap pendapat siswa tersebut berdasarkan fakta sejarah saluran Islamisasi adalah...",
-        options: [
-          "Pendapat tersebut benar sepenuhnya karena kerajaan selalu berdiri lebih dulu sebelum ada pedagang.",
-          "Pendapat tersebut kurang tepat; secara historis Islamisasi dimulai melalui kontak perdagangan dan perkawinan dengan penduduk lokal, berlanjut ke pendidikan (pesantren), tasawuf, dan kesenian, hingga terbentuknya kekuatan politik berupa kerajaan Islam yang mempercepat penyebarannya.",
-          "Pendapat tersebut benar karena saluran kesenian tidak pernah digunakan sebelum abad ke-20.",
-          "Pendapat tersebut kurang tepat karena Islamisasi di Nusantara hanya melalui jalur peperangan.",
-          "Pendapat tersebut benar karena pesantren didirikan oleh tentara kerajaan Majapahit."
-        ],
-        answer: 1,
-        bahas: "Secara kronologis historis, saluran perdagangan dan perkawinan menjadi pintu masuk paling awal yang membentuk komunitas muslim, lalu diperkuat oleh pendidikan/tasawuf/kesenian, hingga akhirnya lahir kerajaan Islam sebagai saluran politik."
-      },
-      {
-        no: 19, type: "PG", cog: "C5 (Lv.3)", topic: "Prinsip Dakwah Damai di Lingkungan Madrasah",
-        narasi: "Dalam persiapan acara peringatan hari besar Islam di sebuah madrasah, terjadi ketegangan antara dua kelompok siswa akibat perbedaan pendapat mengenai jenis kegiatan kesenian islami yang akan ditampilkan.",
-        question: "Alternatif penyelesaian konflik yang paling tepat berdasarkan prinsip dakwah damai Wali Sanga dan nilai-nilai Islam adalah...",
-        options: [
-          "Membubarkan acara peringatan hari besar Islam secara sepihak.",
-          "Mengadakan musyawarah terbuka dengan sikap saling menghormati (tasamuh), mencari titik temu (tawasuth) dengan memadukan aspirasi kedua kelompok secara kreatif dalam batas syariat.",
-          "Memenangkan kelompok yang suaranya paling keras dalam perdebatan.",
-          "Melarang salah satu kelompok hadir dalam kegiatan keagamaan madrasah.",
-          "Menyebarkan perselisihan tersebut di media sosial agar dinilai oleh warganet."
-        ],
-        answer: 1,
-        bahas: "Prinsip dakwah damai di Nusantara mengedepankan hikmah, musyawarah, dan sikap moderat (tawasuth/tasamuh) untuk merangkul perbedaan dalam bingkai ukhuwah."
-      },
-      {
-        no: 20, type: "PG", cog: "C5 (Lv.3)", topic: "Ilustrasi Geografis Kerajaan Pesisir vs Pedalaman",
-        narasi: `Perhatikan ilustrasi peta jalur perdagangan maritim dan letak kerajaan Islam pesisir di Nusantara:<div class="visual-box"><svg width="560" height="195" viewBox="0 0 560 195" style="width:100%; max-width:560px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="560" height="195" rx="12" fill="#e0f2fe"/><path d="M 30 35 L 125 95 L 110 120 L 20 55 Z" fill="#10b981" stroke="#065f46" stroke-width="1.5"/><path d="M 135 130 L 315 135 L 310 158 L 130 150 Z" fill="#10b981" stroke="#065f46" stroke-width="1.5"/><path d="M 215 35 L 300 35 L 310 95 L 220 98 Z" fill="#34d399" stroke="#065f46" stroke-width="1.5"/><path d="M 340 45 L 405 45 L 415 110 L 350 112 Z" fill="#34d399" stroke="#065f46" stroke-width="1.5"/><path d="M 445 55 L 485 55 L 490 95 L 450 95 Z" fill="#10b981" stroke="#065f46" stroke-width="1.5"/><path d="M 15 15 Q 90 50, 165 118 T 340 124 T 470 75" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="48" cy="46" r="6" fill="#022c22"/><text x="60" y="42" font-size="10" font-weight="bold" fill="#022c22">Samudra Pasai</text><circle cx="195" cy="133" r="6" fill="#022c22"/><text x="195" y="124" text-anchor="middle" font-size="10" font-weight="bold" fill="#022c22">Demak / Cirebon</text><circle cx="378" cy="96" r="6" fill="#022c22"/><text x="378" y="124" text-anchor="middle" font-size="10" font-weight="bold" fill="#022c22">Gowa-Tallo</text><circle cx="468" cy="74" r="6" fill="#022c22"/><text x="498" y="78" font-size="10" font-weight="bold" fill="#022c22">Ternate</text><rect x="20" y="164" width="520" height="22" rx="6" fill="#ffffff" opacity="0.9"/><text x="280" y="179" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Jalur Maritim Global: Kapal dagang Arab, Gujarat, Persia &amp; Tiongkok singgah langsung di kota pelabuhan pesisir</text></svg><div class="visual-caption"><b>Penjelasan Ilustrasi:</b> Peta skematis menunjukkan kerajaan Islam awal (Samudra Pasai, Demak, Cirebon, Gowa-Tallo, Ternate) berada tepat di tepi jalur pelayaran internasional (garis putus-putus biru), sehingga menjadi bandar niaga sekaligus pusat Islamisasi yang cepat.</div></div>`,
-        question: "Prediksi dampak yang paling logis apabila kerajaan-kerajaan Islam awal tersebut berkembang di wilayah pedalaman yang terisolasi dari jalur laut adalah...",
-        options: [
-          "Proses Islamisasi akan berlangsung jauh lebih cepat ke seluruh pulau di Nusantara.",
-          "Interaksi perdagangan internasional lebih terbatas, proses Islamisasi cenderung berjalan lebih lambat dan bertumpu pada sektor agraris, serta dinamika akulturasi dengan budaya lokal pedalaman menjadi lebih dominan.",
-          "Kerajaan akan memiliki armada laut terbesar di Asia Tenggara.",
-          "Tidak akan ada hubungan sosial sama sekali dengan masyarakat setempat.",
-          "Komoditas rempah-rempah akan hilang dari Kepulauan Maluku."
-        ],
-        answer: 1,
-        bahas: "Letak pesisir membuka akses langsung terhadap perdagangan global dan pertukaran budaya cepat. Jika berkembang di pedalaman, ekonominya lebih bertumpu pada agraris dan interaksi dengan dunia luar berlangsung lebih lambat (seperti karakter Mataram Islam)."
-      },
-      {
-        no: 21, type: "PG", cog: "C5 (Lv.3)", topic: "Semangat Tajdid (Pembaruan) di Madrasah",
-        narasi: "Semangat tajdid dalam Islam bermakna melakukan pembaruan cara berpikir dan berkarya yang kreatif-inovatif agar ajaran Islam tetap relevan dengan perkembangan zaman tanpa menyimpang dari Al-Qur'an dan Sunnah.",
-        question: "Perilaku siswa berikut yang paling tepat mencerminkan semangat tajdid di lingkungan madrasah adalah...",
-        options: [
-          "Menolak seluruh metode belajar modern karena menganggap hanya buku cetak lama yang sah.",
-          "Mengembangkan aplikasi atau konten digital kreatif untuk menghafal hadis dan menyebarkan pesan akhlak mulia bagi teman sebaya.",
-          "Mengubah tata cara ibadah fardu sesuka hati agar terlihat lebih modern.",
-          "Meniru seluruh tren gaya hidup bebas dari media sosial tanpa menyaringnya.",
-          "Enggan mengikuti kegiatan organisasi madrasah karena merasa cukup belajar sendiri."
-        ],
-        answer: 1,
-        bahas: "Tajdid diwujudkan melalui kreativitas dan inovasi dalam metode dan sarana (seperti media digital untuk edukasi agama) dengan tetap berpegang teguh pada prinsip syariat yang baku."
-      },
-      {
-        no: 22, type: "PG", cog: "C5 (Lv.3)", topic: "Tokoh Pengembara Asing di Samudra Pasai",
-        narasi: "Pada abad ke-14 Masehi (sekitar tahun 1345 M), seorang pengembara muslim terkenal asal Tangier, Maroko, singgah di Kesultanan Samudra Pasai dalam perjalanannya menuju Tiongkok. Dalam kitab catatannya yang berjudul 'Rihlah', ia memuji kesalehan Sultan Mahmud Malik az-Zahir, kemajuan majelis ilmu agama, dan kemakmuran pelabuhan Pasai.",
-        question: "Identitas tokoh asing yang dimaksud dalam narasi tersebut adalah...",
-        options: ["Marcopolo (Venesia)", "Ibnu Battutah (Maroko)", "Ma Huan (Tiongkok)", "Tome Pires (Portugis)", "I-Tsing (Tiongkok)"],
-        answer: 1,
-        bahas: "Ibnu Battutah adalah pengembara muslim asal Maroko abad ke-14 yang mencatat kunjungan ke Samudra Pasai pada masa Sultan Mahmud Malik az-Zahir dalam kitabnya Rihlah Ibnu Battutah."
-      },
-      {
-        no: 23, type: "PG", cog: "C5 (Lv.3)", topic: "Islamisasi Damai & Masyarakat Muslim Kini",
-        narasi: "Sejarah mencatat bahwa masuknya Islam ke Nusantara berlangsung secara damai (penetrasi pasifique) tanpa peperangan menaklukkan penduduk asli, melainkan melalui keteladanan akhlak, kejujuran dagang, dan dialog budaya.",
-        question: "Evaluasi keterkaitan antara proses masuknya Islam secara damai tersebut dengan karakter masyarakat Muslim Indonesia saat ini adalah...",
-        options: [
-          "Melahirkan karakter umat Islam Indonesia yang cenderung tertutup dan menolak keragaman.",
-          "Membentuk watak keberagamaan masyarakat Muslim Indonesia yang moderat, ramah, toleran, dan mampu hidup berdampingan secara harmonis dalam kebinekaan.",
-          "Menyebabkan masyarakat Indonesia tidak memiliki ketegasan dalam memegang akidah.",
-          "Menghilangkan seluruh tradisi lokal di setiap provinsi di Indonesia.",
-          "Membuat umat Islam Indonesia tidak tertarik pada kegiatan perdagangan."
-        ],
-        answer: 1,
-        bahas: "Dakwah yang damai dan akomodatif sejak awal sejarah membentuk DNA keberagamaan Muslim Nusantara yang moderat (wasathiyah), toleran, dan menghargai keragaman budaya bangsa."
-      },
-      {
-        no: 24, type: "PG", cog: "C5 (Lv.3)", topic: "Ilustrasi Posisi Silang Nusantara & Perdagangan Kini",
-        narasi: `Perhatikan ilustrasi posisi strategis silang maritim Nusantara berikut:<div class="visual-box"><svg width="540" height="165" viewBox="0 0 540 165" style="width:100%; max-width:540px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="540" height="165" rx="12" fill="#f0fdf4" stroke="#a7f3d0"/><rect x="20" y="45" width="125" height="75" rx="10" fill="#0284c7"/><text x="82" y="75" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">TIMUR TENGAH</text><text x="82" y="93" text-anchor="middle" font-size="10.5" fill="#e0f2fe">&amp; INDIA (Barat)</text><rect x="205" y="30" width="130" height="105" rx="12" fill="#059669" stroke="#022c22" stroke-width="2"/><text x="270" y="65" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">WILAYAH PESISIR</text><text x="270" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#a7f3d0">NUSANTARA</text><text x="270" y="103" text-anchor="middle" font-size="10" fill="#ecfdf5">Selat Malaka &amp; Laut Jawa</text><text x="270" y="119" text-anchor="middle" font-size="9.5" fill="#fef9c3">Simpul Niaga &amp; Dakwah</text><rect x="395" y="45" width="125" height="75" rx="10" fill="#0284c7"/><text x="457" y="75" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">TIONGKOK &amp;</text><text x="457" y="93" text-anchor="middle" font-size="10.5" fill="#e0f2fe">ASIA TIMUR</text><line x1="145" y1="82" x2="195" y2="82" stroke="#022c22" stroke-width="2.5"/><polygon points="203,82 193,77 193,87" fill="#022c22"/><line x1="395" y1="82" x2="345" y2="82" stroke="#022c22" stroke-width="2.5"/><polygon points="337,82 347,77 347,87" fill="#022c22"/></svg><div class="visual-caption"><b>Penjelasan Ilustrasi:</b> Letak pesisir Nusantara berada di tengah-tengah jalur perdagangan maritim antara Barat (Timur Tengah/India) dan Timur (Tiongkok/Asia Timur), menjadikannya simpul ekonomi dan budaya yang vital sejak dulu hingga era logistik global modern.</div></div>`,
-        question: "Evaluasi pengaruh letak strategis wilayah pesisir tersebut terhadap perkembangan Islam serta relevansinya dengan kondisi perdagangan saat ini adalah...",
-        options: [
-          "Letak pesisir membuat daerah tersebut sepi dari interaksi budaya asing.",
-          "Letak strategis di jalur pelayaran dunia menjadikan kota pesisir sebagai pusat pertumbuhan ekonomi dan simpul dakwah Islam; kini, keunggulan geografis yang sama menuntut Indonesia menjaga kedaulatan maritim dan daya saing pelabuhan logistik global.",
-          "Wilayah pesisir hanya cocok untuk pertanian padi tanpa aktivitas perdagangan.",
-          "Jalur Selat Malaka saat ini sudah tidak lagi dilalui oleh kapal dagang internasional.",
-          "Letak geografis pesisir menghambat masuknya teknologi komunikasi modern."
-        ],
-        answer: 1,
-        bahas: "Posisi silang maritim Indonesia sejak dulu menjadi katalisator kemajuan ekonomi dan penyebaran Islam; di era modern, posisi strategis yang sama menjadi aset penting pengembangan poros maritim dan perdagangan internasional."
-      },
-      {
-        no: 25, type: "PG", cog: "C5 (Lv.3)", topic: "Perdagangan Gujarat & Perkembangan Islam",
-        narasi: "Pelabuhan-pelabuhan di Gujarat (India) dan Nusantara terhubung erat dalam jaringan niaga rempah-rempah, tekstil, dan kapur barus. Para saudagar muslim Gujarat tidak hanya menjual barang, tetapi juga menampakkan kejujuran transaksi dan ketaatan ibadah.",
-        question: "Evaluasi keterkaitan aktivitas perdagangan Gujarat tersebut dengan proses masuk dan berkembangnya Islam di Nusantara adalah...",
-        options: [
-          "Perdagangan hanya bertujuan mengeruk keuntungan tanpa ada interaksi sosial dengan penduduk lokal.",
-          "Aktivitas perdagangan menjadi jembatan interaksi intensif antara saudagar Gujarat dan masyarakat lokal, di mana keteladanan akhlak dan kejujuran dagang menarik simpati penduduk untuk mengenal serta memeluk Islam.",
-          "Pedagang Gujarat mewajibkan setiap pembeli mengucapkan syahadat sebelum membeli kain.",
-          "Hubungan dagang Gujarat dan Nusantara baru dimulai setelah kemerdekaan Indonesia.",
-          "Saudagar Gujarat melarang penduduk lokal mempelajari ajaran Islam."
-        ],
-        answer: 1,
-        bahas: "Perdagangan menjadi sarana dakwah bil hal: kejujuran, kedisiplinan, dan akhlak mulia para pedagang Gujarat membangun kepercayaan dan ketertarikan masyarakat Nusantara terhadap Islam."
-      },
-      {
-        no: 26, type: "PG", cog: "C5 (Lv.3)", topic: "Peranan Kesultanan Cirebon di Jawa Barat",
-        narasi: "Kesultanan Cirebon di bawah Sunan Gunung Jati memainkan peran kunci dalam penyebaran Islam di wilayah Jawa Barat melalui pengiriman ulama, pembukaan pelabuhan, serta jalinan kerja sama strategis dengan Banten dan Demak.",
-        question: "Evaluasi yang tepat mengenai peranan Kesultanan Cirebon dalam memperluas penyebaran Islam di Jawa Barat adalah...",
-        options: [
-          "Cirebon hanya berfokus pada urusan internal kota tanpa menjalin hubungan antardaerah.",
-          "Cirebon berfungsi sebagai pusat dakwah dan simpul diplomasi antardaerah (bersama Banten dan Demak) yang berhasil mengislamkan wilayah pesisir hingga pedalaman Jawa Barat secara damai dan terstruktur.",
-          "Cirebon menggunakan cara paksaan militer terhadap seluruh penduduk Sunda tanpa berdakwah.",
-          "Peranan Cirebon baru terlihat setelah VOC membubarkan seluruh kesultanan di Jawa.",
-          "Cirebon melarang penggunaan bahasa Sunda dan Jawa dalam kegiatan dakwah."
-        ],
-        answer: 1,
-        bahas: "Kesultanan Cirebon berperan sentral sebagai pusat penyebaran Islam di Jawa Barat melalui dakwah kultural, jaringan pelabuhan, dan aliansi strategis dengan Banten dan Demak."
-      },
-      {
-        no: 27, type: "PG", cog: "C5 (Lv.3)", topic: "Kesesuaian Bukti dengan Teori Masuknya Islam",
-        narasi: "Dalam kajian sejarah, terdapat empat teori utama masuknya Islam ke Nusantara (Arab/Mekkah, Gujarat/India, Persia, dan Cina) yang masing-masing didukung oleh bukti geografis, arkeologis, dan kultural serta jalur perdagangan laut.",
-        question: "Evaluasi pasangan bukti sejarah dan teori masuknya Islam yang paling sesuai adalah...",
-        options: [
-          "Tradisi Tabuik di Pariaman — Teori Arab; Batu nisan Malik as-Saleh — Teori Cina.",
-          "Perkampungan Ta-shih abad ke-7 dan mazhab Syafi'i — Teori Arab; Nisan bercorak Cambay — Teori Gujarat; Tradisi Tabut/Tabuik — Teori Persia; Catatan Laksamana Cheng Ho & Masjid berarsitektur Tionghoa — Teori Cina.",
-          "Gelar Al-Malik — Teori Gujarat; Masjid Menara Kudus — Teori Persia.",
-          "Seluruh bukti sejarah di Nusantara hanya berasal dari Teori Gujarat.",
-          "Catatan Laksamana Cheng Ho — Teori Arab; Makam Fatimah binti Maimun — Teori Cina."
-        ],
-        answer: 1,
-        bahas: "Setiap teori memiliki bukti khasnya masing-masing yang saling melengkapi karena Nusantara berada di persimpangan jalur perdagangan internasional (Arab, India, Persia, dan Tiongkok)."
-      },
-      {
-        no: 28, type: "PG", cog: "C6 (Lv.3)", topic: "Ilustrasi Keragaman & Merancang Gagasan Toleransi",
-        narasi: `Perhatikan ilustrasi keragaman budaya dan integrasi sosial Nusantara:<div class="visual-box"><svg width="520" height="145" viewBox="0 0 520 145" style="width:100%; max-width:520px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="520" height="145" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><rect x="20" y="20" width="105" height="45" rx="8" fill="#0284c7"/><text x="72" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Beragam Suku</text><rect x="20" y="80" width="105" height="45" rx="8" fill="#0d9488"/><text x="72" y="107" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Beragam Adat</text><rect x="395" y="20" width="105" height="45" rx="8" fill="#0284c7"/><text x="447" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Beragam Bahasa</text><rect x="395" y="80" width="105" height="45" rx="8" fill="#0d9488"/><text x="447" y="107" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Beragam Tradisi</text><circle cx="260" cy="72" r="46" fill="#059669" stroke="#022c22" stroke-width="2"/><text x="260" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">HARMONI</text><text x="260" y="85" text-anchor="middle" font-size="11" font-weight="bold" fill="#a7f3d0">PERSATUAN</text><line x1="125" y1="42" x2="215" y2="62" stroke="#059669" stroke-width="2"/><line x1="125" y1="102" x2="215" y2="82" stroke="#059669" stroke-width="2"/><line x1="395" y1="42" x2="305" y2="62" stroke="#059669" stroke-width="2"/><line x1="395" y1="102" x2="305" y2="82" stroke="#059669" stroke-width="2"/></svg><div class="visual-caption"><b>Penjelasan Ilustrasi:</b> Keragaman suku, adat, bahasa, dan tradisi Nusantara sebelum datangnya Islam tidak dihapus, melainkan dirangkul menjadi harmoni persatuan melalui dakwah yang santun.</div></div>`,
-        question: "Gagasan kegiatan yang paling tepat dirancang untuk memperkuat sikap menghargai perbedaan dan persatuan di masyarakat saat ini berdasarkan nilai sejarah tersebut adalah...",
-        options: [
-          "Menyeragamkan seluruh adat istiadat daerah menjadi satu budaya tunggal tanpa variasi.",
-          "Mengadakan 'Festival Harmoni Budaya Nusantara' dan forum dialog lintas komunitas yang menampilkan kekayaan tradisi lokal sambil menanamkan nilai persaudaraan kebangsaan (ukhuwah wathaniyah).",
-          "Membatasi interaksi sosial hanya dengan kelompok yang memiliki kesamaan suku saja.",
-          "Menghapus seluruh pelajaran sejarah daerah di sekolah-sekolah.",
-          "Melarang masyarakat merayakan tradisi lokal yang sudah ada sejak turun-temurun."
-        ],
-        answer: 1,
-        bahas: "Nilai sejarah dakwah Nusantara mengajarkan penghormatan terhadap keragaman budaya dan suku. Menggelar festival budaya serta dialog lintas komunitas adalah rancangan gagasan yang konkret untuk merawat persatuan."
-      },
-      {
-        no: 29, type: "PG", cog: "C5 (Lv.3)", topic: "Ilustrasi Sikap Toleransi dalam Perbedaan Pandangan",
-        narasi: `Perhatikan ilustrasi alur penyelesaian perbedaan pandangan dalam interaksi sosial:<div class="visual-box"><svg width="500" height="105" viewBox="0 0 500 105" style="width:100%; max-width:500px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="22" width="135" height="60" rx="8" fill="#e0f2fe" stroke="#0284c7"/><text x="77" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#0c4a6e">Perbedaan Metode</text><text x="77" y="64" text-anchor="middle" font-size="10" fill="#334155">&amp; Tradisi Lokal</text><polygon points="150,52 162,46 162,58" fill="#059669" transform="rotate(180 156 52)"/><rect x="168" y="22" width="155" height="60" rx="8" fill="#d1fae5" stroke="#059669"/><text x="245" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#022c22">Tabayyun &amp; Tasamuh</text><text x="245" y="64" text-anchor="middle" font-size="10" fill="#334155">(Dialog &amp; Saling Hormat)</text><polygon points="328,52 340,46 340,58" fill="#059669" transform="rotate(180 334 52)"/><rect x="346" y="22" width="144" height="60" rx="8" fill="#059669"/><text x="418" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Kerukunan &amp;</text><text x="418" y="64" text-anchor="middle" font-size="11" font-weight="bold" fill="#a7f3d0">Harmoni Sosial</text></svg><div class="visual-caption"><b>Penjelasan Ilustrasi:</b> Perbedaan pandangan terkait metode dakwah maupun tradisi keagamaan lokal dikelola dengan tabayyun dan tasamuh sehingga bermuara pada kerukunan sosial.</div></div>`,
-        question: "Evaluasi sikap yang paling tepat dalam menyikapi perbedaan pandangan tersebut agar tercipta toleransi dan kerukunan sosial adalah...",
-        options: [
-          "Menganggap pendapat kelompok sendiri paling benar dan menyesatkan pihak lain secara terbuka.",
-          "Mengedepankan sikap tabayyun, saling menghormati dalam masalah khilafiyah/metode selama tidak melanggar akidah pokok, serta menjaga persatuan sosial.",
-          "Memutus hubungan silaturahmi dengan warga yang berbeda pandangan metode dakwah.",
-          "Memaksakan satu metode tradisi tertentu kepada seluruh daerah di Indonesia.",
-          "Menghindari seluruh bentuk kerja sama sosial dengan masyarakat yang berbeda pendapat."
-        ],
-        answer: 1,
-        bahas: "Toleransi dalam perbedaan pandangan dibangun melalui sikap tabayyun, tasamuh (lapang dada) pada hal-hal cabang/metode, dan mendahulukan kerukunan umat."
-      },
-      {
-        no: 30, type: "PG", cog: "C4 (Lv.3)", topic: "Ilustrasi Kejayaan Mataram Islam Masa Sultan Agung",
-        narasi: `Perhatikan ilustrasi tiga pilar peranan Kerajaan Mataram Islam pada masa pemerintahan Sultan Agung (1613–1645):<div class="visual-box"><svg width="520" height="125" viewBox="0 0 520 125" style="width:100%; max-width:520px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="15" width="156" height="95" rx="10" fill="#022c22"/><text x="88" y="40" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#a7f3d0">1. KEDAULATAN POLITIK</text><text x="88" y="60" text-anchor="middle" font-size="10" fill="#fff">Menyatukan Jawa &amp;</text><text x="88" y="76" text-anchor="middle" font-size="10" fill="#fff">menyerang VOC di Batavia</text><text x="88" y="92" text-anchor="middle" font-size="10" fill="#d1fae5">(1628 &amp; 1629)</text><rect x="182" y="15" width="156" height="95" rx="10" fill="#059669"/><text x="260" y="40" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fef9c3">2. PENGARUH ISLAM</text><text x="260" y="60" text-anchor="middle" font-size="10" fill="#fff">Menggelari diri Sultan &amp;</text><text x="260" y="76" text-anchor="middle" font-size="10" fill="#fff">Sayidin Panatagama,</text><text x="260" y="92" text-anchor="middle" font-size="10" fill="#ecfdf5">memajukan syiar Islam</text><rect x="354" y="15" width="156" height="95" rx="10" fill="#0284c7"/><text x="432" y="40" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fef9c3">3. BUDAYA LOKAL</text><text x="432" y="60" text-anchor="middle" font-size="10" fill="#fff">Kalender Jawa-Islam,</text><text x="432" y="76" text-anchor="middle" font-size="10" fill="#fff">Tradisi Grebeg, dan</text><text x="432" y="92" text-anchor="middle" font-size="10" fill="#e0f2fe">karya Sastra Gending</text></svg><div class="visual-caption"><b>Penjelasan Ilustrasi:</b> Tiga pilar kebijakan Sultan Agung menunjukkan integrasi antara kekuatan politik, syiar keislaman, dan pelestarian budaya Jawa yang diislamisasi.</div></div>`,
-        question: "Analisis yang tepat mengenai peranan Mataram Islam pada masa Sultan Agung tersebut adalah...",
-        options: [
-          "Sultan Agung hanya fokus pada peperangan dan mengabaikan kehidupan budaya masyarakat.",
-          "Mataram Islam di bawah Sultan Agung berhasil memadukan penguatan kedaulatan politik (melawan VOC), perluasan pengaruh Islam, dan pelestarian budaya lokal Jawa melalui akulturasi kalender dan karya sastra.",
-          "Sultan Agung bekerja sama dengan VOC untuk menghapus seluruh tradisi Jawa.",
-          "Kalender Jawa-Islam dibuat untuk menggantikan seluruh ajaran agama Islam.",
-          "Mataram Islam melarang seluruh kegiatan kesenian keraton."
-        ],
-        answer: 1,
-        bahas: "Sultan Agung adalah tokoh pemersatu politik, pelawan kolonialisme (serangan ke Batavia 1628–1629), sekaligus penggagas akulturasi budaya Islam-Jawa yang lestari hingga kini."
-      },
-      {
-        no: 31, type: "PGK_BS", cog: "C5 (Lv.3)", topic: "Evaluasi Teori Masuknya Islam & Buktinya",
-        narasi: "Empat teori masuknya Islam ke Nusantara (Arab, Gujarat, Persia, dan Cina) memiliki dasar bukti sejarah masing-masing.",
-        question: "Evaluasilah kebenaran (Benar/Salah) pernyataan-pernyataan berikut terkait teori penyebaran Islam dan buktinya!",
-        statements: [
-          "Teori Gujarat didukung oleh kesamaan corak batu nisan Sultan Malik as-Saleh dengan batu nisan dari Cambay, Gujarat.",
-          "Teori Persia didukung oleh persamaan tradisi peringatan 10 Muharram (Tabut/Tabuik) dan istilah bahasa Persia dalam pengejaan huruf Arab.",
-          "Teori Arab (Mekkah) didukung oleh catatan Dinasti Tang abad ke-7 tentang perkampungan Arab di Sumatera serta dominasi mazhab Syafi'i.",
-          "Teori Cina menyatakan bahwa Islam masuk ke Nusantara hanya melalui penaklukan militer Dinasti Ming pada abad ke-19.",
-          "Keempat teori tersebut pada hakikatnya saling melengkapi karena masuknya Islam ke Nusantara berlangsung melalui jalur perdagangan internasional yang beragam."
-        ],
-        answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (Teori Cina merujuk pada peran perantau/komunitas muslim Tionghoa sejak abad ke-9–15 dan Wali Sanga keturunan Tionghoa, bukan penaklukan militer abad ke-19).\n5) BENAR."
-      },
-      {
-        no: 32, type: "PGK_BS", cog: "C4 (Lv.3)", topic: "Saluran dan Proses Penyebaran Islam",
-        narasi: "Penyebaran Islam di Nusantara berlangsung melalui enam saluran utama: perdagangan, perkawinan, pendidikan, tasawuf, kesenian, dan politik.",
-        question: "Analisislah kebenaran (Benar/Salah) pernyataan mengenai saluran penyebaran Islam berikut!",
-        statements: [
-          "Saluran perdagangan menjadi pintu masuk awal karena banyak saudagar muslim singgah dan berinteraksi langsung di kota-kota pelabuhan Nusantara.",
-          "Saluran pendidikan diwujudkan melalui berdirinya pesantren dan surau sebagai pusat pengkaderan ulama dan dai.",
-          "Saluran tasawuf memudahkan penerimaan Islam karena para sufi mengajarkan pendekatan spiritual yang santun dan dapat dipahami masyarakat.",
-          "Saluran politik berarti kerajaan-kerajaan Islam memaksa seluruh rakyatnya memeluk Islam dengan ancaman hukuman mati.",
-          "Saluran kesenian memanfaatkan media lokal seperti wayang, gamelan, dan hikayat untuk menyampaikan ajaran Islam."
-        ],
-        answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (saluran politik berfungsi memberi perlindungan, fasilitas dakwah, dan keteladanan penguasa, bukan pemaksaan dengan ancaman mati).\n5) BENAR."
-      },
-      {
-        no: 33, type: "PGK_BS", cog: "C4 (Lv.3)", topic: "Perkembangan, Kemunduran & Warisan Kerajaan Islam",
-        narasi: "Kerajaan-kerajaan Islam di Nusantara mengalami masa kejayaan, kemunduran, serta meninggalkan warisan nilai bagi sistem pemerintahan Indonesia saat ini.",
-        question: "Evaluasilah kebenaran (Benar/Salah) pernyataan berikut terkait kerajaan Islam dan kaitannya dengan Indonesia masa kini!",
-        statements: [
-          "Salah satu faktor kemunduran kerajaan Islam adalah politik adu domba (devide et impera) oleh VOC/Belanda yang memanfaatkan konflik internal perebutan takhta.",
-          "Warisan hukum adat dan nilai musyawarah dari kerajaan-kerajaan Islam turut memperkaya tata nilai kebangsaan Indonesia modern.",
-          "Nilai perjuangan para sultan seperti Sultan Hasanuddin dan Sultan Agung menjadi inspirasi semangat menjaga kedaulatan NKRI saat ini.",
-          "Seluruh peninggalan fisik kerajaan Islam seperti masjid agung dan keraton sudah dihancurkan dan tidak ada yang tersisa hingga kini.",
-          "Pengalaman kemunduran akibat perpecahan internal mengajarkan pentingnya persatuan nasional dalam menjaga stabilitas pemerintahan Indonesia saat ini."
-        ],
-        answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (banyak masjid agung, keraton, dan naskah kuno yang tetap lestari hingga kini).\n5) BENAR."
-      },
-      {
-        no: 34, type: "PGK_BS", cog: "C4 (Lv.3)", topic: "Kerajaan Islam di Sulawesi (Gowa-Tallo, Bone, Buton)",
-        narasi: "Di wilayah Sulawesi berkembang beberapa kerajaan Islam penting, di antaranya Kesultanan Gowa-Tallo (Makassar), Kerajaan Bone, dan Kesultanan Buton.",
-        question: "Analisislah kebenaran (Benar/Salah) pernyataan mengenai kerajaan Islam di Sulawesi berikut!",
-        statements: [
-          "Kesultanan Gowa-Tallo mencapai puncak kejayaan pada masa Sultan Hasanuddin yang dijuluki 'Ayam Jantan dari Timur' karena kegigihannya melawan monopoli VOC.",
-          "Penyebaran Islam di Sulawesi Selatan banyak dipengaruhi oleh tiga ulama asal Minangkabau yang dikenal sebagai Dato' Tallu (Dato' ri Bandang, Dato' Patimang, dan Dato' ri Tiro).",
-          "Kesultanan Buton di Sulawesi Tenggara terkenal memiliki konstitusi tertulis bernama 'Murtabat Tujuh' yang mengatur tata pemerintahan berlandaskan nilai Islam.",
-          "Kerajaan Bone di Sulawesi Selatan dipimpin oleh Arung Palakka yang tidak pernah terlibat dalam dinamika politik dengan Gowa-Tallo maupun VOC.",
-          "Pelabuhan Somba Opu di Gowa-Tallo pernah menjadi salah satu bandar perdagangan maritim terbesar di Indonesia bagian timur."
-        ],
-        answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (Arung Palakka dari Bone terlibat langsung dalam konflik politik melawan Gowa-Tallo dan bersekutu dengan VOC hingga Perjanjian Bongaya 1667).\n5) BENAR."
-      },
-      {
-        no: 35, type: "PGK_BS", cog: "C4 (Lv.3)", topic: "Peranan Kerajaan Islam & Kemerdekaan Indonesia",
-        narasi: "Kerajaan-kerajaan Islam di Nusantara memiliki peranan besar di bidang politik, ekonomi, pendidikan, serta perlawanan terhadap penjajah yang berkontribusi pada lahirnya kemerdekaan Indonesia.",
-        question: "Analisislah kebenaran (Benar/Salah) pernyataan berikut terkait peranan kerajaan Islam dan kemerdekaan Indonesia!",
-        statements: [
-          "Perlawanan bersenjata para sultan (seperti Sultan Agung, Sultan Ageng Tirtayasa, Sultan Hasanuddin, dan Sultan Baabullah) mewariskan tradisi pantang menyerah melawan penjajah.",
-          "Penggunaan bahasa Melayu sebagai bahasa pengantar perdagangan dan karya tulis ulama di kerajaan Islam menjadi cikal bakal bahasa persatuan Indonesia.",
-          "Di bidang pendidikan, kerajaan-kerajaan Islam mendirikan lembaga kajian, meunasah, surau, dan pesantren yang mencerdaskan masyarakat.",
-          "Jaringan ekonomi antarkerajaan Islam di berbagai pulau turut membentuk kesadaran keterhubungan wilayah Nusantara sebelum era kolonial.",
-          "Kerajaan-kerajaan Islam di Nusantara mendukung penuh penjajahan Belanda agar Indonesia tidak merdeka."
-        ],
-        answer: ["B", "B", "B", "B", "S"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) BENAR.\n5) SALAH (kerajaan-kerajaan Islam justru menjadi pelopor perlawanan terhadap kolonialisme Portugis dan Belanda)."
-      },
-      {
-        no: 36, type: "PGK_CHECK", cog: "C4 (Lv.3)", topic: "Kerajaan Islam Awal (Pasai, Malaka, Demak, Aceh)",
-        narasi: "Samudera Pasai, Malaka, Demak, dan Aceh Darussalam merupakan kerajaan-kerajaan Islam awal yang berperan penting dalam sejarah Nusantara.",
-        question: "Pilihlah pernyataan-pernyataan yang TEPAT mengenai kondisi kerajaan-kerajaan Islam awal tersebut! (Pilih lebih dari satu)",
-        options: [
-          "Samudera Pasai menjadi pusat perdagangan lada dan kajian ilmu agama Islam pertama di Sumatera.",
-          "Kesultanan Malaka berkembang pesat sebagai bandar perdagangan internasional di Selat Malaka sebelum jatuh ke tangan Portugis tahun 1511.",
-          "Kesultanan Aceh Darussalam mencapai puncak kejayaan pada masa Sultan Iskandar Muda dengan armada laut yang kuat dan perkembangan sastra Islam.",
-          "Kerajaan Demak didirikan oleh Sultan Iskandar Muda di Pulau Kalimantan bagian selatan.",
-          "Masjid Agung Demak menjadi salah satu pusat syiar Islam dan musyawarah para Wali Sanga di Pulau Jawa."
-        ],
-        answer: [0, 1, 2, 4],
-        bahas: "Pernyataan 1, 2, 3, dan 5 benar. Pernyataan 4 salah karena Demak didirikan oleh Raden Patah di pesisir utara Jawa Tengah, sedangkan Sultan Iskandar Muda adalah sultan Aceh."
-      },
-      {
-        no: 37, type: "PGK_CHECK", cog: "C4 (Lv.3)", topic: "Kemunduran Kerajaan Islam di Nusantara",
-        narasi: "Setelah mengalami masa keemasan pada abad ke-15 hingga ke-17, banyak kerajaan Islam di Nusantara mengalami kemunduran secara bertahap.",
-        question: "Pilihlah pernyataan-pernyataan yang TEPAT mengenai faktor kemunduran kerajaan Islam di Nusantara! (Pilih lebih dari satu)",
-        options: [
-          "Terjadinya konflik internal dan perebutan takhta di kalangan keluarga kerajaan sepeninggal pemimpin besar.",
-          "Campur tangan dan politik adu domba (devide et impera) oleh VOC dan pemerintah kolonial Belanda.",
-          "Diterapkannya monopoli perdagangan rempah-rempah oleh bangsa Eropa (Portugis dan VOC) yang melemahkan ekonomi kerajaan lokal.",
-          "Seluruh kerajaan Islam mundur karena penduduknya berbondong-bondong meninggalkan agama Islam.",
-          "Kalahnya persenjataan militer dan terputusnya jalur perdagangan maritim antarwilayah akibat blokade kolonial."
-        ],
-        answer: [0, 1, 2, 4],
-        bahas: "Pernyataan 1, 2, 3, dan 5 merupakan faktor historis kemunduran kerajaan Islam. Pernyataan 4 salah karena masyarakat tetap teguh memeluk Islam meski kekuatan politik kerajaannya melemah."
-      },
-      {
-        no: 38, type: "PGK_CHECK", cog: "C5 (Lv.3)", topic: "Karya Tulis Ulama Kerajaan Aceh",
-        narasi: "Kesultanan Aceh Darussalam melahirkan banyak ulama besar yang menulis karya-karya monumental dalam bahasa Melayu-Jawi dan Arab, seperti Hamzah Fansuri, Nuruddin ar-Raniri, dan Abdurrauf as-Singkili.",
-        question: "Pilihlah pernyataan-pernyataan yang BENAR mengenai perbedaan corak karya dan media dakwah ketiga ulama Aceh tersebut! (Pilih lebih dari satu)",
-        options: [
-          "Hamzah Fansuri dikenal dengan corak tasawuf wujudiyah yang dituangkan melalui media syair-syair Melayu seperti Syair Perahu dan Syair Burung Pingai.",
-          "Nuruddin ar-Raniri menulis karya sejarah dan fikih-akidah dengan corak tasawuf sunni yang kritis terhadap wujudiyah, antara lain melalui kitab Bustanussalatin dan Shirathal Mustaqim.",
-          "Abdurrauf as-Singkili berjasa menyusun tafsir Al-Qur'an lengkap pertama dalam bahasa Melayu berjudul Tarjuman al-Mustafid serta karya fikih Mir'at ath-Thullab.",
-          "Ketiga ulama tersebut hanya menulis menggunakan huruf aksara Jawa dan menolak bahasa Melayu.",
-          "Penggunaan bahasa Melayu (tulisan Jawi) oleh para ulama Aceh menjadi media dakwah efektif yang dapat dipahami masyarakat luas di Nusantara."
-        ],
-        answer: [0, 1, 2, 4],
-        bahas: "Pernyataan 1, 2, 3, dan 5 benar. Pernyataan 4 salah karena mereka menulis dalam bahasa Melayu (aksara Arab-Melayu/Jawi) dan bahasa Arab."
-      },
-      {
-        no: 39, type: "PGK_CHECK", cog: "C5 (Lv.3)", topic: "Pengaruh Monopoli Portugis & VOC",
-        narasi: "Kedatangan Portugis (menaklukkan Malaka 1511) dan berdirinya VOC (1602) menerapkan sistem monopoli perdagangan rempah-rempah secara ketat di perairan Nusantara.",
-        question: "Pilihlah pernyataan-pernyataan yang TEPAT dalam mengevaluasi pengaruh monopoli Portugis dan VOC terhadap jalur dagang Muslim dan penyebaran Islam! (Pilih lebih dari satu)",
-        options: [
-          "Jatuhnya Malaka ke tangan Portugis menyebabkan para pedagang muslim mengalihkan jalur pelayaran ke pelabuhan Aceh, Banten, Demak, dan Makassar.",
-          "Pengalihan jalur dagang tersebut justru mendorong tumbuhnya pusat-pusat penyebaran Islam baru di pesisir Sumatera, Jawa, Kalimantan, hingga Sulawesi.",
-          "Monopoli VOC dalam jangka panjang membatasi gerak pelayaran niaga bebas para saudagar muslim Nusantara.",
-          "Portugis dan VOC datang ke Nusantara dengan tujuan utama menyebarkan agama Islam di Maluku.",
-          "Tekanan monopoli kolonial memicu solidaritas dan perlawanan jihad para sultan serta ulama untuk mempertahankan kedaulatan ekonomi dan agama."
-        ],
-        answer: [0, 1, 2, 4],
-        bahas: "Pernyataan 1, 2, 3, dan 5 benar. Pernyataan 4 salah karena Portugis dan VOC membawa misi ekonomi (monopoli rempah) serta penyebaran agama Kristen/Katolik (Gospel), bukan Islam."
-      },
-      {
-        no: 40, type: "PGK_CHECK", cog: "C4 (Lv.3)", topic: "Peran Pesantren dalam Islam yang Membumi",
-        narasi: "Pesantren merupakan lembaga pendidikan Islam khas Nusantara yang tumbuh beriringan dengan tradisi masyarakat lokal di berbagai daerah.",
-        question: "Pilihlah pernyataan-pernyataan yang BENAR dalam menilai peran pesantren mengembangkan Islam yang membumi! (Pilih lebih dari satu)",
-        options: [
-          "Pesantren mengadopsi tradisi lokal yang positif dan selaras dengan syariat, seperti sistem asrama (padepokan), kesenian hadrah/rebana, serta tradisi haul dan tahlilan.",
-          "Kiai dan santri berperan aktif membimbing masyarakat desa dalam bidang keagamaan, sosial, hingga kemandirian ekonomi pertanian.",
-          "Pesantren menanamkan nilai akhlak tawadhu, gotong royong, dan cinta tanah air (hubbul wathan minal iman).",
-          "Pesantren memisahkan diri secara total dari masyarakat sekitar dan melarang warga desa mengikuti pengajian umum.",
-          "Melalui pesantren, ajaran Islam tidak terasa asing karena berpadu harmonis dengan kearifan lokal Nusantara."
-        ],
-        answer: [0, 1, 2, 4],
-        bahas: "Pernyataan 1, 2, 3, dan 5 benar. Pernyataan 4 salah karena pesantren justru hidup menyatu dan mengabdi di tengah-tengah masyarakat."
-      }
-    ];
-
     const EKONOMI_QUESTIONS = [
       {
         no: 1, type: "PG", cog: "C2 (L1)", topic: "Konsep Pertumbuhan & Pembangunan Ekonomi",
@@ -4029,28 +3037,397 @@
       }
     ];
 
+    const BIOLOGI_QUESTIONS = [
+      {
+        no: 1, type: "PG", cog: "C4 • L2", topic: "Spesifisitas Enzim & Substrat",
+        narasi: "Seorang siswa melakukan percobaan menguji kerja Enzim X terhadap dua jenis substrat dengan bentuk struktur molekul berbeda seperti pada gambar berikut:" + SVG_BIO_Q1,
+        question: "Berdasarkan hasil percobaan tersebut, alasan yang paling tepat menyebabkan Enzim X tidak dapat bekerja pada Substrat B adalah...",
+        options: [
+          "Substrat B memiliki massa molekul yang lebih ringan daripada Substrat A.",
+          "Kerja enzim bersifat spesifik (teori gembok dan anak kunci), sehingga bentuk Substrat B tidak komplementer dengan konfigurasi sisi aktif Enzim X untuk membentuk kompleks enzim-substrat.",
+          "Enzim X telah habis berubah menjadi produk setelah bereaksi dengan Substrat A.",
+          "Substrat B hanya dapat bereaksi jika suhu diturunkan di bawah 0°C.",
+          "Enzim X membutuhkan bantuan enzim amilase agar sisi aktifnya berubah menjadi bulat."
+        ],
+        answer: 1,
+        bahas: "Enzim bekerja secara <b>spesifik</b> terhadap substrat tertentu. Menurut teori <i>lock and key</i> maupun <i>induced fit</i>, sisi aktif Enzim X yang berbentuk lancip hanya dapat berikatan secara komplementer dengan Substrat A, sedangkan Substrat B yang bulat tidak cocok masuk ke sisi aktif sehingga tidak terbentuk kompleks enzim-substrat."
+      },
+      {
+        no: 2, type: "PG", cog: "C4 • L2", topic: "Pengaruh Suhu Tinggi Terhadap Enzim Amilase",
+        narasi: "Pada praktikum uji enzim amilase terhadap larutan amilum, tabung reaksi yang diinkubasi pada suhu optimum 37°C menunjukkan penguraian amilum berlangsung cepat. Sebaliknya, pada tabung yang dipanaskan hingga suhu 80°C, aktivitas enzim amilase berhenti total.",
+        question: "Peristiwa berikut ini yang <b>BUKAN</b> merupakan penyebab terhentinya aktivitas enzim amilase pada suhu tinggi (80°C) adalah...",
+        options: [
+          "Putusnya ikatan hidrogen dan interaksi penstabil struktur tiga dimensi protein enzim.",
+          "Terjadinya denaturasi protein enzim amilase akibat panas berlebih.",
+          "Berubahnya bentuk konfigurasi sisi aktif enzim sehingga tidak mampu mengikat substrat amilum.",
+          "Enzim amilase habis terpakai selama reaksi karena seluruh strukturnya diubah menjadi molekul maltosa.",
+          "Hilangnya kemampuan katalitik enzim akibat kerusakan struktur tersiernya."
+        ],
+        answer: 3,
+        bahas: "Sebagai biokatalisator, enzim <b>tidak ikut habis bereaksi</b> maupun berubah menjadi produk (maltosa). Penurunan dan terhentinya aktivitas enzim pada suhu tinggi disebabkan oleh <b>denaturasi protein</b>—yaitu putusnya ikatan lemah penstabil struktur tersier sehingga bentuk sisi aktif enzim rusak."
+      },
+      {
+        no: 3, type: "PG", cog: "C4 • L2", topic: "Analisis Grafik Pengaruh Suhu Terhadap Enzim",
+        narasi: "Perhatikan grafik pengaruh suhu (°C) terhadap persentase aktivitas suatu enzim manusia berikut ini:" + SVG_BIO_Q3,
+        question: "Analisis pernyataan yang paling tepat berdasarkan grafik tersebut adalah...",
+        options: [
+          "Aktivitas enzim terus meningkat secara tak terbatas apabila suhu dinaikkan melewati 60°C.",
+          "Pada suhu 10°C enzim mengalami denaturasi permanen sama seperti pada suhu 60°C.",
+          "Kenaikan suhu dari 10°C hingga 37°C meningkatkan laju reaksi karena tumbukan molekul bertambah hingga mencapai suhu optimum 37°C, sedangkan di atas 48°C aktivitas turun drastis akibat denaturasi protein enzim.",
+          "Suhu optimum kerja enzim tersebut berada pada titik 60°C.",
+          "Enzim bekerja paling lambat pada rentang suhu 35°C sampai 40°C."
+        ],
+        answer: 2,
+        bahas: "Dari grafik terlihat: (1) Dari 10°C ke 37°C aktivitas meningkat karena bertambahnya energi kinetik tumbukan; (2) Puncak aktivitas (100%) tercapai pada suhu optimum <b>37°C</b>; (3) Di atas ~45°C aktivitas merosot tajam hingga 0% pada 60°C karena enzim mengalami denaturasi."
+      },
+      {
+        no: 4, type: "PG", cog: "C4 • L2", topic: "Dampak Kerusakan Enzim DNA Polimerase",
+        narasi: "Pada sebuah kultur sel eukariotik, terjadi mutasi genetik yang menyebabkan enzim <b>DNA polimerase</b> mengalami kerusakan struktural sehingga kehilangan fungsi katalitiknya saat sel memasuki fase S (sintesis).",
+        question: "Prediksi dampak langsung yang paling tepat terhadap proses penggandaan DNA dan pembelahan sel akibat kerusakan enzim tersebut adalah...",
+        options: [
+          "Rantai ganda DNA tidak dapat dibuka oleh helikase sehingga transkripsi RNA langsung meningkat dua kali lipat.",
+          "Proses polimerisasi nukleotida untuk membentuk rantai DNA baru terhenti, sehingga replikasi DNA gagal selesai dan sel tertahan tidak dapat melanjutkan pembelahan mitosis/meiosis secara normal.",
+          "Pembelahan sel justru berlangsung dua kali lebih cepat tanpa perlu menggandakan kromosom.",
+          "Sel langsung memproduksi DNA baru menggunakan enzim amilase di sitoplasma.",
+          "Fragmen Okazaki otomatis tersambung lebih cepat oleh DNA polimerase yang rusak."
+        ],
+        answer: 1,
+        bahas: "Enzim <b>DNA polimerase</b> berfungsi utama mengkatalisis penambahan nukleotida komplementer pada proses replikasi DNA (fase S). Jika enzim ini rusak, penyusunan untai DNA baru gagal berjalan sehingga replikasi terhenti dan pembelahan sel tertahan pada titik periksa (<i>checkpoint</i>) G2."
+      },
+      {
+        no: 5, type: "PG", cog: "C3 • L2", topic: "Pewarisan Sifat Hemofilia (Terpaut Kromosom X)",
+        narasi: "Seorang pria penderita hemofilia (genotipe <b>X<sup>h</sup>Y</b>) menikah dengan seorang wanita normal homozigot (genotipe <b>X<sup>H</sup>X<sup>H</sup></b>).",
+        question: "Peluang munculnya kelainan hemofilia pada anak laki-laki dari pasangan tersebut adalah...",
+        options: ["0%", "25%", "50%", "75%", "100%"],
+        answer: 0,
+        bahas: `Persilangan <b>X<sup>h</sup>Y &times; X<sup>H</sup>X<sup>H</sup></b> menghasilkan:<br/>• Anak perempuan: <b>X<sup>H</sup>X<sup>h</sup></b> (100% normal pembawa / <i>carrier</i>)<br/>• Anak laki-laki: <b>X<sup>H</sup>Y</b> (100% normal, karena menerima kromosom Y dari ayah dan X<sup>H</sup> dari ibu)<br/>Jadi peluang anak laki-laki menderita hemofilia adalah <b>0%</b>.`
+      },
+      {
+        no: 6, type: "PG", cog: "C2 • L1", topic: "Model Replikasi DNA",
+        narasi: "Dalam proses penggandaan materi genetik, kedua untai rantai ganda DNA induk berpisah dengan putusnya ikatan hidrogen, lalu masing-masing untai lama berperan sebagai cetakan untuk menyusun satu untai baru yang komplementer. Hasilnya berupa dua molekul DNA anakan yang masing-masing terdiri atas satu untai lama dan satu untai baru.",
+        question: "Model replikasi DNA yang dijelaskan pada deskripsi tersebut adalah model...",
+        options: ["Konservatif", "Semikonservatif", "Dispersif", "Translasional", "Komplementer terbalik"],
+        answer: 1,
+        bahas: "Model di mana setiap DNA anakan mewarisi satu untai induk lama dan satu untai hasil sintesis baru disebut model <b>semikonservatif</b> (dibuktikan oleh eksperimen Meselson–Stahl)."
+      },
+      {
+        no: 7, type: "PG", cog: "C1 • L1", topic: "Kodon Stop pada Translasi",
+        narasi: "Pada tahap terminasi translasi sintesis protein di ribosom, proses pemanjangan rantai polipeptida akan berhenti ketika ribosom membaca salah satu kodon terminasi (stop codon) pada untai mRNA.",
+        question: "Di antara urutan kodon mRNA berikut ini, kodon yang berfungsi menghentikan proses translasi adalah...",
+        options: ["AUG", "GGC", "UAG", "UUU", "CCU"],
+        answer: 2,
+        bahas: "Tiga kodon stop (terminasi) pada kode genetik adalah <b>UAA, UAG, dan UGA</b>. Sedangkan <b>AUG</b> adalah kodon start (metionin), GGC (glisin), UUU (fenilalanin), dan CCU (prolin)."
+      },
+      {
+        no: 8, type: "PG", cog: "C3 • L2", topic: "Transkripsi: mRNA ke Rantai Cetakan (Sense/Template)",
+        narasi: `Sebuah rantai DNA cetakan (rantai <i>sense/template</i>) ditranskripsi oleh RNA polimerase sehingga menghasilkan urutan kodon mRNA sebagai berikut:<div class="code-seq">mRNA: AUG – CCU – GUA – UAG</div>`,
+        question: "Urutan basa nitrogen triplet pada rantai DNA pencetak (<i>sense/template</i>) yang sesuai dengan urutan kodon mRNA tersebut adalah...",
+        options: [
+          "ATG – CCT – GTA – TAG",
+          "TAC – GGA – CAT – ATC",
+          "UAC – GGA – CAU – AUC",
+          "TAC – GGT – CTA – ATG",
+          "GCA – TTC – ACG – CGT"
+        ],
+        answer: 1,
+        bahas: `Rantai cetakan DNA (<i>sense/template</i>) berpasangan komplementer dengan mRNA hasil transkripsi (A pada mRNA &harr; T pada DNA; U pada mRNA &harr; A pada DNA; G &harr; C):<br/>• AUG &harr; <b>TAC</b><br/>• CCU &harr; <b>GGA</b><br/>• GUA &harr; <b>CAT</b><br/>• UAG &harr; <b>ATC</b><br/>Jadi urutannya adalah <b>TAC – GGA – CAT – ATC</b>.`
+      },
+      {
+        no: 9, type: "PG", cog: "C3 • L2", topic: "Epistasis Dominan pada Persilangan Gandum",
+        narasi: "Pada tanaman gandum, warna kulit biji dikendalikan oleh dua pasangan gen dengan pola epistasis dominan: gen <b>H</b> (hitam) bersifat epistasis terhadap gen <b>K</b> (kuning), sedangkan genotipe homozigot resesif ganda (<b>hhkk</b>) menghasilkan biji berwarna putih. Dilakukan persilangan antara gandum hitam heterozigot ganda sesamanya (<b>HhKk &times; HhKk</b>).",
+        question: "Frekuensi (persentase) keturunan yang memiliki kulit biji berwarna <b>kuning</b> adalah...",
+        options: ["6,25% (1/16)", "18,75% (3/16)", "25,00% (4/16)", "56,25% (9/16)", "75,00% (12/16)"],
+        answer: 1,
+        bahas: `Persilangan <b>HhKk &times; HhKk</b> dengan epistasis dominan H terhadap K menghasilkan rasio fenotipe <b>12 : 3 : 1</b>:<br/>• H_K_ (9/16) + H_kk (3/16) = 12/16 berkulit biji hitam (75%)<br/>• <b>hhK_</b> (hhKK dan hhKk) = <b>3/16 berkulit biji kuning (18,75%)</b><br/>• hhkk = 1/16 berkulit biji putih (6,25%).`
+      },
+      {
+        no: 10, type: "PG", cog: "C2 • L1", topic: "Gen Letal Resesif",
+        narasi: "Gen letal adalah gen yang menyebabkan kematian individu jika berada dalam keadaan homozigot, baik homozigot dominan (letal dominan) maupun homozigot resesif (letal resesif).",
+        question: "Contoh kelainan atau sifat genetik berikut yang termasuk <b>gen letal resesif</b> adalah...",
+        options: [
+          "Ayam redep (creeper) berkaki pendek dengan genotipe CC",
+          "Tikus berbulu kuning homozigot dominan (A^Y A^Y)",
+          "Kelainan jari pendek brakidaktili homozigot dominan (BB)",
+          "Kecambah jagung albino berdaun putih tidak berklorofil (aa) dan kelainan kulit Ichthyosis congenita",
+          "Penyakit saraf Huntington yang dikendalikan oleh alel dominan"
+        ],
+        answer: 3,
+        bahas: "<b>Jagung albino (aa)</b> yang tidak mampu membentuk klorofil dan <b>Ichthyosis congenita</b> pada manusia merupakan contoh klasik <b>gen letal resesif</b> (mati dalam kondisi homozigot resesif). Sedangkan ayam redep, tikus kuning, brakidaktili, dan Huntington merupakan sifat/letal dominan."
+      },
+      {
+        no: 11, type: "PG", cog: "C2 • L1", topic: "Kelainan Genetik Terpaut Kromosom Y",
+        narasi: "Beberapa kelainan genetik pada manusia terpaut pada kromosom kelamin (gonosom), baik terpaut kromosom X maupun terpaut khusus pada kromosom Y (gen holandrik).",
+        question: "Kelainan genetik di bawah ini yang diwariskan khusus melalui <b>kromosom Y</b> (hanya diturunkan dari ayah kepada seluruh anak laki-lakinya) adalah...",
+        options: [
+          "Hemofilia",
+          "Buta warna merah-hijau",
+          "Anodontia (tidak tumbuhnya benih gigi)",
+          "Hypertrichosis (tumbuhnya rambut pada tepi daun telinga)",
+          "Talasemia mayor"
+        ],
+        answer: 3,
+        bahas: "<b>Hypertrichosis</b> (bersama <i>hystrix gravior</i> dan <i>webbed toes</i>) disebabkan oleh gen resesif holandrik yang terpaut pada <b>kromosom Y</b>, sehingga hanya diderita oleh laki-laki dan diwariskan ayah kepada semua putra kandungnya. Adapun hemofilia, buta warna, dan anodontia terpaut kromosom X."
+      },
+      {
+        no: 12, type: "PG", cog: "C2 • L1", topic: "Kelainan Genetik Akibat Delesi Kromosom",
+        narasi: "Seorang bayi terlahir dengan mutasi struktur kromosom berupa <b>delesi (hilangnya sebagian segmen) pada lengan pendek kromosom nomor 5</b>. Bayi tersebut memiliki ciri khas suara tangisan bernada tinggi melengking mirip suara kucing, ukuran kepala kecil (mikrosefali), dan gangguan perkembangan intelektual.",
+        question: "Nama kelainan sindrom yang dimaksud berdasarkan ciri dan penyebab delesi tersebut adalah...",
+        options: ["Sindrom Down", "Sindrom Turner", "Sindrom Klinefelter", "Sindrom Cri du Chat", "Sindrom Patau"],
+        answer: 3,
+        bahas: "<b>Sindrom Cri du Chat</b> disebabkan oleh delesi pada lengan pendek kromosom nomor 5 (5p⁻). Sindrom Down (trisomi 21), Patau (trisomi 13), Turner (45,XO), dan Klinefelter (47,XXY) disebabkan oleh mutasi jumlah kromosom (aneuploidi)."
+      },
+      {
+        no: 13, type: "PG", cog: "C3 • L2", topic: "Pewarisan Buta Warna",
+        narasi: "Seorang gadis diketahui menderita kelainan buta warna sehingga memiliki genotipe <b>X<sup>b</sup>X<sup>b</sup></b>.",
+        question: "Genotipe ayah kandung yang memungkinkan sifat buta warna tersebut diwariskan kepada gadis itu adalah...",
+        options: [
+          "X<sup>B</sup>Y (ayah bermata normal)",
+          "X<sup>b</sup>Y (ayah penderita buta warna)",
+          "X<sup>B</sup>X<sup>b</sup> (pembawa buta warna)",
+          "X<sup>B</sup>X<sup>B</sup> (normal homozigot)",
+          "YY (hanya mewariskan kromosom Y)"
+        ],
+        answer: 1,
+        bahas: "Seorang anak perempuan menerima satu kromosom X dari ibu dan satu kromosom X dari ayah. Agar bergenotipe <b>X<sup>b</sup>X<sup>b</sup></b>, sang ayah wajib menyumbangkan alel <b>X<sup>b</sup></b>, sehingga genotipe ayah pasti <b>X<sup>b</sup>Y</b> (menderita buta warna)."
+      },
+      {
+        no: 14, type: "PG", cog: "C1 • L1", topic: "Hasil Siklus Krebs",
+        narasi: "Siklus Krebs (siklus asam sitrat) berlangsung di dalam matriks mitokondria dengan mengoksidasi gugus asetil dari <b>2 molekul asetil-KoA</b> (setara dengan katabolisme 1 molekul glukosa).",
+        question: "Hasil total yang diproduksi pada tahap Siklus Krebs untuk setiap 1 molekul glukosa (2 molekul asetil-KoA) adalah...",
+        options: [
+          "2 NADH, 2 FADH₂, 2 ATP, dan 2 CO₂",
+          "6 NADH, 2 FADH₂, 2 ATP, dan 4 CO₂",
+          "2 asam piruvat, 2 NADH, dan 2 ATP",
+          "10 NADH, 4 FADH₂, dan 34 ATP",
+          "2 asetil-KoA, 2 NADH, dan 2 CO₂"
+        ],
+        answer: 1,
+        bahas: "Untuk 1 molekul asetil-KoA, Siklus Krebs menghasilkan 3 NADH, 1 FADH₂, 1 ATP (GTP), dan 2 CO₂. Karena 1 molekul glukosa menghasilkan <b>2 asetil-KoA</b>, total hasil Siklus Krebs adalah <b>6 NADH, 2 FADH₂, 2 ATP, dan 4 CO₂</b>."
+      },
+      {
+        no: 15, type: "PG", cog: "C1 • L1", topic: "Istilah dalam Metabolisme (Fotolisis Air)",
+        narasi: "Dalam metabolisme tumbuhan, dikenal istilah <b>fotolisis air</b>, yaitu peristiwa pemecahan molekul air (H₂O) oleh energi cahaya menjadi ion hidrogen (2H⁺), elektron (2e⁻), dan gas oksigen (O₂).",
+        question: "Proses biologis yang menjadi tempat berlangsungnya peristiwa fotolisis air tersebut adalah...",
+        options: [
+          "Glikolisis di dalam sitoplasma",
+          "Siklus Krebs di dalam matriks mitokondria",
+          "Reaksi terang fotosintesis di membran tilakoid (grana) kloroplas",
+          "Siklus Calvin (reaksi gelap) di dalam stroma kloroplas",
+          "Fermentasi alkohol pada sel ragi"
+        ],
+        answer: 2,
+        bahas: "<b>Fotolisis air</b> berlangsung pada tahap <b>reaksi terang fotosintesis</b> (tepatnya pada Fotosistem II di membran tilakoid/grana kloroplas) untuk memasok elektron bagi P680 dan membebaskan gas O₂."
+      },
+      {
+        no: 16, type: "PG", cog: "C2 • L1", topic: "Bahan Baku Awal Siklus Krebs",
+        narasi: "Pada tahap awal Siklus Krebs di matriks mitokondria, terjadi reaksi kondensasi yang dikatalisis oleh enzim sitrat sintase untuk membentuk molekul asam sitrat berkarbon 6 (6C).",
+        question: "Dua bahan baku utama yang berikatan pada langkah paling awal Siklus Krebs tersebut adalah...",
+        options: [
+          "Glukosa (6C) dan ATP",
+          "Asam piruvat (3C) dan NADH",
+          "Asetil-KoA (2C) dan Asam Oksaloasetat (4C)",
+          "RuBP (5C) dan gas karbon dioksida (CO₂)",
+          "Asam laktat (3C) dan oksigen (O₂)"
+        ],
+        answer: 2,
+        bahas: "Pada reaksi pembuka Siklus Krebs, gugus asetil berkarbon 2 dari <b>Asetil-KoA</b> bergabung dengan senyawa akseptor berkarbon 4 yaitu <b>Asam Oksaloasetat</b> membentuk asam sitrat (6C)."
+      },
+      {
+        no: 17, type: "PG", cog: "C2 • L1", topic: "Proses dan Hasil Glikolisis",
+        narasi: "Glikolisis merupakan lintasan metabolisme awal dalam respirasi seluler yang ditemukan pada hampir seluruh makhluk hidup.",
+        question: "Pernyataan yang paling benar mengenai tempat berlangsung, sifat, dan hasil akhir glikolisis dari 1 molekul glukosa adalah...",
+        options: [
+          "Berlangsung di matriks mitokondria, membutuhkan O₂, dan menghasilkan 6 CO₂ serta 36 ATP.",
+          "Berlangsung di sitoplasma, tidak membutuhkan oksigen (anaerob), memecah 1 glukosa (6C) menjadi 2 asam piruvat (3C) dengan hasil bersih 2 ATP dan 2 NADH.",
+          "Berlangsung di membran tilakoid dan menghasilkan glukosa serta oksigen.",
+          "Berlangsung di krista mitokondria dan menghasilkan 2 FADH₂ serta asam laktat.",
+          "Berlangsung di dalam nukleus untuk mengubah asam piruvat menjadi asetil-KoA."
+        ],
+        answer: 1,
+        bahas: "<b>Glikolisis</b> terjadi di <b>sitoplasma/sitosol</b> tanpa memerlukan O₂, memecah 1 molekul glukosa menjadi <b>2 molekul asam piruvat</b>, dengan pemakaian 2 ATP dan pembentukan 4 ATP sehingga menghasilkan laba bersih <b>2 ATP dan 2 NADH</b>."
+      },
+      {
+        no: 18, type: "PG", cog: "C2 • L1", topic: "Tipe Kromosom Berdasarkan Letak Sentromer",
+        narasi: "Perhatikan gambar struktur kromosom yang diamati pada tahap metafase berikut ini:" + SVG_BIO_Q18,
+        question: "Berdasarkan posisi sentromer dan perbandingan panjang kedua lengannya pada gambar tersebut, tipe kromosom tersebut adalah...",
+        options: ["Metasentrik", "Submetasentrik", "Telosentrik", "Politena", "Sentrosom"],
+        answer: 1,
+        bahas: `Tipe kromosom berdasarkan letak sentromer:<br/>• <b>Metasentrik:</b> sentromer tepat di tengah, kedua lengan sama panjang (bentuk V).<br/>• <b>Submetasentrik:</b> sentromer agak jauh dari tengah, satu lengan pendek (p) dan satu lengan panjang (q) terlihat jelas (bentuk L/J).<br/>• <b>Akrosentrik:</b> sentromer sangat dekat ke ujung, satu lengan amat pendek.<br/>• <b>Telosentrik:</b> sentromer tepat di ujung, hanya memiliki satu lengan.`
+      },
+      {
+        no: 19, type: "PG", cog: "C4 • L3", topic: "Gen Komplementer (AaBb × AaBb)",
+        narasi: "Pada bunga kacang manis (<i>Lathyrus odoratus</i>), warna bunga dikendalikan oleh pola <b>gen komplementer</b>. Gen dominan <b>A</b> mengkode enzim pembuat bahan dasar pigmen, sedangkan gen dominan <b>B</b> mengkode enzim pengubah bahan dasar menjadi pigmen antosianin ungu. Dilakukan persilangan dihibrid antara tanaman berbunga ungu heterozigot sesamanya (<b>AaBb &times; AaBb</b>) yang menghasilkan rasio fenotipe <b>9 ungu : 7 putih</b>.",
+        question: "Berdasarkan mekanisme biokimiawi gen komplementer tersebut, syarat genetik mutlak munculnya fenotipe bunga berwarna <b>ungu</b> pada keturunan adalah...",
+        options: [
+          "Cukup memiliki salah satu alel dominan saja (A_bb atau aaB_) tanpa kehadiran alel dominan pasangannya.",
+          "Harus memiliki kedua pasangan gen dalam kondisi homozigot resesif ganda (aabb).",
+          "Harus terdapat minimal satu alel dominan pada kedua lokus gen secara bersamaan (genotipe A_B_) agar kedua enzim pembentuk pigmen ungu bekerja saling melengkapi.",
+          "Harus bergenotipe homozigot dominan murni AABB saja tanpa heterozigot.",
+          "Alel A harus menghambat kerja alel B secara epistasis resesif."
+        ],
+        answer: 2,
+        bahas: "Pada pola <b>gen komplementer</b>, dua gen non-alelik saling melengkapi untuk memunculkan satu fenotipe. Pigmen ungu hanya terbentuk jika <b>alel dominan A dan alel dominan B hadir bersama (A_B_)</b>. Jika salah satu atau keduanya resesif homozigot (A_bb, aaB_, atau aabb), jalur sintesis terputus sehingga bunga berwarna putih."
+      },
+      {
+        no: 20, type: "PG", cog: "C4 • L3", topic: "Strategi Klasifikasi Penyusunan Kariotipe",
+        narasi: "Seorang analis sitogenetika memotret kromosom sel darah putih manusia yang sedang berada pada tahap metafase untuk menyusun <b>kariotipe</b> guna mendeteksi kelainan kromosom seperti sindrom Down atau sindrom Turner.",
+        question: "Strategi klasifikasi yang paling tepat digunakan analis tersebut untuk mengelompokkan dan mengurutkan pasangan kromosom homolog dalam kariotipe adalah...",
+        options: [
+          "Mengelompokkan kromosom berdasarkan urutan waktu terjadinya replikasi RNA di ribosom.",
+          "Memasangkan kromosom homolog lalu mengurutkannya berdasarkan ukuran panjang (terpanjang ke terpendek), posisi letak sentromer, serta pola pita pewarnaan (banding), serta memisahkan 22 pasang autosom dari 1 pasang gonosom.",
+          "Mengurutkan kromosom secara acak berdasarkan warna sitoplasma sel sebelum pembelahan.",
+          "Menggabungkan seluruh kromosom autosom dan gonosom menjadi satu baris tanpa membedakan pasangan homolognya.",
+          "Mengurutkan kromosom hanya berdasarkan jumlah ribosom yang menempel pada lengan kromatid."
+        ],
+        answer: 1,
+        bahas: "Dalam penyusunan <b>kariotipe</b> standar (sistem Denver/ISCN), kromosom metafase difoto, dipotong/dipetakan berpasangan secara homolog, lalu diklasifikasikan berurutan dari ukuran paling panjang hingga terpendek, posisi sentromer (metasentrik, submetasentrik, akrosentrik), serta pola pita (<i>G-banding</i>), dengan memisahkan autosom (1–22) dan gonosom (XX/XY)."
+      },
+      {
+        no: 21, type: "PGK_BS", cog: "C5 • L3", topic: "Evaluasi Respirasi Aerob dan Anaerob",
+        narasi: "Sel makhluk hidup memperoleh energi ATP melalui lintasan respirasi aerob (memerlukan oksigen) maupun respirasi anaerob/fermentasi (tanpa oksigen).",
+        question: "Nilailah kebenaran (Benar/Salah) 5 pernyataan berdasarkan konsep respirasi aerob dan anaerob berikut!",
+        statements: [
+          "Tahap glikolisis pada respirasi aerob dan respirasi anaerob sama-sama berlangsung di sitoplasma serta menghasilkan 2 asam piruvat, 2 ATP bersih, dan 2 NADH.",
+          "Pada respirasi aerob, oksigen (O₂) berperan sebagai akseptor elektron terakhir pada rantai transpor elektron di membran dalam mitokondria sehingga terbentuk H₂O.",
+          "Total ATP bersih yang dihasilkan per 1 molekul glukosa pada respirasi aerob (36–38 ATP) jauh lebih sedikit dibandingkan fermentasi anaerob (2 ATP).",
+          "Pada fermentasi asam laktat di sel otot yang kekurangan oksigen, asam piruvat direduksi langsung oleh NADH menjadi asam laktat tanpa membebaskan gas CO₂.",
+          "Tahap dekarboksilasi oksidatif berlangsung di matriks mitokondria dengan mengubah 2 asam piruvat menjadi 2 asetil-KoA, 2 NADH, dan 2 CO₂."
+        ],
+        answer: ["B", "B", "S", "B", "B"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) SALAH (respirasi aerob menghasilkan energi jauh lebih BESAR, yakni 36–38 ATP, dibanding anaerob yang hanya 2 ATP).\n4) BENAR.\n5) BENAR."
+      },
+      {
+        no: 22, type: "PGK_BS", cog: "C5 • L3", topic: "Evaluasi Hubungan DNA, mRNA, tRNA, Kodon & Translasi",
+        narasi: "Perhatikan ilustrasi mekanisme sintesis protein di dalam sel eukariotik berikut ini:" + SVG_BIO_Q22,
+        question: "Evaluasilah kebenaran (Benar/Salah) 5 pernyataan mengenai hubungan DNA, mRNA, tRNA, kodon, dan translasi tersebut!",
+        statements: [
+          "Proses transkripsi berlangsung di dalam nukleus dengan bantuan enzim RNA polimerase untuk menyintesis rantai tunggal mRNA menggunakan cetakan DNA.",
+          "Kodon triplet pada mRNA dibaca di ribosom dan berpasangan secara spesifik dengan antikodon pada tRNA yang mengangkut asam amino tertentu.",
+          "Proses translasi berlangsung di dalam nukleus sebelum molekul mRNA meninggalkan inti sel melalui pori membran nukleus.",
+          "Enzim RNA polimerase menghubungkan asam-asam amino secara langsung di ribosom tanpa memerlukan peran mRNA maupun tRNA.",
+          "Translasi selalu diawali pada kodon start AUG (metionin) dan berakhir ketika ribosom mencapai salah satu kodon stop (UAA, UAG, atau UGA)."
+        ],
+        answer: ["B", "B", "S", "S", "B"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) SALAH (translasi terjadi di ribosom di sitoplasma/RE kasar, bukan di dalam nukleus).\n4) SALAH (RNA polimerase berperan pada transkripsi; pembentukan rantai asam amino terjadi saat translasi di ribosom dengan bantuan mRNA, tRNA, dan rRNA).\n5) BENAR."
+      },
+      {
+        no: 23, type: "PGK_BS", cog: "C4 • L3", topic: "Analisis Data Tabel Persilangan Kacang Ercis",
+        narasi: `<p>Persilangan kacang ercis (<i>Pisum sativum</i>) berbunga ungu berbatang tinggi heterozigot sesamanya (<b>UuTt &times; UuTt</b>) menghasilkan 320 tanaman F2 dengan rincian tabel berikut (U = ungu dominan atas u = putih; T = tinggi dominan atas t = pendek):</p><table class="data-table"><thead><tr><th>Fenotipe Keturunan F2</th><th>Genotipe</th><th>Jumlah Tanaman</th></tr></thead><tbody><tr><td>Ungu – Tinggi</td><td>U_T_</td><td>180</td></tr><tr><td>Ungu – Pendek</td><td>U_tt</td><td>60</td></tr><tr><td>Putih – Tinggi</td><td>uuT_</td><td>60</td></tr><tr><td>Putih – Pendek</td><td>uutt</td><td>20</td></tr></tbody></table>`,
+        question: "Nilailah kebenaran (Benar/Salah) 5 pernyataan mengenai dominansi, rasio keturunan, dan peluang fenotipe pada tabel di atas!",
+        statements: [
+          "Sifat warna ungu dan batang tinggi menunjukkan dominansi penuh karena individu heterozigot (UuTt) menampakkan fenotipe ungu dan tinggi.",
+          "Rasio fenotipe keturunan pada tabel di atas memenuhi hukum pemisahan bebas (Hukum II Mendel) dengan perbandingan 9 : 3 : 3 : 1.",
+          "Peluang munculnya keturunan berbunga putih berbatang pendek (uutt) adalah 3/16 atau 18,75%.",
+          "Total tanaman keturunan yang memiliki bunga berwarna ungu (baik tinggi maupun pendek) berjumlah 240 tanaman atau 75% dari seluruh keturunan.",
+          "Peluang munculnya keturunan bergenotipe homozigot dominan murni (UUTT) pada persilangan tersebut adalah 9/16."
+        ],
+        answer: ["B", "B", "S", "B", "S"],
+        bahas: "1) BENAR.\n2) BENAR (180 : 60 : 60 : 20 = 9 : 3 : 3 : 1).\n3) SALAH (peluang uutt = 20/320 = 1/16 = 6,25%).\n4) BENAR (180 + 60 = 240; 240/320 = 12/16 = 75%).\n5) SALAH (peluang genotipe UUTT hanyalah 1/16; sedangkan 9/16 adalah seluruh fenotipe U_T_)."
+      },
+      {
+        no: 24, type: "PGK_BS", cog: "C4 • L3", topic: "Interpretasi Data Tabel Enzim Katalase",
+        narasi: `<p>Berikut adalah tabel hasil praktikum uji aktivitas enzim katalase dari ekstrak hati terhadap larutan H<sub>2</sub>O<sub>2</sub> pada berbagai variasi suhu:</p><table class="data-table"><thead><tr><th>Suhu (°C)</th><th>Banyak Gelembung Gas</th><th>Nyala Bara Api</th></tr></thead><tbody><tr><td>10°C</td><td>+ (sedikit)</td><td>Redup</td></tr><tr><td>25°C</td><td>++ (sedang)</td><td>Menyala</td></tr><tr><td>37°C</td><td>++++ (sangat banyak)</td><td>Menyala terang</td></tr><tr><td>45°C</td><td>++ (menurun)</td><td>Menyala</td></tr><tr><td>70°C</td><td>− (tidak ada)</td><td>Mati</td></tr></tbody></table>`,
+        question: "Nilailah kebenaran (Benar/Salah) 5 pernyataan interpretasi data dan konsep kerja enzim katalase tersebut!",
+        statements: [
+          "Enzim katalase bekerja optimum pada suhu 37°C yang ditunjukkan oleh gelembung gas paling banyak (++++) dan bara api menyala terang.",
+          "Gelembung gas yang terbentuk dan membuat bara api menyala adalah gas oksigen (O₂) hasil penguraian H₂O₂ menjadi air dan oksigen.",
+          "Pada suhu 10°C, aktivitas enzim menurun karena energi kinetik rendah membuat enzim tidak aktif sementara dan masih dapat aktif kembali jika suhunya dinaikkan ke 37°C.",
+          "Pada suhu 70°C, tidak terbentuk gelembung gas karena enzim katalase mengalami denaturasi akibat kerusakan struktur protein enzim oleh panas tinggi.",
+          "Apabila ekstrak hati yang sudah dipanaskan pada suhu 70°C didinginkan kembali ke suhu 37°C, aktivitas enzim katalasenya akan kembali pulih menghasilkan gelembung ++++."
+        ],
+        answer: ["B", "B", "B", "B", "S"],
+        bahas: "1) BENAR.\n2) BENAR (2 H₂O₂ → 2 H₂O + O₂).\n3) BENAR (suhu dingin hanya menonaktifkan enzim secara reversibel).\n4) BENAR.\n5) SALAH (denaturasi akibat suhu tinggi 70°C bersifat permanen/ireversibel sehingga enzim tidak dapat pulih lagi meskipun didinginkan)."
+      },
+      {
+        no: 25, type: "PGK_BS", cog: "C4 • L2", topic: "Perbedaan DNA dan RNA",
+        narasi: "Di dalam sel terdapat dua jenis utama asam nukleat penyimpan dan pelaksana informasi genetik, yaitu DNA (Deoxyribonucleic Acid) dan RNA (Ribonucleic Acid).",
+        question: "Nilailah kebenaran (Benar/Salah) 5 pernyataan mengenai perbedaan DNA dan RNA berikut!",
+        statements: [
+          "Gula pentosa penyusun nukleotida DNA adalah deoksiribosa, sedangkan penyusun RNA adalah ribosa.",
+          "Basa nitrogen kelompok pirimidin pada DNA adalah sitosin (C) dan timin (T), sedangkan pada RNA adalah sitosin (C) dan urasil (U).",
+          "Struktur molekul DNA umumnya berupa rantai ganda berpilin (double helix), sedangkan RNA umumnya berupa rantai tunggal.",
+          "Kadar DNA di dalam sel selalu berubah-ubah drastis mengikuti kecepatan sintesis protein, sedangkan kadar RNA selalu konstan sepanjang hidup sel.",
+          "DNA terutama berada di dalam nukleus (serta mitokondria dan kloroplas), sedangkan RNA tersebar di nukleus, sitoplasma, maupun ribosom."
+        ],
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (terbalik: kadar DNA dalam sel relatif konstan, sedangkan kadar RNA berfluktuasi sesuai kebutuhan sintesis protein).\n5) BENAR."
+      },
+      {
+        no: 26, type: "PGK_CHECK", cog: "C4 • L3", topic: "Enzim dan Mekanisme Replikasi DNA",
+        narasi: "Sebelum sel membelah pada fase S, molekul DNA harus bereplikasi secara tepat dengan bantuan beberapa enzim spesifik.",
+        question: "Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai enzim dan mekanisme replikasi DNA! (Pilih 3 jawaban yang benar)",
+        options: [
+          "Enzim helikase berperan membuka pilinan rantai ganda DNA dengan cara memutus ikatan hidrogen di antara pasangan basa nitrogen pada garpu replikasi.",
+          "Enzim DNA polimerase hanya dapat menyintesis untai DNA baru dalam arah 5' → 3', sehingga terbentuk untai kontinu (leading strand) dan untai terputus-putus berupa fragmen Okazaki (lagging strand).",
+          "Enzim DNA ligase bertugas menyambung celah ikatan fosfodiester antarfragmen Okazaki pada untai lagging strand menjadi rantai DNA utuh.",
+          "Enzim RNA primase berfungsi menghentikan replikasi dengan memotong ikatan peptida antar asam amino.",
+          "Kedua untai DNA baru disintesis secara kontinu dalam arah 3' → 5' tanpa membutuhkan primer maupun DNA cetakan."
+        ],
+        answer: [0, 1, 2],
+        bahas: "Opsi 1 (helikase membuka garpu replikasi), opsi 2 (DNA polimerase arah 5' → 3' membentuk leading & lagging strand), dan opsi 3 (DNA ligase menyambung fragmen Okazaki) adalah mekanisme replikasi DNA yang benar."
+      },
+      {
+        no: 27, type: "PGK_CHECK", cog: "C4 • L3", topic: "Karakteristik Fermentasi Asam Laktat & Alkohol",
+        narasi: "Fermentasi asam laktat (seperti pada sel otot dan bakteri <i>Lactobacillus</i>) dan fermentasi alkohol (seperti pada ragi <i>Saccharomyces cerevisiae</i>) adalah dua jalur respirasi anaerob yang penting.",
+        question: "Pilihlah seluruh karakteristik berikut yang <b>BERLAKU PADA KEDUANYA</b> (baik fermentasi asam laktat maupun fermentasi alkohol)! (Pilih 3 jawaban yang benar)",
+        options: [
+          "Berlangsung secara anaerob di dalam sitoplasma tanpa menggunakan oksigen sebagai akseptor elektron terakhir.",
+          "Diawali oleh tahap glikolisis yang menguraikan 1 molekul glukosa menjadi 2 asam piruvat, 2 ATP bersih, dan 2 NADH.",
+          "Memerlukan reaksi reduksi terhadap asam piruvat atau turunannya untuk meregenerasi NAD⁺ dari NADH agar glikolisis tetap berjalan.",
+          "Sama-sama melepaskan gas karbon dioksida (CO₂) sebagai produk sampingan pada setiap reaksi.",
+          "Menghasilkan total energi bersih sebesar 36–38 ATP untuk setiap 1 molekul glukosa."
+        ],
+        answer: [0, 1, 2],
+        bahas: "Karakteristik yang sama-sama dimiliki fermentasi asam laktat dan alkohol adalah opsi 1 (anaerob di sitoplasma), opsi 2 (diawali glikolisis), dan opsi 3 (regenerasi NAD⁺ dari NADH). Pelepasan CO₂ hanya terjadi pada fermentasi alkohol (opsi 4 salah), dan keduanya hanya menghasilkan 2 ATP bersih (opsi 5 salah)."
+      },
+      {
+        no: 28, type: "PGK_CHECK", cog: "C4 • L3", topic: "Aliran Elektron Siklik Fotosintesis",
+        narasi: "Pada reaksi terang fotosintesis, selain aliran elektron nonsiklik, tumbuhan juga dapat menjalankan lintasan <b>aliran elektron siklik</b> seperti ditunjukkan pada diagram berikut:" + SVG_BIO_Q28,
+        question: "Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai karakteristik aliran elektron siklik tersebut! (Pilih 3 jawaban yang benar)",
+        options: [
+          "Aliran elektron siklik hanya melibatkan Fotosistem I (P700), di mana elektron yang tereksitasi akan kembali lagi ke pusat reaksi P700.",
+          "Perpindahan elektron melalui kompleks sitokrom memompa ion H⁺ untuk menyintesis energi kimia berupa ATP saja.",
+          "Pada aliran elektron siklik tidak terjadi fotolisis air sehingga tidak menghasilkan gas oksigen (O₂) maupun NADPH.",
+          "Aliran elektron siklik melibatkan kerja Fotosistem II (P680) dan menghasilkan NADPH serta gas O₂ dalam jumlah besar.",
+          "Aliran elektron siklik terjadi di dalam stroma untuk memfiksasi CO₂ secara langsung tanpa cahaya."
+        ],
+        answer: [0, 1, 2],
+        bahas: "Fotofosforilasi siklik hanya menggunakan Fotosistem I (P700) (opsi 1), menghasilkan ATP saja lewat kemiosmosis kompleks sitokrom (opsi 2), dan tidak melakukan fotolisis air sehingga tidak membebaskan O₂ maupun menghasilkan NADPH (opsi 3)."
+      },
+      {
+        no: 29, type: "PGK_CHECK", cog: "C4 • L3", topic: "Hubungan DNA, RNA, dan Protein",
+        narasi: "Aliran informasi genetik di dalam sel menghubungkan DNA, berbagai jenis RNA, dan sintesis protein fungsional.",
+        question: "Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai hubungan DNA, RNA, dan protein dalam sintesis protein! (Pilih 3 jawaban yang benar)",
+        options: [
+          "Urutan basa nitrogen pada rantai DNA menyimpan kode genetik yang menentukan urutan asam amino penyusun protein.",
+          "Molekul mRNA berfungsi membawa salinan kode genetik (kodon) dari DNA di dalam nukleus menuju ribosom di sitoplasma.",
+          "Molekul tRNA dan rRNA (ribosom) berperan menerjemahkan kodon mRNA dengan merangkai asam amino spesifik melalui ikatan peptida membentuk polipeptida/protein.",
+          "Protein yang sudah terbentuk di ribosom akan ditranskripsi kembali menjadi untai DNA baru untuk menggantikan kromosom induk.",
+          "Urutan basa nitrogen pada mRNA tidak memiliki hubungan sama sekali dengan jenis asam amino yang dirangkai pada protein."
+        ],
+        answer: [0, 1, 2],
+        bahas: "Hubungan fungsional dalam Dogma Sentral Biologi: DNA menyimpan instruksi genetik (opsi 1), mRNA menyalin dan membawa pesan kodon ke ribosom (opsi 2), serta tRNA dan ribosom (rRNA) menerjemahkan kodon menjadi rangkaian asam amino penyusun protein (opsi 3)."
+      },
+      {
+        no: 30, type: "PGK_CHECK", cog: "C4 • L3", topic: "Persilangan Uji Tanaman Jagung (TtUu × ttuu)",
+        narasi: "Dilakukan persilangan antara tanaman jagung berbatang tinggi berbiji ungu heterozigot ganda (<b>TtUu</b>) dengan tanaman jagung berbatang pendek berbiji putih homozigot resesif (<b>ttuu</b>). Diketahui gen <b>T</b> (tinggi) dominan penuh atas <b>t</b> (pendek), dan gen <b>U</b> (biji ungu) dominan penuh atas <b>u</b> (biji putih).",
+        question: "Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai macam gamet dan peluang fenotipe keturunan dari persilangan tersebut! (Pilih 3 jawaban yang benar)",
+        options: [
+          "Induk heterozigot TtUu membentuk 4 macam gamet sama banyak yaitu TU, Tu, tU, dan tu, sedangkan induk ttuu hanya membentuk 1 macam gamet yaitu tu.",
+          "Peluang munculnya keturunan tanaman jagung berbatang tinggi berbiji ungu (TtUu) adalah 25% (1/4).",
+          "Rasio fenotipe keturunannya adalah 1 : 1 : 1 : 1 (masing-masing 25% tinggi-ungu, tinggi-putih, pendek-ungu, dan pendek-putih).",
+          "Peluang munculnya keturunan tanaman berbatang pendek berbiji putih (ttuu) adalah 50%.",
+          "Persilangan tersebut menghasilkan rasio fenotipe 9 : 3 : 3 : 1 karena kedua induk sama-sama heterozigot."
+        ],
+        answer: [0, 1, 2],
+        bahas: `Persilangan uji (<i>testcross</i>) <b>TtUu &times; ttuu</b>:<br/>• Gamet TtUu: <b>TU, Tu, tU, tu</b> (4 macam); Gamet ttuu: <b>tu</b> (1 macam) (<b>Opsi 1 benar</b>).<br/>• Keturunan: 1 TtUu (tinggi-ungu 25%), 1 Ttuu (tinggi-putih 25%), 1 ttUu (pendek-ungu 25%), 1 ttuu (pendek-putih 25%) (<b>Opsi 2 dan 3 benar</b>).`
+      }
+    ];
+
     /* ============================================================
        4. DAFTAR MATA PELAJARAN (OTOMATIS DARI NAMA FILE ASLI)
     ============================================================ */
     const SUBJECTS = [
-      {
-        id: "mtk_tl",
-        sourceFile: "mtk tl.html",
-        name: formatSubjectName("mtk tl.html"),
-        subtitle: "Kelas XII/F • Limit Fungsi Aljabar & Trigonometri, Ketakhinggaan, Turunan & Aplikasi",
-        formats: "PG, Benar/Salah, PG Kompleks",
-        questions: MTK_TL_QUESTIONS,
-        iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></svg>`
-      },
-      {
-        id: "ski",
-        sourceFile: "sas ski.html",
-        name: formatSubjectName("sas ski.html"),
-        subtitle: "Kelas XII / Fase F • Teori Masuknya Islam, Kerajaan Islam Nusantara & Dakwah Kultural",
-        formats: "PG, Benar/Salah, PG Kompleks",
-        questions: SKI_QUESTIONS,
-        iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 9.75 9.75 0 0 1-9-9Z"/><path d="M17 4v4"/><path d="M15 6h4"/></svg>`
-      },
       {
         id: "ekonomi",
         sourceFile: "sas ekonomi.html",
@@ -4068,6 +3445,15 @@
         formats: "PG, Benar/Salah, Checklist",
         questions: B_ARAB_QUESTIONS,
         iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+      },
+      {
+        id: "biologi",
+        sourceFile: "biologi.html",
+        name: formatSubjectName("biologi.html"),
+        subtitle: "Kelas XII • Enzim, Metabolisme, Substansi Genetika, Sintesis Protein & Hereditas",
+        formats: "PG, Benar/Salah, PG Kompleks",
+        questions: BIOLOGI_QUESTIONS,
+        iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>`
       }
     ];
 
