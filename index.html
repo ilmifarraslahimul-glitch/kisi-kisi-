@@ -676,7 +676,7 @@
       max-width: 62ch;
     }
 
-    /* Section header */
+    /* Section header & Last Exam badge */
     .section-head {
       display: flex;
       flex-wrap: wrap;
@@ -686,11 +686,34 @@
       margin-bottom: 20px;
     }
 
+    .section-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
     .section-head h2 {
       font-family: var(--font-serif);
       font-size: clamp(1.45rem, 2.8vw, 1.85rem);
       font-weight: 700;
       line-height: 1.2;
+    }
+
+    .last-exam-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border-strong);
     }
 
     .section-head p {
@@ -921,10 +944,10 @@
       line-height: 1.75;
     }
 
-    /* Data Table (Ekonomi & Biologi), Code Sequence (Biologi), Arabic RTL (B. Arab), Visual SVG */
+    /* Data Table (Ekonomi), Chem Block & Fractions (Kimia), Visual SVG */
     .data-table {
       width: 100%;
-      max-width: 580px;
+      max-width: 560px;
       border-collapse: collapse;
       margin: 12px auto;
       background: var(--surface);
@@ -947,42 +970,42 @@
       font-weight: 700;
     }
 
-    .code-seq {
-      font-family: 'Consolas', 'Courier New', monospace;
-      font-weight: 700;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      padding: 8px 14px;
-      border-radius: 8px;
-      display: inline-block;
-      margin: 6px 0;
-      letter-spacing: 0.6px;
-      color: var(--text);
-    }
-
-    .arab {
-      direction: rtl;
-      text-align: right;
-      font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
-      font-size: 1.38rem;
-      line-height: 2.1;
-      color: var(--text);
+    .chem-block {
+      display: block;
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      padding: 10px 14px;
-      margin: 8px 0;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-family: 'Cambria Math', 'Segoe UI', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 2.1;
+      color: var(--text);
+      overflow-x: auto;
     }
 
-    .arab-inline {
-      direction: rtl;
-      unicode-bidi: isolate;
-      font-family: 'Amiri', 'Traditional Arabic', serif;
-      font-size: 1.18rem;
-      font-weight: 600;
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 5px;
+      line-height: 1.2;
+      font-size: 0.94em;
     }
 
-    /* Visual Box agar SVG Biologi tetap jelas di Light maupun Dark Mode */
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 6px 2px;
+      text-align: center;
+    }
+
+    .frac .den {
+      padding: 2px 6px 0;
+      text-align: center;
+    }
+
+    /* Visual Box agar SVG Kimia tetap jelas di Light maupun Dark Mode */
     .visual-box {
       background: #ffffff;
       color: #0f172a;
@@ -997,7 +1020,7 @@
       margin-top: 10px;
       font-size: 0.84rem;
       color: #334155;
-      background: #f7fee7;
+      background: #eff6ff;
       padding: 8px 12px;
       border-radius: 8px;
       text-align: left;
@@ -1673,7 +1696,10 @@
       <!-- RINGKASAN MATA PELAJARAN -->
       <div class="section-head">
         <div>
-          <h2>Pilih Mata Pelajaran</h2>
+          <div class="section-title-row">
+            <h2>Pilih Mata Pelajaran</h2>
+            <span class="last-exam-badge">Last Exam</span>
+          </div>
           <p>Pilih mata pelajaran yang tersedia untuk mulai mengerjakan atau melanjutkan progres.</p>
         </div>
         <button class="btn btn-sm" onclick="navigate('subjects')">Lihat Semua →</button>
@@ -1685,7 +1711,10 @@
     <section id="view-subjects" class="view">
       <div class="section-head">
         <div>
-          <h2>Pilih Mata Pelajaran</h2>
+          <div class="section-title-row">
+            <h2>Pilih Mata Pelajaran</h2>
+            <span class="last-exam-badge">Last Exam</span>
+          </div>
           <p>Seluruh bank soal terintegrasi otomatis dari file mata pelajaran Anda.</p>
         </div>
       </div>
@@ -1940,182 +1969,18 @@
     }
 
     /* ============================================================
-       2. SVG VISUAL DARI biologi.html
+       2. HELPER RUMUS & SVG DARI sas kimia.html
     ============================================================ */
-    const SVG_BIO_Q1 = `
-      <div class="visual-box">
-        <svg width="490" height="205" viewBox="0 0 490 205" style="width:100%; max-width:490px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arrBio1" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
-              <path d="M0,0 L0,7 L8,3.5 z" fill="#3f6212"/>
-            </marker>
-          </defs>
-          <rect x="10" y="10" width="470" height="88" rx="10" fill="#f7fee7" stroke="#bef264"/>
-          <text x="22" y="29" font-size="11" font-weight="bold" fill="#1a2e05">Percobaan 1: Enzim X + Substrat A</text>
-          <path d="M 35 42 L 105 42 L 105 85 L 35 85 Z" fill="#3f6212" stroke="#1a2e05" stroke-width="1.5"/>
-          <polygon points="75,42 105,63 75,85" fill="#f7fee7"/>
-          <text x="55" y="68" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">Enzim X</text>
-          <text x="122" y="68" font-size="15" font-weight="bold" fill="#1a2e05">+</text>
-          <polygon points="145,42 175,63 145,85" fill="#0d9488" stroke="#115e59" stroke-width="1.4"/>
-          <text x="160" y="94" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#115e59">Substrat A</text>
-          <line x1="190" y1="63" x2="225" y2="63" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio1)"/>
-          <path d="M 240 42 L 310 42 L 310 85 L 240 85 Z" fill="#3f6212"/>
-          <polygon points="280,42 310,63 280,85" fill="#0d9488"/>
-          <text x="275" y="95" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#3f6212">Kompleks E-S</text>
-          <line x1="322" y1="63" x2="355" y2="63" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio1)"/>
-          <rect x="368" y="45" width="28" height="32" rx="6" fill="#99f6e4" stroke="#0d9488"/>
-          <circle cx="422" cy="61" r="14" fill="#ccfbf1" stroke="#0d9488"/>
-          <text x="405" y="93" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#115e59">Terbentuk Produk</text>
+    const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
 
-          <rect x="10" y="108" width="470" height="88" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-          <text x="22" y="127" font-size="11" font-weight="bold" fill="#334155">Percobaan 2: Enzim X + Substrat B</text>
-          <path d="M 35 140 L 105 140 L 105 183 L 35 183 Z" fill="#3f6212" stroke="#1a2e05" stroke-width="1.5"/>
-          <polygon points="75,140 105,161 75,183" fill="#f8fafc"/>
-          <text x="55" y="166" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">Enzim X</text>
-          <text x="122" y="166" font-size="15" font-weight="bold" fill="#334155">+</text>
-          <circle cx="162" cy="161" r="19" fill="#64748b" stroke="#334155" stroke-width="1.4"/>
-          <text x="162" y="191" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">Substrat B</text>
-          <line x1="195" y1="161" x2="238" y2="161" stroke="#475569" stroke-width="2.2" marker-end="url(#arrBio1)"/>
-          <rect x="252" y="140" width="212" height="44" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
-          <text x="358" y="159" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Tidak Berikatan di Sisi Aktif</text>
-          <text x="358" y="175" text-anchor="middle" font-size="10" fill="#475569">Tidak Ada Reaksi / Tanpa Produk</text>
-        </svg>
-        <div class="visual-caption"><b>Keterangan Gambar:</b> Enzim X memiliki sisi aktif berbentuk cekungan segitiga lancip; bereaksi aktif dengan Substrat A namun gagal mengolah Substrat B yang berbentuk bulat.</div>
-      </div>
-    `;
+    const SVG_ELEKTROLISIS_SERI = `<div class="visual-box"><svg width="620" height="270" viewBox="0 0 620 270" style="width:100%; max-width:620px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="620" height="270" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><rect x="245" y="14" width="130" height="36" rx="8" fill="#0f172a"/><text x="310" y="30" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#99f6e4">SUMBER ARUS DC</text><text x="262" y="43" font-size="12" font-weight="bold" fill="#38bdf8">+</text><text x="352" y="43" font-size="12" font-weight="bold" fill="#a7f3d0">−</text><polyline points="245,32 105,32 105,95" fill="none" stroke="#1e40af" stroke-width="2.5"/><polyline points="375,32 515,32 515,95" fill="none" stroke="#0d9488" stroke-width="2.5"/><polyline points="195,95 195,58 425,58 425,95" fill="none" stroke="#334155" stroke-width="2.5"/><rect x="292" y="47" width="36" height="22" rx="11" fill="#ffffff" stroke="#1e40af" stroke-width="2"/><text x="310" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">A</text><rect x="55" y="105" width="190" height="130" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/><rect x="57" y="135" width="186" height="98" rx="6" fill="#e0f2fe"/><rect x="94" y="92" width="22" height="115" rx="3" fill="#475569"/><rect x="184" y="92" width="22" height="115" rx="3" fill="#475569"/><rect x="181" y="150" width="28" height="58" rx="3" fill="#0284c7" opacity="0.65"/><text x="105" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">Anode (+)</text><text x="195" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">Katode (−)</text><text x="150" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c4a6e">Larutan CuSO₄</text><text x="150" y="183" text-anchor="middle" font-size="10.5" fill="#1e293b">Endapan Cu = 6,35 g</text><text x="150" y="254" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">SEL I (CuSO₄)</text><rect x="375" y="105" width="190" height="130" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/><rect x="377" y="135" width="186" height="98" rx="6" fill="#ccfbf1"/><rect x="414" y="92" width="22" height="115" rx="3" fill="#475569"/><rect x="504" y="92" width="22" height="115" rx="3" fill="#475569"/><rect x="501" y="150" width="28" height="58" rx="3" fill="#64748b" opacity="0.75"/><text x="425" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">Anode (+)</text><text x="515" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">Katode (−)</text><text x="470" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="#115e59">Larutan AgNO₃</text><text x="470" y="183" text-anchor="middle" font-size="10.5" fill="#1e293b">Endapan Ag = ... g</text><text x="470" y="254" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">SEL II (AgNO₃)</text></svg><div class="visual-caption"><b>Penjelasan Gambar:</b> Dua sel elektrolisis (Sel I berisi larutan CuSO₄ dan Sel II berisi larutan AgNO₃) dirangkai seri sehingga dilalui jumlah muatan listrik (Faraday) yang sama persis.</div></div>`;
 
-    const SVG_BIO_Q3 = `
-      <div class="visual-box">
-        <svg width="430" height="235" viewBox="0 0 430 235" style="width:100%; max-width:430px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arrBio3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L7,3 z" fill="#1a2e05"/>
-            </marker>
-          </defs>
-          <line x1="65" y1="42" x2="375" y2="42" stroke="#e2e8f0" stroke-dasharray="4 3"/>
-          <line x1="65" y1="116" x2="375" y2="116" stroke="#e2e8f0" stroke-dasharray="4 3"/>
-          <line x1="230" y1="42" x2="230" y2="190" stroke="#94a3b8" stroke-dasharray="4 3"/>
-          <line x1="50" y1="190" x2="392" y2="190" stroke="#1a2e05" stroke-width="1.8" marker-end="url(#arrBio3)"/>
-          <line x1="65" y1="205" x2="65" y2="20" stroke="#1a2e05" stroke-width="1.8" marker-end="url(#arrBio3)"/>
-          <text x="396" y="194" font-size="11.5" font-weight="bold" fill="#1a2e05">Suhu (°C)</text>
-          <text x="20" y="16" font-size="11" font-weight="bold" fill="#1a2e05">Aktivitas Enzim (%)</text>
-          <path d="M 65 182 Q 140 160 185 98 Q 212 50 230 42 Q 252 44 275 118 Q 295 178 320 190"
-                fill="none" stroke="#3f6212" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="110" cy="166" r="4" fill="#0d9488"/>
-          <circle cx="230" cy="42" r="5" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
-          <circle cx="320" cy="190" r="4" fill="#475569"/>
-          <text x="65" y="206" text-anchor="middle" font-size="10.5" fill="#475569">0</text>
-          <text x="110" y="206" text-anchor="middle" font-size="10.5" fill="#475569">10</text>
-          <text x="155" y="206" text-anchor="middle" font-size="10.5" fill="#475569">20</text>
-          <text x="230" y="206" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a2e05">37</text>
-          <text x="275" y="206" text-anchor="middle" font-size="10.5" fill="#475569">48</text>
-          <text x="320" y="206" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#475569">60</text>
-          <text x="57" y="46" text-anchor="end" font-size="10.5" font-weight="bold" fill="#1a2e05">100%</text>
-          <text x="57" y="120" text-anchor="end" font-size="10.5" fill="#475569">50%</text>
-          <text x="230" y="31" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f766e">Puncak Optimum (37°C)</text>
-          <text x="322" y="128" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Denaturasi</text>
-        </svg>
-        <div class="visual-caption"><b>Keterangan Grafik:</b> Kurva hubungan suhu (°C) terhadap persentase aktivitas enzim tubuh manusia dengan puncak aktivitas pada suhu 37°C.</div>
-      </div>
-    `;
+    const SVG_SEL_VOLTA = `<div class="visual-box"><svg width="620" height="275" viewBox="0 0 620 275" style="width:100%; max-width:620px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="620" height="275" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><polyline points="115,92 115,40 275,40" fill="none" stroke="#1e40af" stroke-width="2.8"/><polyline points="345,40 505,40 505,92" fill="none" stroke="#1e40af" stroke-width="2.8"/><polygon points="200,40 188,34 188,46" fill="#1e40af"/><polygon points="435,40 423,34 423,46" fill="#1e40af"/><text x="195" y="28" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e40af">Aliran Elektron (e⁻)</text><text x="430" y="28" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e40af">Aliran Elektron (e⁻)</text><circle cx="310" cy="40" r="26" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/><text x="310" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">V</text><text x="310" y="51" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#15803d">+1,10 V</text><rect x="55" y="108" width="185" height="132" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/><rect x="57" y="142" width="181" height="96" rx="6" fill="#e2e8f0"/><rect x="102" y="92" width="26" height="122" rx="3" fill="#64748b" stroke="#334155"/><text x="115" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Zn (−)</text><text x="148" y="218" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Larutan ZnSO₄</text><text x="148" y="256" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">Ruang Anode (Oksidasi)</text><rect x="380" y="108" width="185" height="132" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/><rect x="382" y="142" width="181" height="96" rx="6" fill="#bae6fd"/><rect x="492" y="92" width="26" height="122" rx="3" fill="#0284c7" stroke="#0c4a6e"/><text x="505" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Cu (+)</text><text x="472" y="218" text-anchor="middle" font-size="11" font-weight="bold" fill="#0c4a6e">Larutan CuSO₄</text><text x="472" y="256" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">Ruang Katode (Reduksi)</text><path d="M 195 190 L 195 102 Q 195 82, 220 82 L 400 82 Q 425 82, 425 102 L 425 190 L 400 190 L 400 107 L 220 107 L 220 190 Z" fill="#fef9c3" stroke="#eab308" stroke-width="1.8"/><text x="310" y="99" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#713f12">Jembatan Garam (KNO₃)</text><text x="242" y="128" font-size="9.5" font-weight="bold" fill="#334155">← NO₃⁻</text><text x="348" y="128" font-size="9.5" font-weight="bold" fill="#0369a1">K⁺ →</text></svg><div class="visual-caption"><b>Penjelasan Gambar:</b> Rangkaian sel Volta terdiri dari elektrode Zn dalam larutan ZnSO₄, elektrode Cu dalam larutan CuSO₄, jembatan garam berisi KNO₃, dan voltmeter menunjukkan +1,10 V.</div></div>`;
 
-    const SVG_BIO_Q18 = `
-      <div class="visual-box">
-        <svg width="360" height="175" viewBox="0 0 360 175" style="width:100%; max-width:360px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="12" width="320" height="150" rx="10" fill="#f7fee7" stroke="#bef264"/>
-          <text x="180" y="32" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a2e05">Struktur Kromosom pada Tahap Metafase</text>
-          <rect x="155" y="44" width="16" height="28" rx="8" fill="#3f6212"/>
-          <rect x="185" y="44" width="16" height="28" rx="8" fill="#3f6212"/>
-          <rect x="155" y="84" width="16" height="62" rx="8" fill="#3f6212"/>
-          <rect x="185" y="84" width="16" height="62" rx="8" fill="#3f6212"/>
-          <ellipse cx="178" cy="78" rx="22" ry="8" fill="#0d9488" stroke="#115e59" stroke-width="1.5"/>
-          <line x1="210" y1="58" x2="245" y2="58" stroke="#475569"/>
-          <text x="250" y="61" font-size="10.5" font-weight="bold" fill="#1a2e05">Lengan pendek (p)</text>
-          <line x1="205" y1="78" x2="245" y2="78" stroke="#0d9488"/>
-          <text x="250" y="82" font-size="10.5" font-weight="bold" fill="#0f766e">Sentromer (agak ke ujung)</text>
-          <line x1="210" y1="115" x2="245" y2="115" stroke="#475569"/>
-          <text x="250" y="119" font-size="10.5" font-weight="bold" fill="#1a2e05">Lengan panjang (q)</text>
-          <text x="88" y="96" text-anchor="middle" font-size="10" fill="#475569">Kromatid</text>
-          <text x="88" y="110" text-anchor="middle" font-size="10" fill="#475569">saudara</text>
-          <line x1="116" y1="100" x2="150" y2="100" stroke="#64748b"/>
-        </svg>
-        <div class="visual-caption"><b>Keterangan Gambar:</b> Sentromer terletak agak jauh dari bagian tengah sehingga membagi kromosom menjadi satu lengan pendek (p) dan satu lengan panjang (q) yang jelas tidak sama panjang (menyerupai huruf L/J saat anafase).</div>
-      </div>
-    `;
-
-    const SVG_BIO_Q22 = `
-      <div class="visual-box">
-        <svg width="500" height="205" viewBox="0 0 500 205" style="width:100%; max-width:500px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arrBio22" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
-              <path d="M0,0 L0,7 L8,3.5 z" fill="#3f6212"/>
-            </marker>
-          </defs>
-          <rect x="12" y="14" width="185" height="175" rx="14" fill="#ecfccb" stroke="#3f6212" stroke-width="1.8" stroke-dasharray="6 3"/>
-          <text x="104" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a2e05">NUKLEUS (Transkripsi)</text>
-          <rect x="30" y="48" width="148" height="32" rx="6" fill="#ffffff" stroke="#3f6212"/>
-          <text x="104" y="68" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a2e05">DNA Cetakan (3'→5')</text>
-          <line x1="104" y1="82" x2="104" y2="106" stroke="#3f6212" stroke-width="2" marker-end="url(#arrBio22)"/>
-          <text x="150" y="98" font-size="9" font-weight="bold" fill="#3f6212">RNA Polimerase</text>
-          <rect x="30" y="112" width="148" height="30" rx="6" fill="#0d9488"/>
-          <text x="104" y="131" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">mRNA (Kodon)</text>
-          <text x="104" y="168" text-anchor="middle" font-size="9.5" fill="#334155">Keluar lewat pori nukleus</text>
-
-          <line x1="199" y1="127" x2="235" y2="127" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arrBio22)"/>
-
-          <rect x="242" y="14" width="246" height="175" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
-          <text x="365" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#115e59">SITOPLASMA / RIBOSOM (Translasi)</text>
-          <ellipse cx="365" cy="122" rx="95" ry="42" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
-          <text x="365" y="156" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#115e59">Ribosom (rRNA)</text>
-          <rect x="275" y="114" width="180" height="22" rx="4" fill="#0d9488"/>
-          <text x="365" y="129" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">mRNA: AUG - GCU - UAC - UAG</text>
-          <rect x="330" y="68" width="70" height="34" rx="6" fill="#ffffff" stroke="#3f6212" stroke-width="1.5"/>
-          <text x="365" y="83" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1a2e05">tRNA</text>
-          <text x="365" y="96" text-anchor="middle" font-size="8.8" fill="#3f6212">(Antikodon)</text>
-          <circle cx="365" cy="52" r="10" fill="#3f6212"/>
-          <text x="415" y="56" font-size="9.5" font-weight="bold" fill="#1a2e05">Asam Amino → Polipeptida</text>
-        </svg>
-        <div class="visual-caption"><b>Keterangan Ilustrasi:</b> Alur Dogma Sentral sintesis protein dari DNA menjadi mRNA di dalam nukleus (transkripsi) hingga penerjemahan kodon oleh tRNA di ribosom menjadi rantai polipeptida (translasi).</div>
-      </div>
-    `;
-
-    const SVG_BIO_Q28 = `
-      <div class="visual-box">
-        <svg width="470" height="180" viewBox="0 0 470 180" style="width:100%; max-width:470px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arrBio28" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto">
-              <path d="M0,0 L0,7 L8,3.5 z" fill="#3f6212"/>
-            </marker>
-          </defs>
-          <rect x="25" y="95" width="115" height="58" rx="10" fill="#3f6212"/>
-          <text x="82" y="120" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">Fotosistem I</text>
-          <text x="82" y="138" text-anchor="middle" font-size="10.5" fill="#d9f99d">(P700)</text>
-          <path d="M 30 35 L 55 92" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrBio28)"/>
-          <text x="36" y="27" font-size="10" font-weight="bold" fill="#0f766e">Energi Cahaya</text>
-          <rect x="115" y="22" width="110" height="36" rx="8" fill="#ecfccb" stroke="#3f6212" stroke-width="1.5"/>
-          <text x="170" y="44" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a2e05">Akseptor Primer</text>
-          <line x1="100" y1="94" x2="145" y2="62" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio28)"/>
-          <text x="108" y="74" font-size="10" font-weight="bold" fill="#3f6212">e⁻</text>
-          <rect x="260" y="22" width="76" height="36" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
-          <text x="298" y="44" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0c4a6e">Fd</text>
-          <line x1="227" y1="40" x2="255" y2="40" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio28)"/>
-          <rect x="255" y="102" width="120" height="44" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/>
-          <text x="315" y="122" text-anchor="middle" font-size="10" font-weight="bold" fill="#115e59">Kompleks Sitokrom</text>
-          <text x="315" y="137" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f766e">→ Menghasilkan ATP</text>
-          <line x1="304" y1="58" x2="312" y2="96" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio28)"/>
-          <rect x="170" y="110" width="52" height="30" rx="6" fill="#f1f5f9" stroke="#64748b"/>
-          <text x="196" y="129" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Pc</text>
-          <line x1="252" y1="125" x2="226" y2="125" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio28)"/>
-          <line x1="168" y1="125" x2="145" y2="125" stroke="#3f6212" stroke-width="2.2" marker-end="url(#arrBio28)"/>
-          <text x="424" y="75" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">Tanpa Fotolisis H₂O</text>
-          <text x="424" y="92" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">Tanpa NADPH &amp; O₂</text>
-        </svg>
-        <div class="visual-caption"><b>Keterangan Diagram:</b> Alur perputaran elektron pada fotofosforilasi siklik di membran tilakoid kloroplas.</div>
-      </div>
-    `;
+    const SVG_DIAGRAM_LARUTAN = `<div class="visual-box"><svg width="600" height="230" viewBox="0 0 600 230" style="width:100%; max-width:600px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="600" height="230" rx="12" fill="#0f172a"/><rect x="14" y="12" width="572" height="44" rx="8" fill="rgba(255,255,255,0.1)"/><text x="300" y="31" text-anchor="middle" font-size="14" font-weight="bold" fill="#fef08a">DIAGRAM KOMPOSISI LARUTAN GARAM ALAMI</text><text x="300" y="48" text-anchor="middle" font-size="10.5" fill="#bae6fd">Sampel Air Garam Alami (NaCl dalam Pelarut Air Murni, α = 1)</text><rect x="14" y="68" width="180" height="146" rx="10" fill="#ffffff"/><text x="104" y="92" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e40af">PELARUT AIR (H₂O)</text><text x="104" y="126" text-anchor="middle" font-size="22" font-weight="bold" fill="#0284c7">900 g</text><text x="104" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Setara 50 mol H₂O</text><text x="104" y="172" text-anchor="middle" font-size="10.5" fill="#64748b">(Mr H₂O = 18 g/mol)</text><text x="104" y="196" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Massa Pelarut = 0,9 kg</text><rect x="208" y="68" width="184" height="146" rx="10" fill="#ffffff"/><text x="300" y="92" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f766e">ZAT TERLARUT (NaCl)</text><text x="300" y="126" text-anchor="middle" font-size="22" font-weight="bold" fill="#0d9488">29,25 g</text><text x="300" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Setara 0,5 mol NaCl</text><text x="300" y="172" text-anchor="middle" font-size="10.5" fill="#64748b">(Mr NaCl = 58,5 g/mol)</text><text x="300" y="196" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d">Elektrolit Kuat (i = 2)</text><rect x="406" y="68" width="180" height="146" rx="10" fill="#ffffff"/><text x="496" y="92" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#4338ca">ION TERIONISASI</text><rect x="422" y="106" width="148" height="32" rx="6" fill="#dbeafe"/><text x="496" y="126" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">Ion Na⁺ = 0,5 mol</text><rect x="422" y="146" width="148" height="32" rx="6" fill="#dcfce7"/><text x="496" y="166" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">Ion Cl⁻ = 0,5 mol</text><text x="496" y="198" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Total Partikel = 1,0 mol ion</text></svg><div class="visual-caption"><b>Penjelasan Diagram:</b> Larutan garam alami tersusun atas 900 g air (50 mol H₂O) dan 29,25 g NaCl (0,5 mol) yang terionisasi sempurna menghasilkan 0,5 mol ion Na⁺ dan 0,5 mol ion Cl⁻.</div></div>`;
 
     /* ============================================================
-       3. BANK SOAL TERINTEGRASI (EKONOMI, B. ARAB, BIOLOGI)
+       3. BANK SOAL TERINTEGRASI (EKONOMI, PKN, KIMIA)
     ============================================================ */
     const EKONOMI_QUESTIONS = [
       {
@@ -2510,917 +2375,899 @@
       }
     ];
 
-    const B_ARAB_QUESTIONS = [
+    const PKN_QUESTIONS = [
       {
-        no: 1, type: "PG", cog: "C2", topic: "Peradaban Islam • Sejarah Awal Peradaban Islam",
-        narasi: `<div class="arab">بَدَأَتِ الْحَضَارَةُ الْإِسْلَامِيَّةُ مُنْذُ بِعْثَةِ النَّبِيِّ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ فِي مَكَّةَ الْمُكَرَّمَةِ، ثُمَّ تَطَوَّرَتْ فِي الْمَدِينَةِ الْمُنَوَّرَةِ بِإِنْشَاءِ الْمُجْتَمَعِ الْمَدَنِيِّ الْأَوَّلِ.</div>`,
-        question: "Berdasarkan teks berbahasa Arab di atas, kapan dimulainya peradaban Islam?",
+        no: 1, type: "PG", cog: "C4/HOTS (L3)", topic: "Kerja Sama dalam Konteks Sejarah Kemerdekaan",
+        narasi: "Kemerdekaan Indonesia bukanlah hadiah dari penjajah dan bukan pula hasil perjuangan satu daerah atau satu golongan saja. Sejak masa kebangkitan nasional hingga perang mempertahankan kemerdekaan, rakyat dari Aceh hingga Papua—baik tokoh agama, pemuda, petani, maupun kaum terpelajar—bahu-membahu menyatukan tenaga, logistik, dan strategi demi mengusir kolonialisme.",
+        question: "Berdasarkan teks tersebut, alasan mendasar perlunya sikap dan perilaku bekerja sama dalam konteks sejarah kemerdekaan adalah...",
         options: [
-          "Sejak berdirinya Dinasti Abbasiyah di Baghdad",
-          "Sejak diutusnya Nabi Muhammad SAW di Makkah al-Mukarramah",
-          "Sejak berakhirnya masa Khulafaur Rasyidin",
-          "Sejak dibangunnya Universitas Al-Azhar di Kairo",
-          "Sejak masuknya Islam ke wilayah Andalusia"
+          "Agar setiap daerah dapat memisahkan diri setelah penjajah berhasil diusir.",
+          "Karena kekuatan kolonial yang terorganisasi hanya mampu ditandingi oleh persatuan kolektif seluruh elemen bangsa tanpa memandang suku, agama, dan golongan.",
+          "Karena kerja sama hanya dibutuhkan pada saat menghadapi masalah ekonomi pasca-kemerdekaan.",
+          "Supaya satu golongan mayoritas dapat menguasai seluruh sumber daya daerah lain.",
+          "Karena bangsa Indonesia tidak memiliki pemimpin di tingkat daerah."
         ],
         answer: 1,
-        bahas: "Kalimat 'Bada'atil-ḥaḍāratul-islāmiyyatu munżu bi'ṡatin-nabiyyi Muḥammadin SAW fī Makkatal-Mukarramah' berarti: Peradaban Islam dimulai sejak diutusnya Nabi Muhammad SAW di Makkah al-Mukarramah."
+        bahas: "Sejarah membuktikan perjuangan yang bersifat kedaerahan mudah dipatahkan politik adu domba. Kerja sama dan persatuan seluruh elemen bangsa menjadi kekuatan kolektif penentu tercapainya dan bertahannya kemerdekaan."
       },
       {
-        no: 2, type: "PG", cog: "C3", topic: "Nahwu • Fi'il Mudhari' Manshub setelah أنْ",
-        narasi: `<div class="arab">يَجِبُ عَلَى الطُّلَّابِ أَنْ .......... فِي طَلَبِ الْعِلْمِ بِإِخْلَاصٍ.</div>`,
-        question: "Bentuk fi'il mudhari' manshub yang tepat setelah (أَنْ) sesuai dhamir jamak mudzakkar (هُمْ) adalah...",
+        no: 2, type: "PG", cog: "C4/HOTS (L3)", topic: "Manfaat Sikap & Perilaku Kerja dalam Masyarakat",
+        narasi: "Warga RW 05 rutin melaksanakan kerja sama pengelolaan bank sampah, ronda malam bergilir, dan pendirian posyandu balita. Hasilnya, lingkungan menjadi bersih dan aman, angka kejahatan menurun drastis, serta warga saling mengenal dan percaya satu sama lain.",
+        question: "Analisis manfaat paling utama dari sikap dan perilaku kerja sama dalam kehidupan bermasyarakat berdasarkan narasi tersebut adalah...",
         options: [
-          "<span class='arab-inline'>يَجْتَهِدُونَ</span>",
-          "<span class='arab-inline'>يَجْتَهِدُوا</span>",
-          "<span class='arab-inline'>يَجْتَهِدُ</span>",
-          "<span class='arab-inline'>تَجْتَهِدُوا</span>",
-          "<span class='arab-inline'>يَجْتَهِدَانِ</span>"
+          "Menghilangkan seluruh perbedaan pendapat antarwarga secara mutlak.",
+          "Meringankan beban pekerjaan bersama, memperkuat kohesi/solidaritas sosial, serta menciptakan lingkungan yang aman, sehat, dan harmonis.",
+          "Menambah beban pengeluaran keuangan rumah tangga setiap bulan.",
+          "Menggantikan sepenuhnya peran aparat penegak hukum negara.",
+          "Membuat warga bergantung pada bantuan pemerintah daerah saja."
         ],
         answer: 1,
-        bahas: "Fi'il mudhari' dari af'alul khamsah (jamak mudzakkar يَجْتَهِدُونَ) apabila didahului huruf nashab (أَنْ) menjadi manshub dengan tanda hadzfun-nun (menghilangkan huruf nun) dan ditambah alif fariqah: يَجْتَهِدُوا."
+        bahas: "Sikap dan perilaku kerja sama dalam masyarakat menghasilkan efisiensi (pekerjaan berat menjadi ringan), peningkatan kualitas lingkungan dan keamanan, serta mempererat ikatan persaudaraan sosial."
       },
       {
-        no: 3, type: "PG", cog: "C3", topic: "Nahwu • Dhamir dan Kesesuaian Fi'il (أنتم)",
-        narasi: `<div class="arab">يَا أَيُّهَا التَّلَامِيذُ، أَنْتُمْ .......... كُتُبَ التَّارِيخِ الْإِسْلَامِيِّ فِي الْمَكْتَبَةِ.</div>`,
-        question: "Bentuk fi'il mudhari' yang tepat sesuai dengan dhamir (أَنْتُمْ) dalam kalimat tersebut adalah...",
+        no: 3, type: "PG", cog: "C4/HOTS (L3)", topic: "Sikap & Perilaku Kerja dalam Kehidupan Bermasyarakat",
+        narasi: "Dalam sebuah tim pembangunan jembatan desa, sebagian warga menyumbangkan tenaga fisik, ibu-ibu menyiapkan konsumsi bersama, dan para pemuda mengatur lalu lintas agar pengendara tetap aman. Semua bergerak sesuai peran masing-masing tanpa saling menyalahkan.",
+        question: "Sikap dan perilaku kerja yang paling menonjol dalam narasi tersebut adalah...",
         options: [
-          "<span class='arab-inline'>يَقْرَؤُونَ</span>",
-          "<span class='arab-inline'>تَقْرَأُ</span>",
-          "<span class='arab-inline'>تَقْرَؤُونَ</span>",
-          "<span class='arab-inline'>تَقْرَآنِ</span>",
-          "<span class='arab-inline'>نَقْرَأُ</span>"
-        ],
-        answer: 2,
-        bahas: "Untuk dhamir mukhathab jamak mudzakkar أَنْتُمْ (kalian laki-laki), fi'il mudhari'nya diawali ta' mudhara'ah dan diakhiri wawu jamak serta nun: تَقْرَؤُونَ."
-      },
-      {
-        no: 4, type: "PG", cog: "C3", topic: "Nahwu • Fi'il Mudhari' Majzum setelah لم",
-        narasi: `<div class="arab">لَمْ .......... الطَّالِبُ الْكَسْلَانُ إِلَى الْمَدْرَسَةِ أَمْسِ.</div>`,
-        question: "Bentuk fi'il mudhari' majzum yang tepat setelah huruf jazm (لَمْ) dalam kalimat negatif tersebut adalah...",
-        options: [
-          "<span class='arab-inline'>يَذْهَبُ</span>",
-          "<span class='arab-inline'>يَذْهَبَ</span>",
-          "<span class='arab-inline'>يَذْهَبْ</span>",
-          "<span class='arab-inline'>يَذْهَبُوا</span>",
-          "<span class='arab-inline'>ذَهَبَ</span>"
-        ],
-        answer: 2,
-        bahas: "Huruf لَمْ men-jazm-kan fi'il mudhari'. Karena fi'il shahih akhir untuk dhamir هُوَ, tanda jazmnya adalah sukun: يَذْهَبْ."
-      },
-      {
-        no: 5, type: "PG", cog: "C3", topic: "Nahwu • Dhamir أنتم (Tanggung Jawab Mencari Ilmu)",
-        narasi: `<div class="arab">أَنْتُمْ يَا شَبَابَ الْإِسْلَامِ .......... مَسْؤُولِيَّةَ طَلَبِ الْعِلْمِ وَنَشْرِ الْحَضَارَةِ.</div>`,
-        question: "Bentuk fi'il yang tepat untuk dhamir (أَنْتُمْ) dalam kalimat tentang tanggung jawab mencari ilmu tersebut adalah...",
-        options: [
-          "<span class='arab-inline'>تَتَحَمَّلُ</span>",
-          "<span class='arab-inline'>يَتَحَمَّلُونَ</span>",
-          "<span class='arab-inline'>تَتَحَمَّلُونَ</span>",
-          "<span class='arab-inline'>نَتَحَمَّلُ</span>",
-          "<span class='arab-inline'>تَتَحَمَّلِينَ</span>"
-        ],
-        answer: 2,
-        bahas: "Dhamir أَنْتُمْ berpasangan dengan fi'il mudhari' تَتَحَمَّلُونَ (kalian memikul/bertanggung jawab)."
-      },
-      {
-        no: 6, type: "PG", cog: "C3", topic: "Nahwu • Fi'il Mudhari' setelah أنْ untuk Dhamir أنتما",
-        narasi: `<div class="arab">أَنْتُمَا يَا صَدِيقَيَّ، يَنْبَغِي لَكُمَا أَنْ .......... إِلَى دُرُوسِ الْعُلَمَاءِ.</div>`,
-        question: "Bentuk fi'il mudhari' manshub yang tepat setelah (أَنْ) untuk dhamir mutsanna (أَنْتُمَا) adalah...",
-        options: [
-          "<span class='arab-inline'>تَسْتَمِعَانِ</span>",
-          "<span class='arab-inline'>تَسْتَمِعَا</span>",
-          "<span class='arab-inline'>يَسْتَمِعَا</span>",
-          "<span class='arab-inline'>تَسْتَمِعُوا</span>",
-          "<span class='arab-inline'>تَسْتَمِعَ</span>"
+          "Sikap kompetitif untuk menunjukkan siapa yang paling kuat bekerja.",
+          "Pembagian peran yang proporsional, tanggung jawab kolektif, dan saling melengkapi demi tujuan bersama.",
+          "Ketergantungan penuh pada satu tokoh masyarakat saja.",
+          "Sikap bekerja hanya apabila dijanjikan upah harian yang tinggi.",
+          "Penolakan terhadap keterlibatan kelompok perempuan dan pemuda."
         ],
         answer: 1,
-        bahas: "Untuk dhamir أَنْتُمَا (kalian berdua), bentuk asal af'alul khamsahnya adalah تَسْتَمِعَانِ. Setelah dimasuki huruf nashab أَنْ, huruf nun dibuang menjadi: تَسْتَمِعَا."
+        bahas: "Perilaku kerja efektif dalam bermasyarakat ditandai oleh pembagian tugas yang adil sesuai kemampuan, rasa tanggung jawab bersama, dan saling menghargai kontribusi tiap anggota."
       },
       {
-        no: 7, type: "PG", cog: "C2", topic: "Sejarah Peradaban Islam • Masa Keemasan",
-        narasi: `<div class="arab">بَلَغَتِ الْحَضَارَةُ الْإِسْلَامِيَّةُ ذُرْوَةَ تَقَدُّمِهَا فِي الْعُلُومِ وَالْفُنُونِ وَالثَّقَافَةِ فِي الْعَصْرِ الْعَبَّاسِيِّ، خَاصَّةً فِي عَهْدِ هَارُونَ الرَّشِيدِ وَابْنِهِ الْمَأْمُونِ.</div>`,
-        question: "Berdasarkan teks tersebut, periode yang disebut sebagai masa keemasan (puncak kemajuan) peradaban Islam adalah...",
+        no: 4, type: "PG", cog: "C4/HOTS (L3)", topic: "Prinsip Sukarela dalam Gotong Royong",
+        narasi: "Ketika bencana angin puting beliung merusak atap beberapa rumah warga, tetangga di sekitar lokasi langsung datang membantu memperbaiki rumah korban tanpa menunggu surat perintah kepala desa dan tanpa menuntut imbalan materi.",
+        question: "Mengapa prinsip sukarela menjadi elemen penting dalam menciptakan atmosfer gotong royong yang autentik?",
         options: [
-          "Masa Bani Umayyah di Damaskus",
-          "Masa Dinasti Abbasiyah (Al-'Ashrul 'Abbasi)",
-          "Masa Kesultanan Utsmaniyah di Turki",
-          "Masa Fatimiyah di Mesir",
-          "Masa Jahiliyah di Jazirah Arab"
+          "Karena prinsip sukarela membuat warga bebas datang atau tidak hadir sesuai suasana hati tanpa kepedulian.",
+          "Karena kesukarelaan lahir dari kesadaran moral dan ketulusan hati sehingga menumbuhkan rasa memiliki, keikhlasan, serta ikatan kemanusiaan yang tulus tanpa paksaan.",
+          "Karena dengan prinsip sukarela, pekerjaan tidak perlu diselesaikan tepat waktu.",
+          "Karena prinsip sukarela bertujuan menghindari tanggung jawab warga negara.",
+          "Karena bantuan sukarela hanya boleh diberikan kepada kerabat kandung saja."
         ],
         answer: 1,
-        bahas: "Teks menyebutkan 'balaghatil-ḥaḍāratul-islāmiyyatu żurwata taqaddumihā... fil-'aṣril-'abbāsī' (puncak kemajuan pada masa Abbasiyah, khususnya era Harun ar-Rasyid dan Al-Ma'mun)."
+        bahas: "Prinsip sukarela membedakan gotong royong dari kerja paksa/rodi. Kesukarelaan menumbuhkan keikhlasan, empati sosial, dan suasana kebersamaan yang hangat."
       },
       {
-        no: 8, type: "PG", cog: "C2", topic: "Sejarah Peradaban Islam • Aspek Kehidupan Material",
-        narasi: `<div class="arab">شَهِدَتِ الْحَضَارَةُ الْإِسْلَامِيَّةُ تَطَوُّرًا كَبِيرًا فِي الْحَيَاةِ الْمَادِّيَّةِ مِثْلَ بِنَاءِ الْمُسْتَشْفَيَاتِ وَالْمَدَارِسِ وَالْمَسَاجِدِ وَتَطْوِيرِ الزِّرَاعَةِ وَالتِّجَارَةِ.</div>`,
-        question: "Aspek kehidupan material yang mengalami perkembangan dalam peradaban Islam berdasarkan teks di atas adalah...",
+        no: 5, type: "PG", cog: "C4/HOTS (L3)", topic: "Nilai yang Terkandung dalam Gotong Royong",
+        narasi: "Di sebuah dusun, warga secara bersama-sama memanen padi di sawah milik tetangga yang sedang sakit keras, kemudian hasil panennya diserahkan utuh kepada keluarga tersebut agar kebutuhan hidup mereka tetap terpenuhi.",
+        question: "Nilai-nilai luhur yang terkandung dalam praktik gotong royong pada narasi tersebut adalah...",
         options: [
-          "Pembangunan rumah sakit, sekolah, masjid, serta pengembangan pertanian dan perdagangan",
-          "Hanya penulisan syair-syair cinta di istana",
-          "Penutupan pasar-pasar tradisional di Baghdad",
-          "Penghapusan sistem irigasi dan pertanian",
-          "Larangan membangun sekolah dan rumah sakit umum"
+          "Nilai individualisme dan persaingan ekonomi bebas.",
+          "Nilai kekeluargaan, empati, tolong-menolong, serta kesetiakawanan sosial.",
+          "Nilai komersialisasi jasa pertanian modern.",
+          "Nilai ketergantungan dan kemalasan dalam bekerja.",
+          "Nilai feodalisme yang mengutamakan golongan bangsawan."
+        ],
+        answer: 1,
+        bahas: "Membantu warga yang sakit dengan memanen sawahnya tanpa pamrih mencerminkan nilai kekeluargaan, empati sosial, tolong-menolong, dan solidaritas kemanusiaan."
+      },
+      {
+        no: 6, type: "PG", cog: "C4/HOTS (L3)", topic: "Istilah Gotong Royong di Berbagai Daerah",
+        narasi: "Masyarakat Indonesia di berbagai daerah memiliki istilah kearifan lokal untuk menggambarkan tradisi gotong royong, seperti di Minahasa (Sulawesi Utara) masyarakat bekerja sama mengolah lahan dan kegiatan sosial secara bergiliran dalam ikatan kekeluargaan yang kuat, serta di Yogyakarta dikenal tradisi kerja bersama membangun fasilitas umum.",
+        question: "Pasangan istilah gotong royong dan daerah asalnya yang paling tepat adalah...",
+        options: [
+          "Mapalus dari Sulawesi Utara (Minahasa) dan Gugur Gunung dari Yogyakarta/Jawa.",
+          "Ngayah dari Sumatera Utara dan Marsiadapari dari Bali.",
+          "Subak dari Aceh dan Sabilulungan dari Papua.",
+          "Hoyak Tabuik dari Minahasa dan Mapalus dari Yogyakarta.",
+          "Rambu Solo dari Jawa Barat dan Gugur Gunung dari Sulawesi Selatan."
         ],
         answer: 0,
-        bahas: "Teks menyebut aspek kehidupan material (al-ḥayāh al-māddiyyah): binā'ul-mustasyfayāt (pembangunan rumah sakit), al-madāris (sekolah), al-masājid (masjid), serta taṭwīruz-zirā'ah wat-tijārah (pertanian dan perdagangan)."
+        bahas: "Istilah gotong royong khas daerah Indonesia antara lain: Mapalus (Minahasa/Sulut), Gugur Gunung / Sambatan (Jawa/Yogyakarta), Marsiadapari (Batak/Sumut), Ngayah & Subak (Bali), Sabilulungan (Sunda/Jabar)."
       },
       {
-        no: 9, type: "PG", cog: "C1", topic: "Kosakata Bahasa Arab • Antonim (مضاد)",
-        narasi: `<div class="arab">انْتَشَرَتِ الْحَضَارَةُ الْإِسْلَامِيَّةُ فِي الْعَالَمِ بِشَكْلٍ <u>سَرِيعٍ</u>.</div>`,
-        question: "Antonim (مُضَادّ) dari kosakata bergaris bawah (سَرِيعٌ) yang berarti 'cepat' adalah...",
+        no: 7, type: "PG", cog: "C4/HOTS (L3)", topic: "Faktor yang Memengaruhi Partisipasi Gotong Royong",
+        narasi: "Di Kelurahan A, tingkat kehadiran warga dalam gotong royong sangat tinggi karena pengurus RT komunikatif, transparan mengelola iuran, dan selalu hadir memberi teladan. Sebaliknya, di Kelurahan B, partisipasi warga sangat rendah akibat kurangnya komunikasi, ketidakpercayaan warga terhadap pengurus, dan kesibukan kerja individualis.",
+        question: "Faktor utama yang memengaruhi tinggi-rendahnya tingkat partisipasi masyarakat dalam gotong royong berdasarkan perbandingan teks tersebut adalah...",
         options: [
-          "<span class='arab-inline'>كَثِيرٌ</span>",
-          "<span class='arab-inline'>بَطِيءٌ</span>",
-          "<span class='arab-inline'>عَظِيمٌ</span>",
-          "<span class='arab-inline'>قَرِيبٌ</span>",
-          "<span class='arab-inline'>جَدِيدٌ</span>"
+          "Luas wilayah geografis kelurahan dan jumlah gedung bertingkat.",
+          "Keteladanan kepemimpinan tokoh lokal, kepercayaan sosial (social trust), komunikasi yang efektif, serta kesadaran kolektif mengatasi kesibukan individualis.",
+          "Banyaknya peralatan mesin berat yang dimiliki oleh pengurus RT.",
+          "Tingkat suhu udara harian di masing-masing kelurahan.",
+          "Ada atau tidaknya sanksi denda uang puluhan juta rupiah."
         ],
         answer: 1,
-        bahas: "سَرِيعٌ berarti cepat, lawan katanya (antonim) adalah بَطِيءٌ yang berarti lambat."
+        bahas: "Partisipasi sosial sangat dipengaruhi oleh kepercayaan masyarakat (trust), keteladanan pemimpin lokal, komunikasi yang baik, dan kesadaran mengalahkan ego individualisme."
       },
       {
-        no: 10, type: "PG", cog: "C1", topic: "Tokoh Ilmuwan Muslim • Biografi Imam Bukhari",
-        narasi: `<div class="arab">.......... الْإِمَامُ الْبُخَارِيُّ فِي مَدِينَةِ بُخَارَى سَنَةَ ١٩٤ هِجْرِيَّةً.</div>`,
-        question: "Kata kerja pasif (fi'il madhi majhul) yang tepat untuk melengkapi informasi kelahiran Imam Bukhari tersebut adalah...",
+        no: 8, type: "PG", cog: "C4/HOTS (L3)", topic: "Dampak Positif & Negatif Budaya Asing",
+        narasi: "Arus globalisasi dan masuknya budaya asing melalui media digital memudahkan generasi muda Indonesia mengadopsi etos kerja disiplin, efisiensi waktu, serta teknologi kolaborasi daring (dampak positif), namun di sisi lain juga memicu gaya hidup individualistis, konsumerisme, dan memudarnya kepekaan bertetangga (dampak negatif).",
+        question: "Sikap kritis yang paling tepat dalam menyikapi masuknya budaya asing tersebut adalah...",
         options: [
-          "<span class='arab-inline'>تُوُفِّيَ</span> (wafat)",
-          "<span class='arab-inline'>وُلِدَ</span> (dilahirkan)",
-          "<span class='arab-inline'>سَافَرَ</span> (bepergian)",
-          "<span class='arab-inline'>أَلَّفَ</span> (mengarang)",
-          "<span class='arab-inline'>دَرَسَ</span> (belajar)"
+          "Menolak seluruh teknologi dan ilmu pengetahuan dari luar negeri secara mutlak.",
+          "Menerima secara selektif unsur positif budaya asing (disiplin, etos kerja, teknologi) sambil menyaring dan menolak nilai individualis yang bertentangan dengan jati diri gotong royong Pancasila.",
+          "Mengganti seluruh tradisi gotong royong dengan budaya individualis agar terlihat modern.",
+          "Membiarkan generasi muda meniru seluruh gaya hidup luar negeri tanpa filter budaya bangsa.",
+          "Melarang penggunaan internet bagi seluruh pelajar di Indonesia."
         ],
         answer: 1,
-        bahas: "Imam Bukhari dilahirkan di kota Bukhara pada tahun 194 H. Kata kerja untuk 'dilahirkan' adalah وُلِدَ."
+        bahas: "Pancasila bersifat terbuka namun selektif: mengadopsi nilai positif global (disiplin, inovasi, efisiensi) dan menolak nilai negatif yang mengikis solidaritas sosial dan gotong royong."
       },
       {
-        no: 11, type: "PG", cog: "C2", topic: "Nahwu • Isim Tafdhil",
-        narasi: `<div class="arab">يُعَدُّ كِتَابُ صَحِيحِ الْبُخَارِيِّ .......... كِتَابٍ بَعْدَ الْقُرْآنِ الْكَرِيمِ عِنْدَ أَهْلِ السُّنَّةِ.</div>`,
-        question: "Bentuk isim tafdhil yang tepat untuk melengkapi kalimat tentang keunggulan kitab Shahih Bukhari sebagai 'kitab paling sahih' adalah...",
+        no: 9, type: "PG", cog: "C4/HOTS (L3)", topic: "Sikap yang Tidak Sesuai Prinsip Gotong Royong",
+        narasi: "Dalam rapat persiapan kerja bakti perbaikan saluran air desa, sebagian besar warga sepakat turun bersama pada hari Minggu pagi. Namun, Pak Dani menolak terlibat dengan alasan saluran air di depan rumahnya tidak tersumbat dan menganggap kebersihan jalan adalah urusan petugas kebersihan saja.",
+        question: "Mengapa sikap Pak Dani bertentangan dengan prinsip gotong royong?",
         options: [
-          "<span class='arab-inline'>صَحِيحُ</span>",
-          "<span class='arab-inline'>أَصَحَّ</span> / <span class='arab-inline'>أَصَحُّ</span>",
-          "<span class='arab-inline'>مَصْحُوحُ</span>",
-          "<span class='arab-inline'>يَصِحُّ</span>",
-          "<span class='arab-inline'>صَاحِبُ</span>"
+          "Karena Pak Dani tidak memiliki peralatan kebersihan di rumahnya.",
+          "Karena sikap tersebut mencerminkan egoisme, individualisme, dan pengabaian tanggung jawab sosial terhadap kepentingan bersama.",
+          "Karena hari Minggu seharusnya tidak digunakan untuk kegiatan sosial.",
+          "Karena Pak Dani menyarankan pemakaian alat berat untuk membersihkan selokan.",
+          "Karena petugas kebersihan dilarang bekerja di lingkungan desa."
         ],
         answer: 1,
-        bahas: "Isim tafdhil berwazan أَفْعَلُ untuk kata صَحِيح adalah أَصَحُّ (paling sahih): أَصَحُّ كِتَابٍ بَعْدَ الْقُرْآنِ."
+        bahas: "Gotong royong bertumpu pada kepedulian terhadap kepentingan umum (bonum commune). Sikap egois ('yang penting rumah saya aman') merusak esensi gotong royong."
       },
       {
-        no: 12, type: "PG", cog: "C1", topic: "Tata Bahasa Arab • Bilangan Bertingkat (الأعداد الترتيبية)",
-        narasi: `<div class="arab">الْأَئِمَّةُ الْأَرْبَعَةُ هُمْ: الْإِمَامُ أَبُو حَنِيفَةَ، وَالْإِمَامُ مَالِكٌ، وَالْإِمَامُ الشَّافِعِيُّ، وَالْإِمَامُ أَحْمَدُ بْنُ حَنْبَلٍ.</div>`,
-        question: "Berdasarkan urutan dalam kalimat tersebut, bilangan bertingkat yang tepat untuk urutan Imam Syafi'i adalah...",
+        no: 10, type: "PG", cog: "C4/HOTS (L3)", topic: "Peran Aktif Pemerintah & Lembaga Masyarakat",
+        narasi: "Untuk menanggulangi banjir tahunan, pemerintah daerah menyalurkan bantuan peralatan dan normalisasi sungai, sementara Karang Taruna, PKK, dan komunitas pecinta lingkungan menggerakkan warga melakukan penanaman pohon dan pemilahan sampah di tingkat RW.",
+        question: "Sinergi peran aktif antara pemerintah dan lembaga masyarakat dalam teks tersebut menunjukkan bahwa...",
         options: [
-          "<span class='arab-inline'>الْأَوَّلُ</span> (pertama)",
-          "<span class='arab-inline'>الثَّانِي</span> (kedua)",
-          "<span class='arab-inline'>الثَّالِثُ</span> (ketiga)",
-          "<span class='arab-inline'>الرَّابِعُ</span> (keempat)",
-          "<span class='arab-inline'>الْخَامِسُ</span> (kelima)"
-        ],
-        answer: 2,
-        bahas: "Urutan dalam kalimat: 1. Abu Hanifah (الْأَوَّلُ), 2. Malik (الثَّانِي), 3. Asy-Syafi'i (الثَّالِثُ), 4. Ahmad bin Hambal (الرَّابِعُ)."
-      },
-      {
-        no: 13, type: "PG", cog: "C3", topic: "Tokoh Ilmuwan Muslim • Ulama Bidang Ilmu Agama",
-        narasi: "Perhatikan daftar nama tokoh Muslim berikut: (1) Imam Bukhari, (2) Ibnu Sina, (3) Imam Al-Ghazali, (4) Jabir bin Hayyan, (5) Imam Asy-Syafi'i, (6) Al-Khawarizmi.",
-        question: "Kelompok tokoh Muslim yang termasuk ulama bidang ilmu agama (Hadis, Fikih, Tasawuf/Akidah) ditunjukkan oleh nomor...",
-        options: ["(1), (2), dan (4)", "(1), (3), dan (5)", "(2), (4), dan (6)", "(3), (4), dan (6)", "(2), (5), dan (6)"],
-        answer: 1,
-        bahas: "Imam Bukhari (ilmu hadis), Imam Al-Ghazali (tasawuf/fikih/filsafat Islam), dan Imam Asy-Syafi'i (fikih/usul fikih) adalah ulama bidang ilmu agama. Sedangkan Ibnu Sina, Jabir bin Hayyan, dan Al-Khawarizmi adalah ilmuwan ilmu umum."
-      },
-      {
-        no: 14, type: "PG", cog: "C3", topic: "Hiwar • Menyusun Pertanyaan Tentang Gelar Hujjatul Islam",
-        narasi: `<div class="arab">أَحْمَدُ : .......................... ؟<br/>سَلْمَانُ : لُقِّبَ الْإِمَامُ الْغَزَالِيُّ بِـ "حُجَّةِ الْإِسْلَامِ".</div>`,
-        question: "Pertanyaan yang paling sesuai untuk melengkapi dialog tentang gelar Hujjatul Islam tersebut adalah...",
-        options: [
-          "<span class='arab-inline'>أَيْنَ وُلِدَ الْإِمَامُ الْغَزَالِيُّ؟</span>",
-          "<span class='arab-inline'>بِمَاذَا لُقِّبَ الْإِمَامُ الْغَزَالِيُّ؟</span>",
-          "<span class='arab-inline'>مَتَى تُوُفِّيَ الْإِمَامُ الْغَزَالِيُّ؟</span>",
-          "<span class='arab-inline'>كَمْ كِتَابًا أَلَّفَ الْغَزَالِيُّ؟</span>",
-          "<span class='arab-inline'>مَا اسْمُ وَالِدِ الْغَزَالِيِّ؟</span>"
+          "Pemerintah dapat bekerja sendiri tanpa dukungan partisipasi masyarakat.",
+          "Kerja sama yang efektif membutuhkan kolaborasi antara kebijakan/fasilitasi pemerintah dan penggerakan partisipasi akar rumput oleh lembaga kemasyarakatan.",
+          "Lembaga masyarakat bertugas menggantikan fungsi legislatif pemerintah daerah.",
+          "Masalah lingkungan hanya menjadi tanggung jawab Karang Taruna saja.",
+          "Pemerintah daerah tidak perlu turun tangan jika sudah ada PKK."
         ],
         answer: 1,
-        bahas: "Jawaban Salmān berbunyi 'Luqqibal-Imām al-Ghazālī bi-Ḥujjatil-Islām' (Imam Al-Ghazali digelari Hujjatul Islam). Maka pertanyaannya adalah 'Bimāżā luqqibal-Imām al-Ghazālī?' (Dengan gelar apa Imam Al-Ghazali dijuluki?)."
+        bahas: "Kolaborasi pemerintah (regulasi, anggaran, sarana) dan lembaga masyarakat (mobilisasi sosial dan edukasi warga) menciptakan penyelesaian masalah publik yang berkelanjutan."
       },
       {
-        no: 15, type: "PG", cog: "C4", topic: "Tokoh Ilmuwan Muslim • Analisis Ketepatan Biografi Imam Bukhari",
-        narasi: `<div class="arab">وُلِدَ الْإِمَامُ الْبُخَارِيُّ فِي بُخَارَى، وَرَحَلَ فِي طَلَبِ الْعِلْمِ، وَأَلَّفَ كِتَابَ "<u>الْقَانُونِ فِي الطِّبِّ</u>" الَّذِي يَجْمَعُ الْأَحَادِيثَ الصَّحِيحَةَ.</div>`,
-        question: "Informasi atau nama kitab yang TIDAK tepat dalam kalimat biografi Imam Bukhari di atas adalah...",
+        no: 11, type: "PG", cog: "C4/HOTS (L3)", topic: "Cara Pemerintah Melestarikan Gotong Royong",
+        narasi: "Pemerintah berupaya menjaga nilai gotong royong agar tidak punah di tengah modernisasi melalui berbagai kebijakan strategis di bidang pendidikan, ekonomi desa, dan pembangunan infrastruktur.",
+        question: "Bentuk pelestarian gotong royong yang dilakukan pemerintah di berbagai bidang tersebut adalah...",
         options: [
-          "<span class='arab-inline'>بُخَارَى</span>",
-          "<span class='arab-inline'>طَلَبِ الْعِلْمِ</span>",
-          "<span class='arab-inline'>الْقَانُونِ فِي الطِّبِّ</span>",
-          "<span class='arab-inline'>الْأَحَادِيثَ الصَّحِيحَةَ</span>",
-          "<span class='arab-inline'>وُلِدَ</span>"
-        ],
-        answer: 2,
-        bahas: "Kitab hadis sahih karya Imam Bukhari adalah 'Shahih al-Bukhari' (الْجَامِعُ الصَّحِيحُ), sedangkan 'Al-Qanun fi ath-Thibb' (الْقَانُونُ فِي الطِّبِّ) adalah kitab kedokteran karya Ibnu Sina."
-      },
-      {
-        no: 16, type: "PG", cog: "C2", topic: "Tokoh Ilmuwan Muslim • Gagasan Utama Perjalanan Imam Bukhari",
-        narasi: `<div class="arab">رَحَلَ الْإِمَامُ الْبُخَارِيُّ إِلَى كَثِيرٍ مِنَ الْبِلَادِ مِثْلِ مَكَّةَ وَالْمَدِينَةِ وَبَغْدَادَ وَالشَّامِ وَمِصْرَ لِجَمْعِ الْأَحَادِيثِ النَّبَوِيَّةِ وَالتَّأَكُّدِ مِنْ صِحَّتِهَا.</div>`,
-        question: "Gagasan utama paragraf tersebut adalah...",
-        options: [
-          "Keindahan arsitektur kota Baghdad dan Kairo",
-          "Perjalanan Imam Bukhari ke berbagai negeri untuk mengumpulkan dan memverifikasi hadis Nabi SAW",
-          "Perdagangan sutra antara Bukhara dan Makkah",
-          "Biografi guru-guru Imam Bukhari di Andalusia",
-          "Jumlah penduduk kota Madinah pada abad ke-3 Hijriah"
+          "Menghapus kegiatan kerja kelompok di sekolah agar siswa bersaing secara individual.",
+          "Mengintegrasikan karakter gotong royong dalam kurikulum pendidikan (P5), mengembangkan koperasi dan BUMDes di bidang ekonomi, serta program padat karya tunai desa di bidang infrastruktur.",
+          "Mengganti seluruh koperasi desa dengan perusahaan monopoli asing.",
+          "Melarang pembentukan organisasi pemuda di tingkat desa dan kelurahan.",
+          "Memusatkan seluruh pembangunan desa pada kontraktor luar daerah tanpa melibatkan warga."
         ],
         answer: 1,
-        bahas: "Kalimat menjelaskan rihlah ilmiah Imam Bukhari ke berbagai negeri (Makkah, Madinah, Baghdad, Syam, Mesir) untuk mengumpulkan dan meneliti kesahihan hadis."
+        bahas: "Pelestarian gotong royong oleh pemerintah dilakukan secara sistemik di bidang pendidikan (kurikulum/P5), ekonomi (koperasi/BUMDes), dan sosial-infrastruktur (padat karya desa)."
       },
       {
-        no: 17, type: "PG", cog: "C1", topic: "Kosakata Bahasa Arab • Bentuk Mufrad",
-        narasi: `<div class="arab">سَافَرَ الْإِمَامُ الْبُخَارِيُّ إِلَى <u>الْمُدُنِ</u> الْعِلْمِيَّةِ الْمَشْهُورَةِ.</div>`,
-        question: "Bentuk tunggal (مُفْرَد) dari kosakata (الْمُدُنُ) yang berarti 'kota-kota' adalah...",
+        no: 12, type: "PG", cog: "C4/HOTS (L3)", topic: "Perbedaan Contoh Gotong Royong & Kerja Bakti",
+        narasi: "Pada hari Sabtu, siswa SMA mengadakan kegiatan bersama membersihkan halaman sekolah dan mengecat pagar (Kegiatan X). Di sisi lain, warga desa bahu-membahu membantu keluarga Pak Budi yang sedang mengadakan acara pernikahan dan menggalang dana untuk warga yang sakit (Kegiatan Y).",
+        question: "Analisis perbedaan paling tepat antara kerja bakti dan gotong royong berdasarkan ilustrasi tersebut adalah...",
         options: [
-          "<span class='arab-inline'>مَيْدَانٌ</span>",
-          "<span class='arab-inline'>مَدِينَةٌ</span>",
-          "<span class='arab-inline'>دَوْلَةٌ</span>",
-          "<span class='arab-inline'>قَرْيَةٌ</span>",
-          "<span class='arab-inline'>بَلَدٌ</span>"
+          "Kerja bakti tidak melibatkan tenaga fisik, sedangkan gotong royong selalu berupa uang.",
+          "Kerja bakti (Kegiatan X) merupakan bentuk kegiatan fisik bersama merawat/membangun fasilitas umum, sedangkan gotong royong (mencakup X dan Y) adalah payung nilai kebersamaan yang lebih luas termasuk tolong-menolong acara sosial atau musibah.",
+          "Kerja bakti hanya dilakukan oleh orang tua, sedangkan gotong royong hanya oleh pelajar.",
+          "Gotong royong wajib dibayar dengan upah, sedangkan kerja bakti bersifat sukarela.",
+          "Tidak ada keterkaitan sama sekali antara kerja bakti dan gotong royong."
         ],
         answer: 1,
-        bahas: "الْمُدُنُ adalah jamak taksir dari kata tunggal (mufrad) مَدِينَةٌ (kota)."
+        bahas: "Gotong royong adalah nilai/konsep besar kebersamaan dan saling bantu dalam berbagai aspek (sosial, hajatan, musibah, ekonomi), sedangkan kerja bakti adalah salah satu bentuk konkretnya berupa kerja fisik bersama untuk fasilitas umum/lingkungan."
       },
       {
-        no: 18, type: "PG", cog: "C2", topic: "Nahwu • Fi'il Mabni Lil Ma'lum",
-        narasi: `<div class="arab"><u>كَتَبَ</u> الْإِمَامُ الْبُخَارِيُّ الصَّحِيحَ فِي سِتَّ عَشْرَةَ سَنَةً، بَعْدَ أَنْ <u>سُمِعَ</u> كَلَامُ شُيُوخِهِ وَ<u>جُمِعَتِ</u> الْأَحَادِيثُ.</div>`,
-        question: "Berdasarkan kalimat tersebut, kata kerja yang merupakan fi'il mabni lil ma'lum (kata kerja aktif) adalah...",
+        no: 13, type: "PG", cog: "C4/HOTS (L3)", topic: "Macam-Macam Kerja Sama di Berbagai Daerah",
+        narasi: "Di Bali, petani bekerja sama mengatur pembagian air irigasi sawah secara adil melalui sistem Subak. Di Sumatera Utara, masyarakat bekerja sama secara bergiliran menggarap lahan pertanian melalui tradisi Marsiadapari. Di perkotaan, warga bekerja sama menjaga keamanan lingkungan melalui sistem Siskamling.",
+        question: "Kesimpulan yang tepat mengenai macam-macam kerja sama di berbagai daerah Indonesia tersebut adalah...",
         options: [
-          "<span class='arab-inline'>سُمِعَ</span>",
-          "<span class='arab-inline'>جُمِعَتْ</span>",
-          "<span class='arab-inline'>كَتَبَ</span>",
-          "<span class='arab-inline'>سِتَّ عَشْرَةَ</span>",
-          "<span class='arab-inline'>الصَّحِيحَ</span>"
-        ],
-        answer: 2,
-        bahas: "كَتَبَ (telah menulis) adalah fi'il madhi mabni lil ma'lum (aktif) dengan fa'ilnya الْإِمَامُ الْبُخَارِيُّ. Adapun سُمِعَ dan جُمِعَتْ berpola fu'ila (mabni lil majhul / pasif)."
-      },
-      {
-        no: 19, type: "PG", cog: "C1", topic: "Kosakata Bahasa Arab • Sinonim (مرادف)",
-        narasi: `<div class="arab"><u>بَلَغَ</u> الْعُلَمَاءُ الْمُسْلِمُونَ مَكَانَةً رَفِيعَةً فِي تَارِيخِ الْعِلْمِ.</div>`,
-        question: "Sinonim (مُرَادِف) dari kata (بَلَغَ) berdasarkan konteks kalimat tersebut adalah...",
-        options: [
-          "<span class='arab-inline'>تَرَكَ</span> (meninggalkan)",
-          "<span class='arab-inline'>وَصَلَ إِلَى</span> (mencapai/sampai pada)",
-          "<span class='arab-inline'>رَجَعَ</span> (kembali)",
-          "<span class='arab-inline'>نَسِيَ</span> (melupakan)",
-          "<span class='arab-inline'>مَنَعَ</span> (melarang)"
+          "Kerja sama daerah hanya berlaku pada sektor keamanan malam hari saja.",
+          "Bentuk kerja sama di Indonesia sangat beragam sesuai kondisi geografis dan kebutuhan sosial-ekonomi setempat (pertanian, irigasi, keamanan), namun berakar pada nilai persatuan yang sama.",
+          "Tradisi Subak dan Marsiadapari bertentangan dengan semangat ekonomi Pancasila.",
+          "Masyarakat perkotaan tidak dapat menerapkan kerja sama karena tidak memiliki sawah.",
+          "Setiap daerah diwajibkan mengganti nama tradisinya menjadi Siskamling."
         ],
         answer: 1,
-        bahas: "Kata بَلَغَ dalam konteks mencapai kedudukan tinggi bersinonim dengan وَصَلَ إِلَى (mencapai)."
+        bahas: "Keragaman kerja sama daerah menunjukkan kekayaan kearifan lokal yang beradaptasi dengan kebutuhan masyarakat (agraris maupun urban) namun tetap berpijak pada semangat gotong royong."
       },
       {
-        no: 20, type: "PG", cog: "C2", topic: "Pemahaman Teks • Informasi Rinci dalam Paragraf",
-        narasi: `<div class="arab">زَارَ الْإِمَامُ الْبُخَارِيُّ مُدُنًا عَدِيدَةً لِطَلَبِ الْحَدِيثِ، مِنْهَا: مَكَّةُ، وَالْمَدِينَةُ، وَبَغْدَادُ، وَالْبَصْرَةُ، وَالْكُوفَةُ، وَدِمَشْقُ.</div>`,
-        question: "Berapa jumlah kota yang disebutkan secara tersurat dalam paragraf perjalanan Imam Bukhari tersebut?",
+        no: 14, type: "PG", cog: "C2/HOTS (L3)", topic: "Peran Lembaga-Lembaga Negara di Indonesia",
+        narasi: "Sesuai UUD NRI Tahun 1945 pasca-amendemen, kekuasaan negara di Indonesia dijalankan oleh lembaga-lembaga tinggi negara dengan fungsi eksekutif, legislatif, yudikatif, dan eksaminatif yang saling mengawasi dan mengimbangi.",
+        question: "Pasangan lembaga negara dan peran konstitusionalnya yang paling tepat adalah...",
         options: [
-          "4 kota (أَرْبَعُ مُدُنٍ)",
-          "5 kota (خَمْسُ مُدُنٍ)",
-          "6 kota (سِتُّ مُدُنٍ)",
-          "7 kota (سَبْعُ مُدُنٍ)",
-          "8 kota (ثَمَانِي مُدُنٍ)"
-        ],
-        answer: 2,
-        bahas: "Kota yang disebutkan ada 6: (1) Makkah, (2) Madinah, (3) Baghdad, (4) Bashrah, (5) Kufah, (6) Damaskus."
-      },
-      {
-        no: 21, type: "PG", cog: "C1", topic: "Tokoh Ilmuwan Muslim • Kitab Al-Hawi (Kedokteran)",
-        narasi: `<div class="arab">هُوَ طَبِيبٌ مُسْلِمٌ مَشْهُورٌ، أَلَّفَ الْمَوْسُوعَةَ الطِّبِّيَّةَ الْكَبِيرَةَ الْمَعْرُوفَةَ بِكِتَابِ "الْحَاوِي فِي الطِّبِّ".</div>`,
-        question: "Ilmuwan Muslim bidang kedokteran yang menulis kitab Al-Hawi (الْحَاوِي) berdasarkan informasi tersebut adalah...",
-        options: ["Ibnu Sina", "Abu Bakar Ar-Razi", "Jabir bin Hayyan", "Al-Khawarizmi", "Ibnu Khaldun"],
-        answer: 1,
-        bahas: "Abu Bakar Muhammad bin Zakariya Ar-Razi adalah dokter muslim terkenal penulis kitab ensiklopedia kedokteran 'Al-Hawi fi ath-Thibb'."
-      },
-      {
-        no: 22, type: "PG", cog: "C1", topic: "Tokoh Ilmuwan Muslim • Jabir bin Hayyan & Ilmu Kimia",
-        narasi: `<div class="arab">يُلَقَّبُ بِأَبِي الْكِيمِيَاءِ، وَمِنْ أَشْهَرِ مُؤَلَّفَاتِهِ كِتَابُ "أَسْرَارِ الْكِيمِيَاءِ" وَكِتَابُ "السَّبْعِينَ".</div>`,
-        question: "Ilmuwan Muslim yang menulis kitab Asrar al-Kimiya (أَسْرَارُ الْكِيمِيَاءِ) dan dijuluki Bapak Ilmu Kimia adalah...",
-        options: ["Al-Biruni", "Jabir bin Hayyan", "Al-Kindi", "Ibnu Rusyd", "Al-Idrisi"],
-        answer: 1,
-        bahas: "Jabir bin Hayyan (Geber) adalah perintis ilmu kimia modern dan penulis kitab Asrar al-Kimiya."
-      },
-      {
-        no: 23, type: "PG", cog: "C1", topic: "Tokoh Ilmuwan Muslim • Ibnu Sina & Al-Qanun fi ath-Thibb",
-        narasi: `<div class="arab">يُعَدُّ كِتَابُ "الْقَانُونُ فِي الطِّبِّ" مَرْجِعًا رَئِيسِيًّا فِي الْجَامِعَاتِ الْأُورُوبِّيَّةِ لِعِدَّةِ قُرُونٍ.</div>`,
-        question: "Tokoh ilmuwan Muslim yang menulis kitab Al-Qanun fi ath-Thibb (الْقَانُونُ فِي الطِّبِّ) adalah...",
-        options: ["Imam Al-Ghazali", "Ibnu Sina", "Jabir bin Hayyan", "Al-Farabi", "Al-Khawarizmi"],
-        answer: 1,
-        bahas: "Ibnu Sina (Avicenna) adalah penulis kitab kedokteran monumental Al-Qanun fi ath-Thibb (The Canon of Medicine)."
-      },
-      {
-        no: 24, type: "PG", cog: "C3", topic: "Tokoh Ilmuwan Muslim • Ilmuwan Bidang Ilmu Umum",
-        narasi: "Perhatikan daftar nama berikut: (1) Jabir bin Hayyan, (2) Imam Malik, (3) Ibnu Sina, (4) Al-Khawarizmi, (5) Imam Bukhari, (6) Al-Biruni.",
-        question: "Kelompok tokoh yang berkaitan dengan bidang ilmu umum (Kimia, Kedokteran, Matematika, Astronomi) adalah...",
-        options: ["(1), (2), dan (5)", "(1), (3), (4), dan (6)", "(2), (3), dan (5)", "(2), (4), dan (5)", "(3), (5), dan (6)"],
-        answer: 1,
-        bahas: "Jabir bin Hayyan (kimia), Ibnu Sina (kedokteran), Al-Khawarizmi (matematika), dan Al-Biruni (astronomi/geografi) adalah ilmuwan bidang ilmu umum."
-      },
-      {
-        no: 25, type: "PG", cog: "C3", topic: "Hiwar • Pertanyaan Tentang Karya Terkenal Ibnu Sina",
-        narasi: `<div class="arab">فَاطِمَةُ : .......................... ؟<br/>عَائِشَةُ : أَشْهَرُ مُؤَلَّفَاتِ ابْنِ سِينَا هُوَ كِتَابُ "الْقَانُونُ فِي الطِّبِّ".</div>`,
-        question: "Bentuk pertanyaan yang tepat untuk melengkapi dialog tersebut adalah...",
-        options: [
-          "<span class='arab-inline'>مَتَى وُلِدَ ابْنُ سِينَا؟</span>",
-          "<span class='arab-inline'>مَا أَشْهَرُ مُؤَلَّفَاتِ ابْنِ سِينَا؟</span>",
-          "<span class='arab-inline'>أَيْنَ عَاشَ ابْنُ سِينَا؟</span>",
-          "<span class='arab-inline'>لِمَاذَا دَرَسَ ابْنُ سِينَا الطِّبَّ؟</span>",
-          "<span class='arab-inline'>هَلْ سَافَرَ ابْنُ سِينَا إِلَى مِصْرَ؟</span>"
+          "Mahkamah Konstitusi (MK) — memeriksa pengelolaan dan tanggung jawab keuangan negara.",
+          "Badan Pemeriksa Keuangan (BPK) — memeriksa pengelolaan dan tanggung jawab tentang keuangan negara.",
+          "Komisi Yudisial (KY) — membuat undang-undang bersama Presiden.",
+          "Dewan Perwakilan Rakyat (DPR) — mengadili sengketa hasil pemilihan umum.",
+          "Majelis Permusyawaratan Rakyat (MPR) — menjalankan pemerintahan sehari-hari."
         ],
         answer: 1,
-        bahas: "Pertanyaan 'Mā asyharu mu'allafāti Ibni Sīnā?' (Apa karya paling terkenal Ibnu Sina?) tepat berpasangan dengan jawaban 'Asyharu mu'allafāti Ibni Sīnā huwa kitābul-Qānūn fiṭ-Ṭibb'."
+        bahas: "BPK bertugas memeriksa pengelolaan dan tanggung jawab keuangan negara (Pasal 23E UUD 1945). MK menguji UU dan memutus sengketa pemilu; DPR membentuk UU bersama Presiden; KY mengusulkan pengangkatan hakim agung dan menjaga kehormatan hakim."
       },
       {
-        no: 26, type: "PG", cog: "C4", topic: "Tokoh Ilmuwan Muslim • Analisis Pernyataan Jabir bin Hayyan",
-        narasi: `<div class="arab">جَابِرُ بْنُ حَيَّانَ عَالِمٌ مُسْلِمٌ بَرَعَ فِي عِلْمِ الْكِيمِيَاءِ، وَاعْتَمَدَ عَلَى التَّجْرِبَةِ الْعَمَلِيَّةِ، وَأَلَّفَ كِتَابَ "<u>صَحِيحِ مُسْلِمٍ</u>".</div>`,
-        question: "Informasi atau kata yang TIDAK tepat dalam pernyataan tentang Jabir bin Hayyan di atas adalah...",
+        no: 15, type: "PG", cog: "C2/HOTS (L3)", topic: "Peran Lembaga Negara Bidang Politik",
+        narasi: "Dalam sistem ketatanegaraan Indonesia, lembaga perwakilan rakyat berperan menyalurkan aspirasi politik warga negara, membahas serta mengesahkan rancangan undang-undang bersama pemerintah, dan mengawasi jalannya kebijakan pemerintah.",
+        question: "Lembaga negara yang memiliki peran sentral dalam fungsi legislasi, anggaran, dan pengawasan di bidang politik nasional tersebut adalah...",
         options: [
-          "<span class='arab-inline'>عَالِمٌ مُسْلِمٌ</span>",
-          "<span class='arab-inline'>عِلْمِ الْكِيمِيَاءِ</span>",
-          "<span class='arab-inline'>التَّجْرِبَةِ الْعَمَلِيَّةِ</span>",
-          "<span class='arab-inline'>صَحِيحِ مُسْلِمٍ</span>",
-          "<span class='arab-inline'>بَرَعَ</span>"
-        ],
-        answer: 3,
-        bahas: "Shahih Muslim adalah kitab hadis karya Imam Muslim, bukan karya Jabir bin Hayyan."
-      },
-      {
-        no: 27, type: "PG", cog: "C1", topic: "Tokoh Ilmuwan Muslim • Informasi Kuantitatif Karya Ibnu Sina",
-        narasi: `<div class="arab">تُرْجِمَتْ كُتُبُ ابْنِ سِينَا إِلَى <u>عَشْرِ</u> لُغَاتٍ أَجْنَبِيَّةٍ مِثْلِ اللَّاتِينِيَّةِ وَالْإِنْجِلِيزِيَّةِ وَالْفَرَنْسِيَّةِ.</div>`,
-        question: "Ungkapan bilangan yang sesuai dengan arti kata bergaris bawah (عَشْرِ لُغَاتٍ) adalah...",
-        options: ["5 bahasa asing", "7 bahasa asing", "10 bahasa asing", "12 bahasa asing", "20 bahasa asing"],
-        answer: 2,
-        bahas: "عَشْرِ لُغَاتٍ berarti 'sepuluh (10) bahasa'."
-      },
-      {
-        no: 28, type: "PG", cog: "C2", topic: "Sharaf • Fi'il Madhi Mabni Lil Majhul",
-        narasi: `<div class="arab"><u>تُرْجِمَ</u> كِتَابُ الْقَانُونِ إِلَى اللُّغَةِ اللَّاتِينِيَّةِ.</div>`,
-        question: "Klasifikasi bentuk kata (تُرْجِمَ) berdasarkan jenis waktu dan bentuk pelakunya adalah...",
-        options: [
-          "Fi'il madhi mabni lil ma'lum (kata kerja aktif lampau)",
-          "Fi'il madhi mabni lil majhul (kata kerja pasif lampau)",
-          "Fi'il mudhari' mabni lil majhul (kata kerja pasif sekarang)",
-          "Fi'il amr (kata kerja perintah)",
-          "Isim maf'ul (kata benda pasif)"
+          "Mahkamah Agung (MA)",
+          "Dewan Perwakilan Rakyat (DPR)",
+          "Badan Pemeriksa Keuangan (BPK)",
+          "Komisi Yudisial (KY)",
+          "Bank Indonesia (BI)"
         ],
         answer: 1,
-        bahas: "تُرْجِمَ (telah diterjemahkan) berwazan فُعْلِلَ (dhammah huruf pertama, kasrah sebelum akhir) yang merupakan fi'il madhi mabni lil majhul."
+        bahas: "Berdasarkan Pasal 20A UUD NRI 1945, DPR memiliki fungsi legislasi, fungsi anggaran, dan fungsi pengawasan sebagai lembaga perwakilan politik rakyat."
       },
       {
-        no: 29, type: "PG", cog: "C1", topic: "Kosakata Bahasa Arab • Antonim (مضاد)",
-        narasi: `<div class="arab">بَلَغَتْ نَهْضَةُ الْعُلُومِ مَرْحَلَةً مُهِمَّةً وَلَمْ تَكُنْ <u>نِهَايَةً</u> لِلْإِبْدَاعِ.</div>`,
-        question: "Antonim (مُضَادّ) dari kosakata (نِهَايَةٌ) yang berarti 'akhir' adalah...",
+        no: 16, type: "PG", cog: "C2/HOTS (L3)", topic: "Peran Lembaga Negara (Mahkamah Konstitusi)",
+        narasi: "Ketika sebuah undang-undang yang disahkan pemerintah dan DPR dinilai oleh sekelompok warga negara bertentangan dengan hak konstitusional dalam UUD NRI Tahun 1945, warga negara dapat mengajukan permohonan uji materiil (judicial review) ke lembaga peradilan konstitusi.",
+        question: "Lembaga negara yang berwenang mengadili pada tingkat pertama dan terakhir yang putusannya bersifat final untuk menguji undang-undang terhadap UUD tersebut adalah...",
         options: [
-          "<span class='arab-inline'>بِدَايَةٌ</span> (awal/permulaan)",
-          "<span class='arab-inline'>خَاتِمَةٌ</span> (penutup)",
-          "<span class='arab-inline'>غَايَةٌ</span> (tujuan)",
-          "<span class='arab-inline'>نَتِيجَةٌ</span> (hasil)",
-          "<span class='arab-inline'>وَسَطٌ</span> (tengah)"
+          "Mahkamah Agung (MA)",
+          "Mahkamah Konstitusi (MK)",
+          "Komisi Yudisial (KY)",
+          "Dewan Perwakilan Daerah (DPD)",
+          "Majelis Permusyawaratan Rakyat (MPR)"
         ],
-        answer: 0,
-        bahas: "نِهَايَةٌ berarti akhir/penghujung, antonimnya adalah بِدَايَةٌ (permulaan/awal)."
+        answer: 1,
+        bahas: "Sesuai Pasal 24C ayat (1) UUD NRI 1945, Mahkamah Konstitusi berwenang menguji undang-undang terhadap Undang-Undang Dasar."
       },
       {
-        no: 30, type: "PG", cog: "C2", topic: "Sharaf • Fi'il Mudhari' Mabni Lil Majhul",
-        narasi: `<div class="arab"><u>يُدْرَسُ</u> كِتَابُ ابْنِ سِينَا فِي الْجَامِعَاتِ الْأُورُوبِّيَّةِ.</div>`,
-        question: "Jenis fi'il dari kata (يُدْرَسُ) berdasarkan bentuk waktu dan konstruksi pasifnya adalah...",
+        no: 17, type: "PG", cog: "C2/HOTS (L3)", topic: "Peran Lembaga dalam Penyusunan APBD",
+        narasi: "Setiap tahun, pemerintah daerah merencanakan program pembangunan daerah beserta sumber pendanaan dan alokasi belanjanya dalam Anggaran Pendapatan dan Belanja Daerah (APBD) agar tepat sasaran bagi masyarakat daerah.",
+        question: "Peran lembaga pemerintahan di daerah dalam penyusunan APBD yang paling tepat adalah...",
         options: [
-          "Fi'il madhi mabni lil majhul",
-          "Fi'il mudhari' mabni lil ma'lum",
-          "Fi'il mudhari' mabni lil majhul",
-          "Fi'il madhi mabni lil ma'lum",
-          "Fi'il amr"
+          "Mahkamah Agung menyusun APBD dan mengesahkannya tanpa persetujuan daerah.",
+          "Kepala Daerah (Gubernur/Bupati/Wali Kota) mengajukan Rancangan Perda APBD untuk dibahas dan disetujui bersama Dewan Perwakilan Rakyat Daerah (DPRD).",
+          "Komisi Pemilihan Umum menetapkan besarnya APBD setiap kabupaten.",
+          "DPR RI di pusat menyusun seluruh rincian belanja desa dan kelurahan.",
+          "BPK bertugas merancang dan membelanjakan dana APBD secara langsung."
         ],
-        answer: 2,
-        bahas: "يُدْرَسُ (dipelajari/sedang dipelajari) diawali ya' mudhara'ah berharakat dhammah dan huruf sebelum akhir berharakat fathah (يُفْعَلُ), sehingga merupakan fi'il mudhari' mabni lil majhul."
+        answer: 1,
+        bahas: "Rancangan APBD disusun oleh Pemerintah Daerah (eksekutif daerah/Kepala Daerah) kemudian dibahas dan disetujui bersama DPRD (legislatif daerah) menjadi Peraturan Daerah tentang APBD."
       },
       {
-        no: 31, type: "PGK_BS", cog: "C2", topic: "Faktor Perkembangan Peradaban Islam",
-        narasi: "Peradaban Islam mengalami kemajuan pesat pada abad pertengahan karena berbagai faktor pendorong internal maupun eksternal.",
-        question: "Tentukan kebenaran (Benar/Salah) pernyataan berikut tentang faktor yang memengaruhi perkembangan peradaban Islam!",
+        no: 18, type: "PG", cog: "C2/HOTS (L3)", topic: "Peran Lembaga Negara Tingkat Pusat",
+        narasi: "Di tingkat pusat, UUD NRI Tahun 1945 mengatur wewenang lembaga negara untuk melantik Presiden dan Wakil Presiden hasil pemilu, serta berwenang mengubah dan menetapkan Undang-Undang Dasar.",
+        question: "Lembaga negara tingkat pusat yang memiliki kewenangan konstitusional tersebut adalah...",
+        options: [
+          "Komisi Yudisial (KY)",
+          "Majelis Permusyawaratan Rakyat (MPR)",
+          "Badan Pemeriksa Keuangan (BPK)",
+          "Dewan Perwakilan Daerah (DPD)",
+          "Mahkamah Agung (MA)"
+        ],
+        answer: 1,
+        bahas: "Berdasarkan Pasal 3 UUD NRI 1945, MPR berwenang mengubah dan menetapkan UUD serta melantik Presiden dan/atau Wakil Presiden."
+      },
+      {
+        no: 19, type: "PG", cog: "C2/HOTS (L3)", topic: "Fungsi Hak Prerogatif Presiden",
+        narasi: "Sebagai Kepala Negara sekaligus Kepala Pemerintahan, Presiden Republik Indonesia memiliki hak istimewa (hak prerogatif) yang dijamin oleh UUD NRI Tahun 1945 agar pemerintahan berjalan efektif dan keadilan dapat ditegakkan.",
+        question: "Contoh penerapan hak prerogatif Presiden yang tepat sesuai UUD NRI Tahun 1945 adalah...",
+        options: [
+          "Membubarkan DPR apabila rancangan undang-undang tidak disetujui.",
+          "Mengangkat dan memberhentikan menteri-menteri negara serta memberikan grasi, amnesti, abolisi, dan rehabilitasi (dengan pertimbangan MA atau DPR).",
+          "Menguji peraturan daerah terhadap undang-undang.",
+          "Memeriksa laporan keuangan kementerian secara mandiri menggantikan BPK.",
+          "Mengubah pasal-pasal dalam UUD NRI Tahun 1945 secara sepihak."
+        ],
+        answer: 1,
+        bahas: "Hak prerogatif Presiden meliputi pengangkatan/pemberhentian menteri (Pasal 17), pemberian grasi & rehabilitasi dengan pertimbangan MA, serta amnesti & abolisi dengan pertimbangan DPR (Pasal 14)."
+      },
+      {
+        no: 20, type: "PG", cog: "C2/HOTS (L3)", topic: "Prinsip Lembaga Negara dalam Menjalankan Tugas",
+        narasi: "Dalam negara hukum yang demokratis, tidak ada satu pun lembaga negara yang memiliki kekuasaan mutlak tanpa batas. Setiap lembaga negara saling mengawasi agar tidak terjadi penyalahgunaan wewenang.",
+        question: "Prinsip utama yang harus dipegang oleh lembaga-lembaga negara di Indonesia dalam menjalankan tugasnya adalah...",
+        options: [
+          "Prinsip kekuasaan absolut dan kerahasiaan mutlak dari pengawasan publik.",
+          "Prinsip checks and balances (saling mengawasi dan mengimbangi), supremasi hukum, akuntabilitas, serta transparansi demi kepentingan rakyat.",
+          "Prinsip sentralisasi seluruh kekuasaan di tangan satu lembaga tunggal.",
+          "Prinsip loyalitas kepada kepentingan partai politik penguasa semata.",
+          "Prinsip mengabaikan konstitusi demi mempercepat keputusan."
+        ],
+        answer: 1,
+        bahas: "Lembaga negara Indonesia bekerja berlandaskan prinsip konstitusionalisme, supremasi hukum, checks and balances, akuntabilitas, dan keterbukaan publik."
+      },
+      {
+        no: 21, type: "PG", cog: "C2/HOTS (L3)", topic: "Contoh Sikap Nilai Kodrati Pancasila",
+        narasi: "Nilai-nilai Pancasila berakar pada hakikat kodrati manusia sebagai makhluk ciptaan Tuhan yang bermartabat, memiliki akal budi, hati nurani, serta hidup berdampingan secara sosial dengan sesama.",
+        question: "Contoh sikap berikut yang paling mencerminkan penghayatan terhadap nilai kodrati Pancasila adalah...",
+        options: [
+          "Membeda-bedakan perlakuan terhadap teman berdasarkan status ekonomi keluarganya.",
+          "Menjalankan ibadah sesuai keyakinan dengan penuh kesadaran serta menghormati hak, martabat, dan kebebasan sesama manusia secara adil.",
+          "Memaksakan kehendak pribadi kepada orang lain dalam diskusi kelas.",
+          "Mengabaikan penderitaan tetangga yang terkena musibah karena merasa bukan urusannya.",
+          "Mengukur kemuliaan seseorang hanya dari kekayaan materi."
+        ],
+        answer: 1,
+        bahas: "Nilai kodrati menempatkan manusia sesuai fitrahnya sebagai makhluk Tuhan (religius), bermartabat (kemanusiaan), dan makhluk sosial yang saling menghormati."
+      },
+      {
+        no: 22, type: "PG", cog: "C2/HOTS (L3)", topic: "Demokrasi sebagai Identitas Masyarakat Indonesia",
+        narasi: "Jauh sebelum mengenal istilah demokrasi modern dari Barat, masyarakat Nusantara telah mempraktikkan tradisi rembuk desa dan musyawarah mufakat untuk menentukan kepentingan bersama.",
+        question: "Contoh penerapan demokrasi yang mencerminkan identitas masyarakat Indonesia adalah...",
+        options: [
+          "Mengambil keputusan organisasi hanya berdasarkan suara pemimpin tanpa mendengar anggota.",
+          "Mengutamakan musyawarah untuk mufakat dalam rapat warga atau OSIS dengan menghargai setiap pendapat secara santun, serta menyelenggarakan pemilihan pemimpin secara jujur dan adil.",
+          "Menggunakan aksi kekerasan untuk memaksakan pendapat kelompok minoritas maupun mayoritas.",
+          "Melarang warga menyampaikan kritik yang membangun terhadap kebijakan desa.",
+          "Menentukan ketua kelas berdasarkan keturunan atau kekayaan orang tua."
+        ],
+        answer: 1,
+        bahas: "Identitas demokrasi Indonesia (Demokrasi Pancasila) berakar pada budaya musyawarah mufakat, penghormatan terhadap keragaman pendapat, dan semangat kekeluargaan."
+      },
+      {
+        no: 23, type: "PG", cog: "C2/HOTS (L3)", topic: "Nilai Kodrati pada Manusia",
+        narasi: "Dalam filsafat Pancasila (Notonagoro), hakikat manusia bersifat monodualis dan monopluralis: memiliki raga dan jiwa, berperan sebagai makhluk individu sekaligus makhluk sosial, serta berkedudukan sebagai makhluk pribadi yang berdiri sendiri dan makhluk Tuhan Yang Maha Esa.",
+        question: "Pernyataan berikut yang paling tepat menggambarkan hal kodrati pada manusia adalah...",
+        options: [
+          "Manusia dapat hidup sepenuhnya terisolasi tanpa membutuhkan bantuan orang lain sejak lahir hingga wafat.",
+          "Manusia secara kodrati memiliki akal budi, hati nurani, kehendak bebas yang bertanggung jawab, serta kodrat sebagai makhluk individu sekaligus makhluk sosial ciptaan Tuhan.",
+          "Kodrat manusia ditentukan sepenuhnya oleh jabatan politik yang dimilikinya.",
+          "Manusia hanya memiliki dimensi fisik biologis tanpa dimensi spiritual.",
+          "Kodrat manusia membuat seseorang berhak menindas kelompok lain yang lebih lemah."
+        ],
+        answer: 1,
+        bahas: "Secara kodrati, manusia dianugerahi Tuhan akal, nurani, dan kebebasan, serta tidak bisa lepas dari kodratnya sebagai makhluk individu dan makhluk sosial."
+      },
+      {
+        no: 24, type: "PG", cog: "C2/HOTS (L3)", topic: "Sikap Pendiri Negara dalam Pengambilan Keputusan",
+        narasi: "Menjelang pengesahan UUD 1945 pada 18 Agustus 1945, terdapat keberatan dari perwakilan masyarakat Indonesia bagian timur mengenai tujuh kata dalam rumusan sila pertama Piagam Jakarta. Melalui lobi singkat dan musyawarah yang arif bersama tokoh-tokoh Islam seperti Ki Bagus Hadikusumo dan Wachid Hasyim, Mohammad Hatta mengusulkan perubahan rumusan menjadi 'Ketuhanan Yang Maha Esa' demi menjaga keutuhan bangsa.",
+        question: "Sikap dan perilaku para pendiri negara dalam praktik pengambilan keputusan tersebut yang patut diteladani adalah...",
+        options: [
+          "Sikap keras kepala mempertahankan kepentingan golongan masing-masing.",
+          "Sikap berjiwa besar, mengedepankan musyawarah, toleransi, dan rela berkorban mengutamakan persatuan bangsa di atas kepentingan kelompok.",
+          "Sikap tergesa-gesa mengambil keputusan tanpa mendengarkan aspirasi daerah lain.",
+          "Sikap mengabaikan nilai-nilai ketuhanan dalam dasar negara.",
+          "Sikap membiarkan perpecahan wilayah demi mempertahankan rumusan awal."
+        ],
+        answer: 1,
+        bahas: "Peristiwa 18 Agustus 1945 menunjukkan kenegarawanan para pendiri bangsa: berjiwa besar, toleran, bermusyawarah dengan kepala dingin, dan menempatkan keutuhan NKRI di atas segalanya."
+      },
+      {
+        no: 25, type: "PG", cog: "C4/HOTS (L3)", topic: "KTT & Kekuatan Keberagaman Budaya Indonesia",
+        narasi: "Saat Indonesia menjadi tuan rumah Konferensi Tingkat Tinggi (KTT) internasional seperti KTT G20 di Bali maupun KTT ASEAN di Labuan Bajo, para kepala negara dan delegasi dunia disambut dengan pertunjukan tari tradisional, jamuan kuliner khas Nusantara, serta busana tenun dan batik daerah.",
+        question: "Cara Indonesia menunjukkan kekuatan dan modal bangsa dalam aspek keberagaman budaya pada perhelatan KTT tersebut adalah...",
+        options: [
+          "Menyembunyikan budaya lokal agar seluruh acara terlihat seragam dengan budaya Barat.",
+          "Menjadikan kekayaan seni, busana tradisional (batik/tenun), kuliner, dan kerukunan multikultural sebagai instrumen diplomasi budaya (soft power) yang memukau dunia.",
+          "Hanya menampilkan budaya dari satu provinsi saja dan mengabaikan daerah lain.",
+          "Mewajibkan seluruh delegasi asing mengenakan pakaian adat sepanjang konferensi berlangsung.",
+          "Mengganti seluruh bahasa resmi KTT menjadi bahasa daerah tertentu."
+        ],
+        answer: 1,
+        bahas: "Diplomasi budaya dalam forum KTT membuktikan bahwa keberagaman budaya Nusantara merupakan modal sosial dan soft power bangsa yang memperkuat citra positif Indonesia di mata dunia."
+      },
+      {
+        no: 26, type: "PG", cog: "C4/HOTS (L3)", topic: "Peluang Indonesia dalam Kerja Sama Internasional",
+        narasi: "Keterlibatan aktif Indonesia dalam berbagai kerja sama bilateral, regional (ASEAN), maupun multilateral (G20, WTO) membuka akses pasar global, pertukaran teknologi, dan kemitraan pendidikan.",
+        question: "Telaah peluang paling strategis bagi Indonesia di berbagai bidang melalui kerja sama internasional tersebut adalah...",
+        options: [
+          "Peluang menutup seluruh pelabuhan ekspor agar barang tidak keluar negeri.",
+          "Peluang memperluas ekspor produk UMKM dan ekonomi kreatif ke pasar global, menarik investasi teknologi hijau/digital, serta meningkatkan kualitas SDM melalui beasiswa dan riset internasional.",
+          "Peluang bergantung sepenuhnya pada produk impor tanpa mengembangkan industri lokal.",
+          "Peluang memindahkan seluruh tenaga kerja terampil ke luar negeri secara permanen.",
+          "Peluang menghapuskan perlindungan terhadap produk pertanian dalam negeri."
+        ],
+        answer: 1,
+        bahas: "Kerja sama internasional memberi peluang besar di bidang ekonomi (ekspor UMKM/hilirisasi), teknologi (transfer IPTEK & energi hijau), serta SDM (beasiswa dan kolaborasi riset)."
+      },
+      {
+        no: 27, type: "PG", cog: "C2/HOTS (L3)", topic: "Hak atas Kebebasan Berserikat",
+        narasi: "Sejumlah mahasiswa dan warga membentuk organisasi komunitas peduli lingkungan hidup secara sah, menyusun anggaran dasar, dan menyampaikan usulan kebijakan pengelolaan sampah kepada pemerintah daerah secara tertib.",
+        question: "Hak warga negara atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat seperti pada ilustrasi tersebut dijamin secara tegas dalam UUD NRI Tahun 1945, tepatnya...",
+        options: [
+          "Pasal 27 ayat (3) tentang bela negara",
+          "Pasal 28E ayat (3) dan Pasal 28 tentang kemerdekaan berserikat, berkumpul, dan mengeluarkan pendapat",
+          "Pasal 30 ayat (1) tentang pertahanan dan keamanan",
+          "Pasal 33 ayat (3) tentang penguasaan sumber daya alam",
+          "Pasal 34 ayat (1) tentang pemeliharaan fakir miskin"
+        ],
+        answer: 1,
+        bahas: "Pasal 28E ayat (3) UUD NRI 1945 berbunyi: 'Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat' (diperkuat Pasal 28)."
+      },
+      {
+        no: 28, type: "PG", cog: "C4/HOTS (L3)", topic: "Contoh Pelanggaran Hak Warga Negara",
+        narasi: "Dalam kehidupan bermasyarakat dan bernegara, hak warga negara yang dijamin konstitusi terkadang menghadapi ancaman pengingkaran maupun pelanggaran, baik oleh oknum aparat maupun sesama anggota masyarakat.",
+        question: "Manakah contoh peristiwa berikut yang paling jelas menunjukkan terjadinya pelanggaran hak warga negara?",
+        options: [
+          "Seorang pengendara ditilang polisi karena menerobos lampu merah lalu lintas.",
+          "Penolakan layanan kesehatan darurat di rumah sakit atau pemecatan pekerja secara sepihak tanpa alasan hukum dan tanpa pemenuhan hak dasar, serta pembungkaman kritik warga secara sewenang-wenang.",
+          "Siswa diwajibkan mengenakan seragam sekolah dan datang tepat waktu.",
+          "Warga negara membayar pajak penghasilan sesuai ketentuan undang-undang.",
+          "Pemerintah menetapkan aturan batas usia minimal pembuatan SIM."
+        ],
+        answer: 1,
+        bahas: "Pelanggaran hak warga negara terjadi ketika hak dasar yang dijamin konstitusi (kesehatan, keadilan hukum, berpendapat, pekerjaan layak) dirampas atau dihalangi secara melawan hukum. Adapun penilangan pelanggar lalu lintas atau aturan pajak adalah penegakan kewajiban."
+      },
+      {
+        no: 29, type: "PG", cog: "C2/HOTS (L3)", topic: "Kewajiban Warga Negara Demi Nilai Pancasila",
+        narasi: "Hak dan kewajiban warga negara harus berjalan seimbang. Untuk mewujudkan masyarakat yang adil, makmur, dan beradab sesuai nilai-nilai Pancasila, setiap warga negara dituntut menunaikan kewajibannya secara sadar.",
+        question: "Contoh kewajiban warga negara terhadap negara demi mewujudkan nilai-nilai Pancasila adalah...",
+        options: [
+          "Menuntut fasilitas negara tanpa bersedia menaati peraturan yang berlaku.",
+          "Menjunjung hukum dan pemerintahan dengan menaati aturan, membayar pajak tepat waktu, menjaga persatuan, serta menghormati hak asasi sesama warga.",
+          "Menghindari kewajiban bela negara ketika negara menghadapi ancaman.",
+          "Mengutamakan kepentingan pribadi dengan merusak fasilitas umum.",
+          "Memboikot pemilihan umum dan menolak membayar pajak daerah."
+        ],
+        answer: 1,
+        bahas: "Kewajiban warga negara meliputi ketaatan hukum (Pasal 27 ayat 1), bela negara (Pasal 27 ayat 3 & 30), menghormati HAM orang lain (Pasal 28J), dan membayar pajak."
+      },
+      {
+        no: 30, type: "PG", cog: "C2/HOTS (L3)", topic: "Landasan Konstitusional Hak Bidang Pendidikan",
+        narasi: "Pendidikan merupakan hak dasar setiap warga negara Indonesia sekaligus menjadi kewajiban negara untuk membiayai pendidikan dasar dan memajukan ilmu pengetahuan guna mencerdaskan kehidupan bangsa.",
+        question: "Landasan konstitusional hak warga negara dalam bidang pendidikan tercantum dalam UUD NRI Tahun 1945 pada...",
+        options: [
+          "Pasal 29 ayat (1) dan (2)",
+          "Pasal 31 ayat (1) sampai dengan (5)",
+          "Pasal 32 ayat (1) dan (2)",
+          "Pasal 33 ayat (1) sampai dengan (4)",
+          "Pasal 36A tentang lambang negara"
+        ],
+        answer: 1,
+        bahas: "Pasal 31 UUD NRI 1945 secara khusus mengatur hak memperoleh pendidikan (ayat 1), kewajiban mengikuti pendidikan dasar dan pembiayaan oleh pemerintah (ayat 2), sistem pendidikan nasional (ayat 3), serta anggaran pendidikan minimal 20% (ayat 4)."
+      },
+      {
+        no: 31, type: "PGK_BS", cog: "C4/HOTS (L3)", topic: "Syarat Menjadi Anggota DPD",
+        narasi: "Dewan Perwakilan Daerah (DPD) merupakan lembaga legislatif yang mewakili aspirasi daerah (provinsi) di tingkat pusat yang dipilih langsung melalui Pemilihan Umum.",
+        question: "Tentukan status kebenaran (Benar/Salah) pernyataan mengenai syarat menjadi calon anggota Dewan Perwakilan Daerah (DPD) berikut!",
         statements: [
-          "Dorongan ajaran Al-Qur'an dan Hadis untuk menuntut ilmu, meneliti alam, dan menggunakan akal menjadi faktor utama kemajuan.",
-          "Gerakan penerjemahan buku-buku ilmu pengetahuan dari Yunani, Persia, dan India ke dalam bahasa Arab di Baitul Hikmah.",
-          "Dukungan penuh para khalifah terhadap ilmuwan, pendirian perpustakaan, observatorium, dan rumah sakit.",
-          "Kebijakan khalifah Abbasiyah melarang umat Islam mempelajari ilmu kedokteran, matematika, dan astronomi.",
-          "Keterbukaan peradaban Islam dalam berinteraksi dengan budaya lain tanpa meninggalkan prinsip tauhid."
+          "Calon anggota DPD harus berstatus Warga Negara Indonesia (WNI) yang bertakwa kepada Tuhan Yang Maha Esa dan setia kepada Pancasila serta UUD 1945.",
+          "Calon anggota DPD merupakan peserta perseorangan (independen), bukan dicalonkan oleh partai politik.",
+          "Calon anggota DPD wajib memperoleh dukungan minimal dari pemilih di provinsi yang bersangkutan sesuai jumlah penduduk provinsi tersebut.",
+          "Calon anggota DPD harus berasal dari pengurus harian partai politik tertentu agar dapat mendaftar.",
+          "Calon anggota DPD harus berdomisili di wilayah Negara Kesatuan Republik Indonesia dan memenuhi syarat usia minimal (21 tahun) serta pendidikan minimal SMA/sederajat."
         ],
         answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (justru ilmu pengetahuan umum didorong dan difasilitasi penuh).\n5) BENAR."
+        bahas: "1) BENAR.\n2) BENAR (Pasal 22E ayat 4 UUD 1945: peserta pemilu untuk memilih anggota DPD adalah perseorangan).\n3) BENAR.\n4) SALAH (justru anggota DPD adalah wakil non-partai/perseorangan daerah).\n5) BENAR."
       },
       {
-        no: 32, type: "PGK_BS", cog: "C3", topic: "Nahwu • Al-Asma' Al-Khamsah (الأسماء الخمسة)",
-        narasi: "Al-Asma' Al-Khamsah (أَبُو، أَخُو، حَمُو، فُو، ذُو) di-i'rab dengan huruf: rafa' dengan wawu (و), nashab dengan alif (ا), dan jar dengan ya' (ي) apabila bersambung dengan selain ya' mutakallim.",
-        question: "Tentukan ketepatan (Benar/Salah) penggunaan Al-Asma' Al-Khamsah dalam kalimat-kalimat berikut!",
+        no: 32, type: "PGK_BS", cog: "C4/HOTS (L3)", topic: "Dinamika Penerapan Demokrasi di Indonesia",
+        narasi: "Sejak kemerdekaan hingga era Reformasi saat ini, pelaksanaan demokrasi di Indonesia mengalami beberapa fase dinamika sejarah ketatanegaraan.",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan tentang dinamika penerapan demokrasi di Indonesia berikut!",
         statements: [
-          "جَاءَ أَبُوكَ إِلَى الْمَدْرَسَةِ — Tepat karena أَبُوكَ berkedudukan rafa' (fa'il) dengan tanda wawu.",
-          "رَأَيْتُ أَخَاكَ فِي الْمَسْجِدِ — Tepat karena أَخَاكَ berkedudukan nashab (maf'ul bih) dengan tanda alif.",
-          "سَلَّمْتُ عَلَى أَبِيكَ — Tepat karena أَبِيكَ berkedudukan jar setelah huruf عَلَى dengan tanda ya'.",
-          "إِنَّ أَبُوكَ عَالِمٌ كَبِيرٌ — Tepat karena isim إِنَّ harus rafa' dengan wawu.",
-          "هٰذَا الرَّجُلُ ذُو عِلْمٍ وَاسِعٍ — Tepat karena ذُو berkedudukan rafa' (khabar) dengan tanda wawu."
-        ],
-        answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (isim إِنَّ harus nashab dengan alif: إِنَّ أَبَاكَ عَالِمٌ).\n5) BENAR."
-      },
-      {
-        no: 33, type: "PGK_BS", cog: "C3", topic: "Nahwu • Al-Af'al Al-Khamsah (الأفعال الخمسة)",
-        narasi: "Al-Af'al Al-Khamsah adalah setiap fi'il mudhari' yang bersambung dengan alif itsnain (ان), wawu jama'ah (ون), atau ya' mukhathabah (ين).",
-        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai keberadaan Al-Af'al Al-Khamsah dalam kalimat berikut!",
-        statements: [
-          "Kalimat (الطُّلَّابُ يَكْتُبُونَ الدَّرْسَ) mengandung al-af'al al-khamsah yaitu يَكْتُبُونَ.",
-          "Kalimat (الطَّالِبَانِ يَذْهَبَانِ إِلَى الْمَكْتَبَةِ) mengandung al-af'al al-khamsah yaitu يَذْهَبَانِ.",
-          "Kalimat (أَنْتِ تَقْرَئِينَ الْكِتَابَ) mengandung al-af'al al-khamsah yaitu تَقْرَئِينَ.",
-          "Kalimat (الطَّالِبُ يَكْتُبُ الدَّرْسَ) mengandung al-af'al al-khamsah yaitu يَكْتُبُ.",
-          "Kalimat (أَنْتُمْ تَجْتَهِدُونَ فِي الطَّلَبِ) mengandung al-af'al al-khamsah yaitu تَجْتَهِدُونَ."
-        ],
-        answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (يَكْتُبُ adalah fi'il mudhari' mufrad biasa, bukan af'alul khamsah).\n5) BENAR."
-      },
-      {
-        no: 34, type: "PGK_BS", cog: "C2", topic: "Biografi dan Karya Imam Bukhari",
-        narasi: "Imam Muhammad bin Ismail Al-Bukhari (194–256 H) adalah ulama hadis terkemuka sepanjang sejarah Islam.",
-        question: "Nilailah kebenaran (Benar/Salah) pernyataan tentang identitas, gelar, dan karya Imam Bukhari berikut!",
-        statements: [
-          "Nama lengkap beliau adalah Abu Abdillah Muhammad bin Ismail Al-Bukhari.",
-          "Beliau mendapat gelar 'Amirul Mukminin fil Hadis' karena ketelitian dan hafalannya yang luar biasa.",
-          "Karya terbesar beliau adalah Al-Jami' ash-Shahih yang dikenal luas sebagai Shahih al-Bukhari.",
-          "Imam Bukhari menyusun kitab Shahih-nya dengan menyeleksi hadis-hadis secara sangat ketat selama sekitar 16 tahun.",
-          "Imam Bukhari lahir di kota Kairo dan menulis kitab Ihya' Ulumiddin."
+          "Pada masa Demokrasi Parlementer (1950–1959), akuntabilitas pemegang jabatan politik dan kebebasan pers relatif tinggi, namun kabinet sering jatuh-bangun akibat mosi tidak percaya.",
+          "Pada masa Demokrasi Terpimpin (1959–1965), terjadi pemusatan kekuasaan di tangan Presiden dan penyimpangan berupa pengangkatan Presiden Seumur Hidup.",
+          "Pada masa Orde Baru (1966–1998), meskipun mengusung nama Demokrasi Pancasila, praktiknya cenderung sentralistik, membatasi kebebasan pers, dan hanya diikuti tiga kontestan pemilu sejak 1977.",
+          "Pada era Reformasi (1998–sekarang), dilakukan amendemen UUD 1945 yang membatasi masa jabatan presiden maksimal dua periode dan menerapkan pemilihan presiden secara langsung.",
+          "Pemilu langsung Presiden dan Wakil Presiden pertama kali dalam sejarah Indonesia dilaksanakan pada tahun 1955."
         ],
         answer: ["B", "B", "B", "B", "S"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) BENAR.\n5) SALAH (Imam Bukhari lahir di Bukhara; Ihya' Ulumiddin adalah karya Imam Al-Ghazali)."
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) BENAR.\n5) SALAH (Pemilu 1955 memilih anggota DPR dan Konstituante; Pemilu Presiden-Wapres langsung pertama kali terjadi pada tahun 2004)."
       },
       {
-        no: 35, type: "PGK_BS", cog: "C2", topic: "Biografi dan Pemikiran Imam Al-Ghazali",
-        narasi: "Abu Hamid Muhammad bin Muhammad Al-Ghazali (450–505 H) merupakan ulama besar yang pemikirannya memengaruhi dunia Islam.",
-        question: "Nilailah kebenaran (Benar/Salah) pernyataan tentang biografi, gelar, karya, dan pemikiran Imam Al-Ghazali berikut!",
+        no: 33, type: "PGK_BS", cog: "C4/HOTS (L3)", topic: "Peran Lembaga Negara dalam Bidang Budaya",
+        narasi: "Pasal 32 UUD NRI Tahun 1945 mengamanatkan bahwa negara memajukan kebudayaan nasional Indonesia di tengah peradaban dunia dengan menjamin kebebasan masyarakat dalam memelihara dan mengembangkan nilai-nilai budayanya.",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai peran lembaga negara dalam bidang budaya berikut!",
         statements: [
-          "Imam Al-Ghazali lahir di kota Thus, Khurasan (Persia) dan pernah mengajar di Madrasah Nizhamiyah Baghdad.",
-          "Beliau dijuluki 'Hujjatul Islam' karena kepiawaiannya membela akidah Islam dengan argumen rasional dan spiritual.",
-          "Karya monumental beliau yang memadukan fikih, akhlak, dan tasawuf adalah kitab Ihya' Ulumiddin.",
-          "Dalam kitab Tahafut al-Falasifah, beliau mengkritik pemikiran filsafat yang bertentangan dengan akidah Islam.",
-          "Imam Al-Ghazali merupakan penemu rumus aljabar dan penulis kitab Al-Jabr wal-Muqabalah."
+          "Pemerintah (melalui Kementerian Kebudayaan/Kemendikbudristek dan Pemda) berperan mencatat, melindungi, dan mendaftarkan warisan budaya takbenda Indonesia agar tidak diklaim pihak asing.",
+          "Lembaga negara berperan memfasilitasi pengembangan bahasa daerah sebagai bagian dari kekayaan kebudayaan nasional (Pasal 32 ayat 2).",
+          "Pemerintah mendorong diplomasi budaya melalui pengiriman misi kesenian dan pameran budaya Nusantara di forum internasional.",
+          "Berdasarkan Pasal 32 UUD 1945, negara berhak melarang dan menghapus seluruh bahasa daerah agar masyarakat hanya memakai satu bahasa.",
+          "Lembaga legislatif (DPR) bersama pemerintah menyusun Undang-Undang Pemajuan Kebudayaan dan mengalokasikan anggaran pelestarian cagar budaya."
         ],
-        answer: ["B", "B", "B", "B", "S"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) BENAR.\n5) SALAH (penulis Al-Jabr wal-Muqabalah adalah Al-Khawarizmi)."
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (Pasal 32 ayat 2 menegaskan negara justru menghormati dan memelihara bahasa daerah).\n5) BENAR."
       },
       {
-        no: 36, type: "PGK_CHECK", cog: "C3", topic: "Nahwu • Fi'il Mabni Lil Ma'lum (Kata Kerja Aktif)",
-        narasi: "Fi'il mabni lil ma'lum adalah kata kerja aktif yang menyebutkan pelakunya (fa'il) dalam kalimat.",
-        question: "Pilihlah kalimat-kalimat yang mengandung fi'il mabni lil ma'lum (kata kerja aktif)! (Pilih lebih dari satu)",
-        options: [
-          "<span class='arab-inline'>قَرَأَ الطَّالِبُ كِتَابَ التَّارِيخِ.</span>",
-          "<span class='arab-inline'>يَشْرَحُ الْأُسْتَاذُ الدَّرْسَ بِوُضُوحٍ.</span>",
-          "<span class='arab-inline'>فُتِحَ بَابُ الْمَكْتَبَةِ صَبَاحًا.</span>",
-          "<span class='arab-inline'>كَتَبَتْ عَائِشَةُ مَقَالَةً عِلْمِيَّةً.</span>",
-          "<span class='arab-inline'>أَلَّفَ ابْنُ سِينَا كِتَابَ الْقَانُونِ.</span>"
+        no: 34, type: "PGK_BS", cog: "C2/HOTS (L3)", topic: "Ciri-Ciri Demokrasi Menurut Henry B. Mayo",
+        narasi: "Pakar ilmu politik Henry B. Mayo merumuskan sejumlah nilai dan ciri yang mendasari sistem politik demokrasi yang sehat.",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai ciri-ciri demokrasi menurut Henry B. Mayo berikut!",
+        statements: [
+          "Menyelesaikan perselisihan secara damai dan secara melembaga (bukan melalui kekerasan).",
+          "Menjamin terselenggaranya perubahan secara damai dalam suatu masyarakat yang sedang berubah.",
+          "Menyelenggarakan pergantian pimpinan secara teratur melalui pemilu yang berkala.",
+          "Menggunakan kekuatan militer secara bebas untuk menyingkirkan lawan politik yang berbeda pandangan.",
+          "Mengakui serta menganggap wajar adanya keanekaragaman (pluralisme) dan menegakkan keadilan."
         ],
-        answer: [0, 1, 3, 4],
-        bahas: "Kalimat 1 (قَرَأَ), 2 (يَشْرَحُ), 4 (كَتَبَتْ), dan 5 (أَلَّفَ) adalah fi'il mabni lil ma'lum (aktif). Kalimat 3 (فُتِحَ) adalah fi'il mabni lil majhul (pasif: dibuka)."
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "Menurut Henry B. Mayo, ciri demokrasi meliputi: penyelesaian perselisihan secara damai & melembaga, perubahan damai, pergantian pimpinan teratur, membatasi pemakaian kekerasan sampai minimum, mengakui keanekaragaman, dan menegakkan keadilan. Jadi pernyataan 4 salah."
       },
       {
-        no: 37, type: "PGK_CHECK", cog: "C2", topic: "Ulama Bidang Ilmu Agama & Kontribusinya",
-        narasi: "Para ulama Muslim mewariskan karya dan kontribusi penting dalam ilmu-ilmu keislaman (Hadis, Fikih, Tafsir, dan Tasawuf).",
-        question: "Pilihlah pernyataan yang SESUAI antara tokoh Muslim bidang ilmu agama dengan kontribusinya! (Pilih lebih dari satu)",
+        no: 35, type: "PGK_BS", cog: "C2/HOTS (L3)", topic: "Peran Lembaga Penyelenggara Pemilu",
+        narasi: "Berdasarkan Pasal 22E ayat (5) UUD NRI Tahun 1945 dan UU Pemilu, penyelenggaraan pemilihan umum di Indonesia dilaksanakan oleh lembaga penyelenggara pemilu yang bersifat nasional, tetap, dan mandiri (KPU, Bawaslu, dan DKPP).",
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai peran lembaga penyelenggara pemilu berikut!",
+        statements: [
+          "Komisi Pemilihan Umum (KPU) bertugas merencanakan, melaksanakan, dan menetapkan hasil pemilihan umum secara nasional.",
+          "Badan Pengawas Pemilihan Umum (Bawaslu) berperan mengawasi seluruh tahapan penyelenggaraan pemilu serta menindak pelanggaran pemilu.",
+          "Dewan Kehormatan Penyelenggara Pemilu (DKPP) bertugas memeriksa dan memutus pengaduan pelanggaran kode etik penyelenggara pemilu.",
+          "Lembaga penyelenggara pemilu berada di bawah perintah langsung partai politik pemenang pemilu sebelumnya.",
+          "Sifat 'mandiri' berarti penyelenggara pemilu bebas dari pengaruh atau intervensi kekuasaan eksekutif maupun partai politik."
+        ],
+        answer: ["B", "B", "B", "S", "B"],
+        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (penyelenggara pemilu bersifat independen/mandiri, bukan bawahan partai politik).\n5) BENAR."
+      },
+      {
+        no: 36, type: "PGK_CHECK", cog: "C2/HOTS (L3)", topic: "Analisis Kerja Sama dalam Kehidupan Bermasyarakat",
+        narasi: "Kerja sama antarwarga merupakan fondasi penting dalam membangun ketahanan sosial masyarakat Indonesia di berbagai bidang.",
+        question: "Pilihlah pernyataan-pernyataan yang BENAR dalam menganalisis kerja sama di masyarakat! (Pilih lebih dari satu)",
         options: [
-          "Imam Bukhari — Ulama ahli hadis yang menyusun kitab Shahih al-Bukhari.",
-          "Imam Asy-Syafi'i — Ulama fikih yang merumuskan kaidah Usul Fikih dalam kitab Ar-Risalah.",
-          "Imam Al-Ghazali — Ulama yang memadukan ilmu fikih dan tasawuf dalam kitab Ihya' Ulumiddin.",
-          "Jabir bin Hayyan — Ulama ahli hadis yang menyusun kitab Shahih Muslim.",
-          "Imam Malik bin Anas — Ulama pendiri Mazhab Maliki yang menyusun kitab Al-Muwaththa'."
+          "Kerja sama yang efektif dilandasi oleh kesamaan tujuan, rasa saling percaya, dan komunikasi yang terbuka.",
+          "Siskamling merupakan contoh kerja sama warga di bidang keamanan dan ketertiban lingkungan.",
+          "Koperasi merupakan wujud kerja sama di bidang ekonomi yang berasaskan kekeluargaan sesuai Pasal 33 ayat (1) UUD 1945.",
+          "Kerja sama dalam masyarakat hanya boleh dilakukan apabila menghasilkan keuntungan finansial pribadi bagi koordinatornya.",
+          "Kerja sama antarpemeluk agama dalam kegiatan kemanusiaan dan bantuan bencana memperkuat kerukunan nasional."
         ],
         answer: [0, 1, 2, 4],
-        bahas: "Pernyataan 1, 2, 3, dan 5 benar. Pernyataan 4 salah karena Jabir bin Hayyan adalah ilmuwan kimia, sedangkan penyusun Shahih Muslim adalah Imam Muslim."
+        bahas: "Pernyataan 1, 2, 3, dan 5 benar. Pernyataan 4 salah karena kerja sama sosial bertujuan bagi kemaslahatan bersama, bukan keuntungan pribadi koordinator."
       },
       {
-        no: 38, type: "PGK_CHECK", cog: "C3", topic: "Sharaf • Fi'il Madhi Mabni Lil Majhul",
-        narasi: "Fi'il madhi mabni lil majhul (kata kerja pasif lampau) dibentuk dengan mendhammahkan huruf pertama dan mengkasrahkan huruf sebelum akhir (seperti فُعِلَ atau تُرْجِمَ).",
-        question: "Pilihlah kalimat-kalimat yang mengandung fi'il madhi mabni lil majhul! (Pilih lebih dari satu)",
+        no: 37, type: "PGK_CHECK", cog: "C2/HOTS (L3)", topic: "Upaya Pelestarian Gotong Royong",
+        narasi: "Di era modern yang serba cepat dan digital, nilai gotong royong perlu terus dilestarikan agar tidak tergerus oleh gaya hidup individualistis.",
+        question: "Pilihlah upaya-upaya yang TEPAT dalam melestarikan nilai gotong royong di kalangan generasi muda dan masyarakat! (Pilih lebih dari satu)",
         options: [
-          "<span class='arab-inline'>كُتِبَ الدَّرْسُ عَلَى السَّبُّورَةِ.</span>",
-          "<span class='arab-inline'>وُلِدَ الْإِمَامُ الشَّافِعِيُّ فِي غَزَّةَ.</span>",
-          "<span class='arab-inline'>تُرْجِمَتْ كُتُبُ الْعُلَمَاءِ إِلَى اللَّاتِينِيَّةِ.</span>",
-          "<span class='arab-inline'>دَرَسَ الطُّلَّابُ فِي الْمَعْمَلِ.</span>",
-          "<span class='arab-inline'>بُنِيَتْ مَدِينَةُ بَغْدَادَ فِي الْعَصْرِ الْعَبَّاسِيِّ.</span>"
+          "Membiasakan proyek kolaborasi sosial (seperti bakti lingkungan dan penggalangan donasi digital transparan) di sekolah maupun kampus.",
+          "Mengaktifkan kembali kegiatan karang taruna dan forum warga yang relevan dengan minat generasi muda.",
+          "Menanamkan teladan sikap peduli tetangga dari lingkungan keluarga sejak usia dini.",
+          "Menggantikan seluruh kegiatan kerja sama warga dengan aplikasi berbayar agar warga tidak perlu saling mengenal.",
+          "Menghidupkan kearifan lokal gotong royong daerah dalam perayaan hari besar nasional maupun kegiatan sosial kemasyarakatan."
         ],
         answer: [0, 1, 2, 4],
-        bahas: "Kalimat 1 (كُتِبَ = ditulis), 2 (وُلِدَ = dilahirkan), 3 (تُرْجِمَتْ = diterjemahkan), dan 5 (بُنِيَتْ = dibangun) adalah fi'il madhi mabni lil majhul. Kalimat 4 (دَرَسَ) adalah mabni lil ma'lum (aktif)."
+        bahas: "Pernyataan 1, 2, 3, dan 5 adalah upaya strategis pelestarian gotong royong yang adaptif dengan zaman. Pernyataan 4 justru mendorong individualisme."
       },
       {
-        no: 39, type: "PGK_CHECK", cog: "C1", topic: "Biografi dan Karya Ibnu Sina",
-        narasi: "Ibnu Sina (370–428 H / 980–1037 M) adalah salah satu ilmuwan polimatik terbesar dalam sejarah peradaban Islam.",
-        question: "Pilihlah pernyataan-pernyataan yang SESUAI dengan identitas, bidang keilmuan, dan karya Ibnu Sina! (Pilih lebih dari satu)",
+        no: 38, type: "PGK_CHECK", cog: "C2/HOTS (L3)", topic: "Karakteristik Pemilu Tahun 1971",
+        narasi: "Pemilihan Umum tahun 1971 merupakan pemilu pertama yang diselenggarakan pada masa pemerintahan Orde Baru setelah sebelumnya dilaksanakan pada tahun 1955.",
+        question: "Pilihlah pernyataan-pernyataan yang BENAR mengenai karakteristik Pemilu tahun 1971! (Pilih lebih dari satu)",
         options: [
-          "Di dunia Barat, Ibnu Sina dikenal dengan nama Avicenna dan dijuluki Bapak Kedokteran Modern.",
-          "Beliau lahir di Afshana dekat Bukhara dan menguasai berbagai ilmu sejak usia muda.",
-          "Karya utamanya di bidang kedokteran adalah Al-Qanun fi ath-Thibb (The Canon of Medicine).",
-          "Di bidang filsafat dan sains, beliau menulis kitab ensiklopedis berjudul Asy-Syifa'.",
-          "Ibnu Sina hanya menekuni ilmu nahwu dan tidak pernah menulis di bidang kedokteran."
+          "Diikuti oleh 10 organisasi peserta pemilu, yang terdiri atas 9 partai politik dan 1 organisasi Golongan Karya (Golkar).",
+          "Dilaksanakan untuk memilih anggota DPR, DPRD Tingkat I, dan DPRD Tingkat II secara serentak pada 3 Juli 1971.",
+          "Menggunakan sistem pemilihan proporsional (perwakilan berimbang) dengan stelsel daftar.",
+          "Golongan Karya (Golkar) keluar sebagai peraih suara terbanyak dalam Pemilu 1971.",
+          "Peserta Pemilu 1971 sudah disederhanakan menjadi hanya 3 kontestan (PPP, Golkar, dan PDI)."
         ],
         answer: [0, 1, 2, 3],
-        bahas: "Pernyataan 1, 2, 3, dan 4 sesuai dengan biografi dan karya Ibnu Sina. Pernyataan 5 salah."
+        bahas: "Pernyataan 1, 2, 3, dan 4 benar mengenai Pemilu 1971. Pernyataan 5 salah karena penyederhanaan menjadi 3 kontestan (PPP, Golkar, PDI) terjadi pada tahun 1973 dan baru berlaku mulai Pemilu 1977."
       },
       {
-        no: 40, type: "PGK_CHECK", cog: "C1", topic: "Biografi dan Kontribusi Al-Biruni",
-        narasi: "Abu Raihan Muhammad bin Ahmad Al-Biruni (362–440 H / 973–1048 M) adalah ilmuwan Muslim serba bisa pada masa keemasan Islam.",
-        question: "Pilihlah pernyataan-pernyataan yang SESUAI dengan bidang keilmuan, penemuan, dan karya Al-Biruni! (Pilih lebih dari satu)",
+        no: 39, type: "PGK_CHECK", cog: "C2/HOTS (L3)", topic: "Peran Lembaga Negara dalam Bidang Politik",
+        narasi: "Setiap lembaga negara dalam sistem presidensial Indonesia memiliki peran konstitusional masing-masing dalam menjaga stabilitas dan demokratisasi bidang politik.",
+        question: "Pilihlah pernyataan-pernyataan yang TEPAT mengenai peran lembaga negara dalam bidang politik! (Pilih lebih dari satu)",
         options: [
-          "Al-Biruni unggul dalam bidang astronomi, matematika, fisika, geografi, dan sejarah.",
-          "Beliau berhasil menghitung jari-jari dan keliling bumi dengan tingkat akurasi sangat tinggi pada masanya.",
-          "Salah satu karyanya yang terkenal tentang sejarah dan budaya India adalah kitab Tahqiq ma lil-Hind.",
-          "Beliau juga menulis kitab Al-Qanun al-Mas'udi di bidang astronomi.",
-          "Al-Biruni adalah seorang pelukis Eropa abad ke-19 yang menentang ilmu astronomi."
+          "DPR menjalankan fungsi legislasi, anggaran, dan pengawasan terhadap jalannya pemerintahan.",
+          "Presiden menjalankan kekuasaan pemerintahan (eksekutif) serta menjalin hubungan diplomatik luar negeri.",
+          "DPD dapat mengajukan dan ikut membahas rancangan undang-undang yang berkaitan dengan otonomi daerah dan hubungan pusat-daerah.",
+          "MK berperan memutus perselisihan tentang hasil pemilihan umum dan pembubaran partai politik.",
+          "BPK berwenang memilih anggota DPR dan membatalkan putusan Mahkamah Konstitusi."
         ],
         answer: [0, 1, 2, 3],
-        bahas: "Pernyataan 1, 2, 3, dan 4 benar mengenai keilmuan, kontribusi pengukuran bumi, dan karya Al-Biruni. Pernyataan 5 salah."
+        bahas: "Pernyataan 1, 2, 3, dan 4 sesuai dengan UUD NRI Tahun 1945. Pernyataan 5 salah karena BPK hanya berwenang di bidang pemeriksaan keuangan negara."
+      },
+      {
+        no: 40, type: "PGK_CHECK", cog: "C2/HOTS (L3)", topic: "Tugas dan Wewenang Komisi Pemilihan Umum (KPU)",
+        narasi: "Sebagai lembaga penyelenggara pemilu yang bersifat nasional, tetap, dan mandiri, Komisi Pemilihan Umum (KPU) memegang peran kunci dalam menyukseskan pemilu yang jujur dan adil.",
+        question: "Pilihlah pernyataan-pernyataan yang merupakan tugas dan wewenang Komisi Pemilihan Umum (KPU)! (Pilih lebih dari satu)",
+        options: [
+          "Merencanakan program dan anggaran serta menetapkan jadwal tahapan penyelenggaraan pemilu.",
+          "Menyusun dan menetapkan peraturan KPU untuk setiap tahapan pemilu.",
+          "Memutakhirkan data pemilih dan menetapkan daftar pemilih tetap (DPT) serta peserta pemilu.",
+          "Menetapkan dan mengumumkan hasil penghitungan suara pemilu secara nasional.",
+          "Menjatuhkan vonis hukuman pidana penjara kepada pelaku politik uang di pengadilan negeri."
+        ],
+        answer: [0, 1, 2, 3],
+        bahas: "Pernyataan 1, 2, 3, dan 4 merupakan tugas dan wewenang resmi KPU. Pernyataan 5 salah karena penindakan tindak pidana pemilu ditangani oleh Bawaslu (Sentra Gakkumdu), Kepolisian, Kejaksaan, dan diputus oleh Pengadilan."
       }
     ];
 
-    const BIOLOGI_QUESTIONS = [
+    const KIMIA_QUESTIONS = [
       {
-        no: 1, type: "PG", cog: "C4 • L2", topic: "Spesifisitas Enzim & Substrat",
-        narasi: "Seorang siswa melakukan percobaan menguji kerja Enzim X terhadap dua jenis substrat dengan bentuk struktur molekul berbeda seperti pada gambar berikut:" + SVG_BIO_Q1,
-        question: "Berdasarkan hasil percobaan tersebut, alasan yang paling tepat menyebabkan Enzim X tidak dapat bekerja pada Substrat B adalah...",
+        no: 1, type: "PG", cog: "C4 (Lv.3)", topic: "Sifat Koligatif • Nonelektrolit vs Elektrolit",
+        narasi: `Dalam kehidupan sehari-hari, penambahan zat terlarut ke dalam pelarut dimanfaatkan untuk membuat cairan antibeku radiator mobil dan mencairkan salju di jalan raya. Di laboratorium, dibuat dua larutan dalam 500 gram air masing-masing:<br/>• <b>Larutan A:</b> berisi 0,2 mol glukosa (C₆H₁₂O₆, nonelektrolit)<br/>• <b>Larutan B:</b> berisi 0,2 mol kalsium klorida (CaCl₂, elektrolit kuat, α = 1)`,
+        question: "Analisis perbandingan sifat koligatif antara Larutan A dan Larutan B yang paling tepat berdasarkan jumlah partikel zat terlarut adalah...",
         options: [
-          "Substrat B memiliki massa molekul yang lebih ringan daripada Substrat A.",
-          "Kerja enzim bersifat spesifik (teori gembok dan anak kunci), sehingga bentuk Substrat B tidak komplementer dengan konfigurasi sisi aktif Enzim X untuk membentuk kompleks enzim-substrat.",
-          "Enzim X telah habis berubah menjadi produk setelah bereaksi dengan Substrat A.",
-          "Substrat B hanya dapat bereaksi jika suhu diturunkan di bawah 0°C.",
-          "Enzim X membutuhkan bantuan enzim amilase agar sisi aktifnya berubah menjadi bulat."
+          "Kedua larutan memiliki penurunan titik beku yang sama persis karena jumlah mol awalnya sama-sama 0,2 mol.",
+          "Larutan B memiliki kenaikan titik didih, penurunan titik beku, dan tekanan osmotik sebesar 3 kali lipat Larutan A karena menghasilkan 0,6 mol partikel ion dibandingkan 0,2 mol partikel pada Larutan A.",
+          "Larutan A memiliki titik didih lebih tinggi karena molekul glukosa berukuran lebih besar daripada ion Ca²⁺ dan Cl⁻.",
+          "Larutan B memiliki penurunan tekanan uap sebesar 2 kali lipat Larutan A karena CaCl₂ terurai menjadi 2 ion.",
+          "Tekanan uap jenuh Larutan B lebih tinggi daripada tekanan uap jenuh Larutan A."
         ],
         answer: 1,
-        bahas: "Enzim bekerja secara <b>spesifik</b> terhadap substrat tertentu. Menurut teori <i>lock and key</i> maupun <i>induced fit</i>, sisi aktif Enzim X yang berbentuk lancip hanya dapat berikatan secara komplementer dengan Substrat A, sedangkan Substrat B yang bulat tidak cocok masuk ke sisi aktif sehingga tidak terbentuk kompleks enzim-substrat."
+        bahas: "Sifat koligatif hanya bergantung pada jumlah partikel zat terlarut, bukan jenis/ukuran molekulnya. Glukosa (<i>i</i> = 1) menghasilkan 0,2 mol partikel. CaCl₂ → Ca²⁺ + 2Cl⁻ (<i>i</i> = 3) menghasilkan 0,2 × 3 = 0,6 mol partikel (3 kali lipat)."
       },
       {
-        no: 2, type: "PG", cog: "C4 • L2", topic: "Pengaruh Suhu Tinggi Terhadap Enzim Amilase",
-        narasi: "Pada praktikum uji enzim amilase terhadap larutan amilum, tabung reaksi yang diinkubasi pada suhu optimum 37°C menunjukkan penguraian amilum berlangsung cepat. Sebaliknya, pada tabung yang dipanaskan hingga suhu 80°C, aktivitas enzim amilase berhenti total.",
-        question: "Peristiwa berikut ini yang <b>BUKAN</b> merupakan penyebab terhentinya aktivitas enzim amilase pada suhu tinggi (80°C) adalah...",
-        options: [
-          "Putusnya ikatan hidrogen dan interaksi penstabil struktur tiga dimensi protein enzim.",
-          "Terjadinya denaturasi protein enzim amilase akibat panas berlebih.",
-          "Berubahnya bentuk konfigurasi sisi aktif enzim sehingga tidak mampu mengikat substrat amilum.",
-          "Enzim amilase habis terpakai selama reaksi karena seluruh strukturnya diubah menjadi molekul maltosa.",
-          "Hilangnya kemampuan katalitik enzim akibat kerusakan struktur tersiernya."
-        ],
-        answer: 3,
-        bahas: "Sebagai biokatalisator, enzim <b>tidak ikut habis bereaksi</b> maupun berubah menjadi produk (maltosa). Penurunan dan terhentinya aktivitas enzim pada suhu tinggi disebabkan oleh <b>denaturasi protein</b>—yaitu putusnya ikatan lemah penstabil struktur tersier sehingga bentuk sisi aktif enzim rusak."
-      },
-      {
-        no: 3, type: "PG", cog: "C4 • L2", topic: "Analisis Grafik Pengaruh Suhu Terhadap Enzim",
-        narasi: "Perhatikan grafik pengaruh suhu (°C) terhadap persentase aktivitas suatu enzim manusia berikut ini:" + SVG_BIO_Q3,
-        question: "Analisis pernyataan yang paling tepat berdasarkan grafik tersebut adalah...",
-        options: [
-          "Aktivitas enzim terus meningkat secara tak terbatas apabila suhu dinaikkan melewati 60°C.",
-          "Pada suhu 10°C enzim mengalami denaturasi permanen sama seperti pada suhu 60°C.",
-          "Kenaikan suhu dari 10°C hingga 37°C meningkatkan laju reaksi karena tumbukan molekul bertambah hingga mencapai suhu optimum 37°C, sedangkan di atas 48°C aktivitas turun drastis akibat denaturasi protein enzim.",
-          "Suhu optimum kerja enzim tersebut berada pada titik 60°C.",
-          "Enzim bekerja paling lambat pada rentang suhu 35°C sampai 40°C."
-        ],
+        no: 2, type: "PG", cog: "C4 (Lv.3)", topic: "Sifat Koligatif • Perbandingan Titik Didih",
+        narasi: `Diberikan lima jenis larutan dalam pelarut air (<i>K<sub>b</sub></i> = 0,52 °C/m) dengan komposisi berbeda sebagai berikut:<br/>1) 0,2 mol urea (CO(NH₂)₂) dalam 200 g air<br/>2) 0,3 mol NaCl (α = 1) dalam 500 g air<br/>3) 0,2 mol MgCl₂ (α = 1) dalam 250 g air<br/>4) 0,4 mol glukosa (C₆H₁₂O₆) dalam 250 g air<br/>5) 0,15 mol Al₂(SO₄)₃ (α = 1) dalam 500 g air`,
+        question: "Berdasarkan perbandingan molalitas dan faktor van't Hoff (<i>m</i> × <i>i</i>), larutan yang memiliki titik didih paling tinggi adalah...",
+        options: ["Larutan (1) — Urea", "Larutan (2) — NaCl", "Larutan (3) — MgCl₂", "Larutan (4) — Glukosa", "Larutan (5) — Al₂(SO₄)₃"],
         answer: 2,
-        bahas: "Dari grafik terlihat: (1) Dari 10°C ke 37°C aktivitas meningkat karena bertambahnya energi kinetik tumbukan; (2) Puncak aktivitas (100%) tercapai pada suhu optimum <b>37°C</b>; (3) Di atas ~45°C aktivitas merosot tajam hingga 0% pada 60°C karena enzim mengalami denaturasi."
+        bahas: `Hitung nilai <i>m</i> × <i>i</i> masing-masing:<br/>1) Urea: (0,2 / 0,2) × 1 = 1,0<br/>2) NaCl: (0,3 / 0,5) × 2 = 1,2<br/>3) MgCl₂: (0,2 / 0,25) × 3 = <b>2,4</b> (Tertinggi)<br/>4) Glukosa: (0,4 / 0,25) × 1 = 1,6<br/>5) Al₂(SO₄)₃: (0,15 / 0,5) × 5 = 1,5<br/>Nilai <i>m</i> × <i>i</i> terbesar dimiliki MgCl₂ sehingga titik didihnya paling tinggi.`
       },
       {
-        no: 4, type: "PG", cog: "C4 • L2", topic: "Dampak Kerusakan Enzim DNA Polimerase",
-        narasi: "Pada sebuah kultur sel eukariotik, terjadi mutasi genetik yang menyebabkan enzim <b>DNA polimerase</b> mengalami kerusakan struktural sehingga kehilangan fungsi katalitiknya saat sel memasuki fase S (sintesis).",
-        question: "Prediksi dampak langsung yang paling tepat terhadap proses penggandaan DNA dan pembelahan sel akibat kerusakan enzim tersebut adalah...",
+        no: 3, type: "PG", cog: "C3 (Lv.2)", topic: "Hukum Raoult • Penurunan Tekanan Uap",
+        narasi: `Pada suhu 29°C, tekanan uap jenuh air murni (<i>P</i>°) adalah 30 mmHg. Ketika sejumlah urea (CO(NH₂)₂, <i>M<sub>r</sub></i> = 60) dilarutkan ke dalam 342 gram air (<i>M<sub>r</sub></i> = 18), tekanan uap jenuh larutan turun menjadi 28,5 mmHg.`,
+        question: "Massa urea yang harus dilarutkan ke dalam air tersebut adalah...",
+        options: ["30 gram", "45 gram", "60 gram", "90 gram", "120 gram"],
+        answer: 2,
+        bahas: `• <i>n</i><sub>air</sub> = 342 / 18 = 19 mol.<br/>• Δ<i>P</i> = 30 − 28,5 = 1,5 mmHg.<br/>• <i>X<sub>t</sub></i> = Δ<i>P</i> / <i>P</i>° = 1,5 / 30 = 1/20.<br/>• ${frac('<i>n<sub>t</sub></i>', '<i>n<sub>t</sub></i> + 19')} = ${frac('1', '20')} → 20<i>n<sub>t</sub></i> = <i>n<sub>t</sub></i> + 19 → 19<i>n<sub>t</sub></i> = 19 → <i>n<sub>t</sub></i> = 1 mol.<br/>• Massa urea = 1 × 60 = <b>60 gram</b>.`
+      },
+      {
+        no: 4, type: "PG", cog: "C3 (Lv.2)", topic: "Penurunan Titik Beku • Derajat Ionisasi Elektrolit Lemah",
+        narasi: `Suatu larutan asam lemah monoprotik HX (terionisasi menjadi 2 ion: H⁺ dan X⁻) dengan konsentrasi 0,2 molal membeku pada suhu −0,465°C. Diketahui tetapan penurunan titik beku molal air (<i>K<sub>f</sub></i>) = 1,86 °C/m.`,
+        question: "Persentase ionisasi (derajat ionisasi) asam lemah HX dalam larutan tersebut adalah...",
+        options: ["15%", "20%", "25%", "40%", "50%"],
+        answer: 2,
+        bahas: `• Δ<i>T<sub>f</sub></i> = 0 − (−0,465) = 0,465°C.<br/>• Δ<i>T<sub>f</sub></i> = <i>m</i> · <i>K<sub>f</sub></i> · <i>i</i> → 0,465 = 0,2 × 1,86 × <i>i</i> → <i>i</i> = 0,465 / 0,372 = 1,25.<br/>• <i>i</i> = 1 + (<i>n</i> − 1)α → 1,25 = 1 + (2 − 1)α → α = 0,25 = <b>25%</b>.`
+      },
+      {
+        no: 5, type: "PG", cog: "C4 (Lv.3)", topic: "Sifat Koligatif • Titik Beku Paling Tinggi",
+        narasi: `Perhatikan lima larutan dalam pelarut air berikut (asumsikan seluruh larutan elektrolit terionisasi sempurna):<br/>A. CO(NH₂)₂ 0,3 m<br/>B. NaCl 0,2 m<br/>C. BaCl₂ 0,15 m<br/>D. C₆H₁₂O₆ 0,15 m<br/>E. K₂SO₄ 0,1 m`,
+        question: "Larutan yang memiliki titik beku PALING TINGGI di antara kelima larutan tersebut adalah...",
+        options: ["CO(NH₂)₂ 0,3 m", "NaCl 0,2 m", "BaCl₂ 0,15 m", "C₆H₁₂O₆ 0,15 m", "K₂SO₄ 0,1 m"],
+        answer: 3,
+        bahas: `Titik beku paling tinggi berarti penurunan titik bekunya (Δ<i>T<sub>f</sub></i>) paling kecil (nilai <i>m</i> × <i>i</i> terkecil):<br/>• A: 0,3 × 1 = 0,3<br/>• B: 0,2 × 2 = 0,4<br/>• C: 0,15 × 3 = 0,45<br/>• D: 0,15 × 1 = <b>0,15</b> (Terkecil → Titik beku paling tinggi: −0,15<i>K<sub>f</sub></i>)<br/>• E: 0,1 × 3 = 0,3.`
+      },
+      {
+        no: 6, type: "PG", cog: "C3 (Lv.2)", topic: "Tekanan Osmotik Larutan Nonelektrolit",
+        narasi: `Sebanyak 18 gram glukosa (C₆H₁₂O₆, <i>M<sub>r</sub></i> = 180) dilarutkan dalam air hingga volume larutan tepat mencapai 500 mL pada suhu 27°C. (Tetapan gas <i>R</i> = 0,082 L·atm/mol·K)`,
+        question: "Besarnya tekanan osmotik larutan glukosa tersebut adalah...",
+        options: ["2,46 atm", "3,69 atm", "4,92 atm", "6,15 atm", "9,84 atm"],
+        answer: 2,
+        bahas: `• <i>n</i> = 18 / 180 = 0,1 mol; <i>V</i> = 0,5 L → <i>M</i> = 0,1 / 0,5 = 0,2 M.<br/>• <i>T</i> = 27 + 273 = 300 K.<br/>• π = <i>M</i> · <i>R</i> · <i>T</i> = 0,2 × 0,082 × 300 = <b>4,92 atm</b>.`
+      },
+      {
+        no: 7, type: "PG", cog: "C3 (Lv.2)", topic: "Aplikasi Kontekstual • Pencairan Salju",
+        narasi: `Untuk mencairkan lapisan salju di jalan raya yang bersuhu −5,58°C, petugas menaburkan garam kalsium klorida (CaCl₂, <i>M<sub>r</sub></i> = 111) yang diasumsikan terionisasi sempurna (α = 1) ke dalam 2 kg air/es. Diketahui <i>K<sub>f</sub></i> air = 1,86 °C/m.`,
+        question: "Massa garam CaCl₂ minimal yang diperlukan untuk menurunkan titik beku hingga −5,58°C adalah...",
+        options: ["111 gram", "166,5 gram", "222 gram", "333 gram", "444 gram"],
+        answer: 2,
+        bahas: `• Δ<i>T<sub>f</sub></i> = 5,58°C; CaCl₂ → Ca²⁺ + 2Cl⁻ (<i>i</i> = 3).<br/>• Δ<i>T<sub>f</sub></i> = ${frac('<i>m</i>', '<i>M<sub>r</sub></i>')} × ${frac('1.000', '<i>p</i>')} × <i>K<sub>f</sub></i> × <i>i</i><br/>• 5,58 = ${frac('<i>m</i>', '111')} × ${frac('1.000', '2.000')} × 1,86 × 3<br/>• 5,58 = ${frac('<i>m</i>', '111')} × 0,5 × 5,58 → <i>m</i> = 111 / 0,5 = <b>222 gram</b>.`
+      },
+      {
+        no: 8, type: "PG", cog: "C3 (Lv.2)", topic: "Penentuan Massa Molekul Relatif (Mr)",
+        narasi: `Sebanyak 12 gram suatu zat nonelektrolit dilarutkan ke dalam 250 gram air (<i>T<sub>f</sub></i>° = 0°C). Larutan tersebut ternyata membeku pada suhu −1,488°C. (Diketahui <i>K<sub>f</sub></i> air = 1,86 °C/m)`,
+        question: "Massa molekul relatif (<i>M<sub>r</sub></i>) zat nonelektrolit tersebut adalah...",
+        options: ["40", "46", "60", "90", "180"],
+        answer: 2,
+        bahas: `• Δ<i>T<sub>f</sub></i> = 1,488°C.<br/>• 1,488 = ${frac('12', '<i>M<sub>r</sub></i>')} × ${frac('1.000', '250')} × 1,86 = ${frac('12 × 4 × 1,86', '<i>M<sub>r</sub></i>')} = ${frac('89,28', '<i>M<sub>r</sub></i>')}.<br/>• <i>M<sub>r</sub></i> = 89,28 / 1,488 = <b>60</b>.`
+      },
+      {
+        no: 9, type: "PG", cog: "C3 (Lv.2)", topic: "Prediksi Titik Beku Berdasarkan Molalitas",
+        narasi: `Diketahui suatu larutan urea 0,2 molal membeku pada suhu −0,372°C.`,
+        question: "Titik beku larutan urea dengan konsentrasi 0,5 molal pada pelarut yang sama diprediksi sebesar...",
+        options: ["−0,558°C", "−0,744°C", "−0,930°C", "−1,116°C", "−1,860°C"],
+        answer: 2,
+        bahas: `Karena zat terlarut dan pelarutnya sama, Δ<i>T<sub>f</sub></i> berbanding lurus dengan molalitas:<br/>${frac('Δ<i>T<sub>f2</sub></i>', 'Δ<i>T<sub>f1</sub></i>')} = ${frac('<i>m</i><sub>2</sub>', '<i>m</i><sub>1</sub>')} → Δ<i>T<sub>f2</sub></i> = ${frac('0,5', '0,2')} × 0,372 = 2,5 × 0,372 = 0,930°C.<br/>Jadi titik beku larutannya adalah <b>−0,930°C</b>.`
+      },
+      {
+        no: 10, type: "PG", cog: "C2 (Lv.1)", topic: "Penerapan Penurunan Titik Beku",
+        narasi: "Sifat koligatif larutan banyak diterapkan dalam teknologi maupun aktivitas sehari-hari, seperti pembuatan cairan infus, desalinasi air laut, penambahan garam pada pembuatan es puter, dan penggunaan panci presto.",
+        question: "Contoh penerapan sifat koligatif penurunan titik beku larutan (Δ<i>T<sub>f</sub></i>) yang paling tepat adalah...",
         options: [
-          "Rantai ganda DNA tidak dapat dibuka oleh helikase sehingga transkripsi RNA langsung meningkat dua kali lipat.",
-          "Proses polimerisasi nukleotida untuk membentuk rantai DNA baru terhenti, sehingga replikasi DNA gagal selesai dan sel tertahan tidak dapat melanjutkan pembelahan mitosis/meiosis secara normal.",
-          "Pembelahan sel justru berlangsung dua kali lebih cepat tanpa perlu menggandakan kromosom.",
-          "Sel langsung memproduksi DNA baru menggunakan enzim amilase di sitoplasma.",
-          "Fragmen Okazaki otomatis tersambung lebih cepat oleh DNA polimerase yang rusak."
+          "Penyerapan air oleh akar tanaman dari dalam tanah.",
+          "Pembuatan es puter dengan menaburkan garam dapur pada bongkahan es batu di sekeliling tabung putar serta penambahan etilen glikol pada radiator mobil di negara bersalju.",
+          "Pengolahan air laut menjadi air tawar melalui membran semipermeabel bertekanan tinggi.",
+          "Penyesuaian konsentrasi larutan infus agar isotonik dengan cairan sel darah merah.",
+          "Membasmi lintah dengan menaburkan garam dapur di atas tubuhnya."
         ],
         answer: 1,
-        bahas: "Enzim <b>DNA polimerase</b> berfungsi utama mengkatalisis penambahan nukleotida komplementer pada proses replikasi DNA (fase S). Jika enzim ini rusak, penyusunan untai DNA baru gagal berjalan sehingga replikasi terhenti dan pembelahan sel tertahan pada titik periksa (<i>checkpoint</i>) G2."
+        bahas: "Pembuatan es puter dengan garam dan antibeku radiator (etilen glikol) menerapkan penurunan titik beku. Adapun penyerapan air akar, desalinasi (osmosis balik), infus isotonik, dan membasmi lintah adalah penerapan tekanan osmotik."
       },
       {
-        no: 5, type: "PG", cog: "C3 • L2", topic: "Pewarisan Sifat Hemofilia (Terpaut Kromosom X)",
-        narasi: "Seorang pria penderita hemofilia (genotipe <b>X<sup>h</sup>Y</b>) menikah dengan seorang wanita normal homozigot (genotipe <b>X<sup>H</sup>X<sup>H</sup></b>).",
-        question: "Peluang munculnya kelainan hemofilia pada anak laki-laki dari pasangan tersebut adalah...",
-        options: ["0%", "25%", "50%", "75%", "100%"],
+        no: 11, type: "PG", cog: "C3 (Lv.2)", topic: "Penyetaraan Reaksi Redoks Suasana Asam",
+        narasi: `Diberikan persamaan reaksi redoks antarion dalam suasana asam yang belum setara:<div class="chem-block"><i>a</i> MnO<sub>4</sub><sup>−</sup>(<i>aq</i>) + <i>b</i> Fe<sup>2+</sup>(<i>aq</i>) + <i>c</i> H<sup>+</sup>(<i>aq</i>) → <i>d</i> Mn<sup>2+</sup>(<i>aq</i>) + <i>e</i> Fe<sup>3+</sup>(<i>aq</i>) + <i>f</i> H<sub>2</sub>O(<i>l</i>)</div>`,
+        question: "Setelah persamaan reaksi tersebut disetarakan, nilai koefisien <i>a</i>, <i>b</i>, <i>c</i>, dan <i>f</i> berturut-turut adalah...",
+        options: ["1, 5, 8, dan 4", "2, 5, 16, dan 8", "1, 3, 8, dan 4", "2, 10, 16, dan 8", "1, 5, 4, dan 2"],
         answer: 0,
-        bahas: `Persilangan <b>X<sup>h</sup>Y &times; X<sup>H</sup>X<sup>H</sup></b> menghasilkan:<br/>• Anak perempuan: <b>X<sup>H</sup>X<sup>h</sup></b> (100% normal pembawa / <i>carrier</i>)<br/>• Anak laki-laki: <b>X<sup>H</sup>Y</b> (100% normal, karena menerima kromosom Y dari ayah dan X<sup>H</sup> dari ibu)<br/>Jadi peluang anak laki-laki menderita hemofilia adalah <b>0%</b>.`
+        bahas: `• Reduksi: MnO<sub>4</sub><sup>−</sup> + 8H<sup>+</sup> + 5e<sup>−</sup> → Mn<sup>2+</sup> + 4H<sub>2</sub>O<br/>• Oksidasi: 5Fe<sup>2+</sup> → 5Fe<sup>3+</sup> + 5e<sup>−</sup><br/>Persamaan setara: MnO<sub>4</sub><sup>−</sup> + 5Fe<sup>2+</sup> + 8H<sup>+</sup> → Mn<sup>2+</sup> + 5Fe<sup>3+</sup> + 4H<sub>2</sub>O.<br/>Jadi <i>a</i> = 1, <i>b</i> = 5, <i>c</i> = 8, dan <i>f</i> = 4.`
       },
       {
-        no: 6, type: "PG", cog: "C2 • L1", topic: "Model Replikasi DNA",
-        narasi: "Dalam proses penggandaan materi genetik, kedua untai rantai ganda DNA induk berpisah dengan putusnya ikatan hidrogen, lalu masing-masing untai lama berperan sebagai cetakan untuk menyusun satu untai baru yang komplementer. Hasilnya berupa dua molekul DNA anakan yang masing-masing terdiri atas satu untai lama dan satu untai baru.",
-        question: "Model replikasi DNA yang dijelaskan pada deskripsi tersebut adalah model...",
-        options: ["Konservatif", "Semikonservatif", "Dispersif", "Translasional", "Komplementer terbalik"],
-        answer: 1,
-        bahas: "Model di mana setiap DNA anakan mewarisi satu untai induk lama dan satu untai hasil sintesis baru disebut model <b>semikonservatif</b> (dibuktikan oleh eksperimen Meselson–Stahl)."
-      },
-      {
-        no: 7, type: "PG", cog: "C1 • L1", topic: "Kodon Stop pada Translasi",
-        narasi: "Pada tahap terminasi translasi sintesis protein di ribosom, proses pemanjangan rantai polipeptida akan berhenti ketika ribosom membaca salah satu kodon terminasi (stop codon) pada untai mRNA.",
-        question: "Di antara urutan kodon mRNA berikut ini, kodon yang berfungsi menghentikan proses translasi adalah...",
-        options: ["AUG", "GGC", "UAG", "UUU", "CCU"],
+        no: 12, type: "PG", cog: "C3 (Lv.2)", topic: "Stoikiometri Reaksi Redoks",
+        narasi: `Perhatikan reaksi oksidasi ion oksalat (C<sub>2</sub>O<sub>4</sub><sup>2−</sup>) oleh ion dikromat (Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>) dalam suasana asam yang belum setara berikut:<div class="chem-block">Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>(<i>aq</i>) + C<sub>2</sub>O<sub>4</sub><sup>2−</sup>(<i>aq</i>) → Cr<sup>3+</sup>(<i>aq</i>) + CO<sub>2</sub>(<i>g</i>) &nbsp; (suasana asam)</div>`,
+        question: "Jumlah mol ion pereduksi (C<sub>2</sub>O<sub>4</sub><sup>2−</sup>) yang tepat dioksidasi oleh 1 mol ion pengoksidasi (Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>) adalah...",
+        options: ["1 mol", "2 mol", "3 mol", "5 mol", "6 mol"],
         answer: 2,
-        bahas: "Tiga kodon stop (terminasi) pada kode genetik adalah <b>UAA, UAG, dan UGA</b>. Sedangkan <b>AUG</b> adalah kodon start (metionin), GGC (glisin), UUU (fenilalanin), dan CCU (prolin)."
+        bahas: `• Reduksi: Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14H<sup>+</sup> + 6e<sup>−</sup> → 2Cr<sup>3+</sup> + 7H<sub>2</sub>O<br/>• Oksidasi: C<sub>2</sub>O<sub>4</sub><sup>2−</sup> → 2CO<sub>2</sub> + 2e<sup>−</sup> (×3)<br/>Setara: Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + <b>3</b>C<sub>2</sub>O<sub>4</sub><sup>2−</sup> + 14H<sup>+</sup> → 2Cr<sup>3+</sup> + 6CO<sub>2</sub> + 7H<sub>2</sub>O.<br/>Jadi 1 mol Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> mengoksidasi <b>3 mol</b> C<sub>2</sub>O<sub>4</sub><sup>2−</sup>.`
       },
       {
-        no: 8, type: "PG", cog: "C3 • L2", topic: "Transkripsi: mRNA ke Rantai Cetakan (Sense/Template)",
-        narasi: `Sebuah rantai DNA cetakan (rantai <i>sense/template</i>) ditranskripsi oleh RNA polimerase sehingga menghasilkan urutan kodon mRNA sebagai berikut:<div class="code-seq">mRNA: AUG – CCU – GUA – UAG</div>`,
-        question: "Urutan basa nitrogen triplet pada rantai DNA pencetak (<i>sense/template</i>) yang sesuai dengan urutan kodon mRNA tersebut adalah...",
-        options: [
-          "ATG – CCT – GTA – TAG",
-          "TAC – GGA – CAT – ATC",
-          "UAC – GGA – CAU – AUC",
-          "TAC – GGT – CTA – ATG",
-          "GCA – TTC – ACG – CGT"
-        ],
-        answer: 1,
-        bahas: `Rantai cetakan DNA (<i>sense/template</i>) berpasangan komplementer dengan mRNA hasil transkripsi (A pada mRNA &harr; T pada DNA; U pada mRNA &harr; A pada DNA; G &harr; C):<br/>• AUG &harr; <b>TAC</b><br/>• CCU &harr; <b>GGA</b><br/>• GUA &harr; <b>CAT</b><br/>• UAG &harr; <b>ATC</b><br/>Jadi urutannya adalah <b>TAC – GGA – CAT – ATC</b>.`
-      },
-      {
-        no: 9, type: "PG", cog: "C3 • L2", topic: "Epistasis Dominan pada Persilangan Gandum",
-        narasi: "Pada tanaman gandum, warna kulit biji dikendalikan oleh dua pasangan gen dengan pola epistasis dominan: gen <b>H</b> (hitam) bersifat epistasis terhadap gen <b>K</b> (kuning), sedangkan genotipe homozigot resesif ganda (<b>hhkk</b>) menghasilkan biji berwarna putih. Dilakukan persilangan antara gandum hitam heterozigot ganda sesamanya (<b>HhKk &times; HhKk</b>).",
-        question: "Frekuensi (persentase) keturunan yang memiliki kulit biji berwarna <b>kuning</b> adalah...",
-        options: ["6,25% (1/16)", "18,75% (3/16)", "25,00% (4/16)", "56,25% (9/16)", "75,00% (12/16)"],
-        answer: 1,
-        bahas: `Persilangan <b>HhKk &times; HhKk</b> dengan epistasis dominan H terhadap K menghasilkan rasio fenotipe <b>12 : 3 : 1</b>:<br/>• H_K_ (9/16) + H_kk (3/16) = 12/16 berkulit biji hitam (75%)<br/>• <b>hhK_</b> (hhKK dan hhKk) = <b>3/16 berkulit biji kuning (18,75%)</b><br/>• hhkk = 1/16 berkulit biji putih (6,25%).`
-      },
-      {
-        no: 10, type: "PG", cog: "C2 • L1", topic: "Gen Letal Resesif",
-        narasi: "Gen letal adalah gen yang menyebabkan kematian individu jika berada dalam keadaan homozigot, baik homozigot dominan (letal dominan) maupun homozigot resesif (letal resesif).",
-        question: "Contoh kelainan atau sifat genetik berikut yang termasuk <b>gen letal resesif</b> adalah...",
-        options: [
-          "Ayam redep (creeper) berkaki pendek dengan genotipe CC",
-          "Tikus berbulu kuning homozigot dominan (A^Y A^Y)",
-          "Kelainan jari pendek brakidaktili homozigot dominan (BB)",
-          "Kecambah jagung albino berdaun putih tidak berklorofil (aa) dan kelainan kulit Ichthyosis congenita",
-          "Penyakit saraf Huntington yang dikendalikan oleh alel dominan"
-        ],
+        no: 13, type: "PG", cog: "C4 (Lv.3)", topic: "Bilangan Oksidasi & Penentuan Oksidator",
+        narasi: `Unsur belerang (S) diketahui memiliki bilangan oksidasi terendah −2 dan bilangan oksidasi tertinggi +6. Perhatikan beberapa spesi ion yang mengandung belerang berikut:<div class="chem-block">S<sup>2−</sup> , &nbsp; SO<sub>3</sub><sup>2−</sup> , &nbsp; S<sub>2</sub>O<sub>3</sub><sup>2−</sup> , &nbsp; SO<sub>4</sub><sup>2−</sup> , &nbsp; HSO<sub>3</sub><sup>−</sup></div>`,
+        question: "Berdasarkan bilangan oksidasinya, ion yang HANYA dapat bertindak sebagai pengoksidasi (oksidator) dan tidak dapat bertindak sebagai pereduksi adalah...",
+        options: ["S<sup>2−</sup>", "SO<sub>3</sub><sup>2−</sup>", "S<sub>2</sub>O<sub>3</sub><sup>2−</sup>", "SO<sub>4</sub><sup>2−</sup>", "HSO<sub>3</sub><sup>−</sup>"],
         answer: 3,
-        bahas: "<b>Jagung albino (aa)</b> yang tidak mampu membentuk klorofil dan <b>Ichthyosis congenita</b> pada manusia merupakan contoh klasik <b>gen letal resesif</b> (mati dalam kondisi homozigot resesif). Sedangkan ayam redep, tikus kuning, brakidaktili, dan Huntington merupakan sifat/letal dominan."
+        bahas: `• S<sup>2−</sup> (biloks −2, minimum) → hanya bisa naik → hanya reduktor.<br/>• SO<sub>3</sub><sup>2−</sup> (+4), S<sub>2</sub>O<sub>3</sub><sup>2−</sup> (+2), HSO<sub>3</sub><sup>−</sup> (+4) → bisa naik/turun → oksidator &amp; reduktor.<br/>• <b>SO<sub>4</sub><sup>2−</sup></b> (biloks +6, maksimum) → tidak bisa naik lagi, hanya bisa turun → <b>hanya bertindak sebagai oksidator</b>.`
       },
       {
-        no: 11, type: "PG", cog: "C2 • L1", topic: "Kelainan Genetik Terpaut Kromosom Y",
-        narasi: "Beberapa kelainan genetik pada manusia terpaut pada kromosom kelamin (gonosom), baik terpaut kromosom X maupun terpaut khusus pada kromosom Y (gen holandrik).",
-        question: "Kelainan genetik di bawah ini yang diwariskan khusus melalui <b>kromosom Y</b> (hanya diturunkan dari ayah kepada seluruh anak laki-lakinya) adalah...",
+        no: 14, type: "PG", cog: "C4 (Lv.3)", topic: "Analisis Sel Volta (Zn & Ag)",
+        narasi: `Diketahui data potensial elektrode standar dua logam:<br/>• Zn<sup>2+</sup>(<i>aq</i>) + 2e<sup>−</sup> → Zn(<i>s</i>) &nbsp;&nbsp; <i>E</i>° = −0,76 V<br/>• Ag<sup>+</sup>(<i>aq</i>) + e<sup>−</sup> → Ag(<i>s</i>) &nbsp;&nbsp;&nbsp;&nbsp; <i>E</i>° = +0,80 V`,
+        question: "Pernyataan yang TIDAK benar mengenai sel Volta yang disusun dari kedua elektrode tersebut adalah...",
         options: [
-          "Hemofilia",
-          "Buta warna merah-hijau",
-          "Anodontia (tidak tumbuhnya benih gigi)",
-          "Hypertrichosis (tumbuhnya rambut pada tepi daun telinga)",
-          "Talasemia mayor"
+          "Logam Zn bertindak sebagai anode (kutub negatif) yang mengalami reaksi oksidasi.",
+          "Logam Ag bertindak sebagai katode (kutub positif) tempat terjadinya reduksi ion Ag⁺.",
+          "Elektron mengalir melalui rangkaian luar dari elektrode Zn menuju elektrode Ag.",
+          "Potensial sel standar (<i>E</i>°<sub>sel</sub>) yang dihasilkan adalah +1,56 V.",
+          "Elektrode Zn berfungsi sebagai katode dan menerima aliran elektron dari elektrode Ag."
         ],
-        answer: 3,
-        bahas: "<b>Hypertrichosis</b> (bersama <i>hystrix gravior</i> dan <i>webbed toes</i>) disebabkan oleh gen resesif holandrik yang terpaut pada <b>kromosom Y</b>, sehingga hanya diderita oleh laki-laki dan diwariskan ayah kepada semua putra kandungnya. Adapun hemofilia, buta warna, dan anodontia terpaut kromosom X."
+        answer: 4,
+        bahas: "Karena <i>E</i>° Zn (−0,76 V) < <i>E</i>° Ag (+0,80 V), maka Zn adalah anode (mengalami oksidasi dan melepaskan elektron menuju Ag). Pernyataan E salah."
       },
       {
-        no: 12, type: "PG", cog: "C2 • L1", topic: "Kelainan Genetik Akibat Delesi Kromosom",
-        narasi: "Seorang bayi terlahir dengan mutasi struktur kromosom berupa <b>delesi (hilangnya sebagian segmen) pada lengan pendek kromosom nomor 5</b>. Bayi tersebut memiliki ciri khas suara tangisan bernada tinggi melengking mirip suara kucing, ukuran kepala kecil (mikrosefali), dan gangguan perkembangan intelektual.",
-        question: "Nama kelainan sindrom yang dimaksud berdasarkan ciri dan penyebab delesi tersebut adalah...",
-        options: ["Sindrom Down", "Sindrom Turner", "Sindrom Klinefelter", "Sindrom Cri du Chat", "Sindrom Patau"],
-        answer: 3,
-        bahas: "<b>Sindrom Cri du Chat</b> disebabkan oleh delesi pada lengan pendek kromosom nomor 5 (5p⁻). Sindrom Down (trisomi 21), Patau (trisomi 13), Turner (45,XO), dan Klinefelter (47,XXY) disebabkan oleh mutasi jumlah kromosom (aneuploidi)."
+        no: 15, type: "PG", cog: "C3 (Lv.2)", topic: "Menghitung Potensial Sel Standar",
+        narasi: `Diketahui data potensial elektrode standar dua logam:<br/>• Mg<sup>2+</sup>(<i>aq</i>) + 2e<sup>−</sup> → Mg(<i>s</i>) &nbsp;&nbsp; <i>E</i>° = −2,37 V<br/>• Cu<sup>2+</sup>(<i>aq</i>) + 2e<sup>−</sup> → Cu(<i>s</i>) &nbsp;&nbsp; <i>E</i>° = +0,34 V`,
+        question: "Besarnya potensial sel standar (<i>E</i>°<sub>sel</sub>) sel Volta yang disusun dari kedua elektrode tersebut adalah...",
+        options: ["+1,69 V", "+2,03 V", "+2,71 V", "−2,03 V", "−2,71 V"],
+        answer: 2,
+        bahas: `Katode = Cu (+0,34 V), Anode = Mg (−2,37 V).<br/><i>E</i>°<sub>sel</sub> = <i>E</i>°<sub>katode</sub> − <i>E</i>°<sub>anode</sub> = +0,34 − (−2,37) = <b>+2,71 V</b>.`
       },
       {
-        no: 13, type: "PG", cog: "C3 • L2", topic: "Pewarisan Buta Warna",
-        narasi: "Seorang gadis diketahui menderita kelainan buta warna sehingga memiliki genotipe <b>X<sup>b</sup>X<sup>b</sup></b>.",
-        question: "Genotipe ayah kandung yang memungkinkan sifat buta warna tersebut diwariskan kepada gadis itu adalah...",
+        no: 16, type: "PG", cog: "C4 (Lv.3)", topic: "Analisis Komponen & Potensial Sel Elektrokimia",
+        narasi: `Perhatikan data setengah reaksi reduksi standar berikut:<br/>• Fe<sup>2+</sup>(<i>aq</i>) + 2e<sup>−</sup> → Fe(<i>s</i>) &nbsp;&nbsp; <i>E</i>° = −0,44 V<br/>• Ni<sup>2+</sup>(<i>aq</i>) + 2e<sup>−</sup> → Ni(<i>s</i>) &nbsp;&nbsp; <i>E</i>° = −0,25 V`,
+        question: "Pernyataan yang TIDAK tepat mengenai sel elektrokimia dari kedua elektrode tersebut adalah...",
         options: [
-          "X<sup>B</sup>Y (ayah bermata normal)",
-          "X<sup>b</sup>Y (ayah penderita buta warna)",
-          "X<sup>B</sup>X<sup>b</sup> (pembawa buta warna)",
-          "X<sup>B</sup>X<sup>B</sup> (normal homozigot)",
-          "YY (hanya mewariskan kromosom Y)"
+          "Elektrode Fe berfungsi sebagai anode (kutub negatif) karena <i>E</i>°-nya lebih negatif.",
+          "Elektrode Ni berfungsi sebagai katode (kutub positif) karena <i>E</i>°-nya lebih besar.",
+          "Potensial sel standar yang dihasilkan rangkaian tersebut adalah +0,19 V.",
+          "Elektron mengalir melalui kawat penghantar dari elektrode Fe menuju elektrode Ni.",
+          "Ion Ni²⁺ mengalami oksidasi di anode, sedangkan massa elektrode Fe bertambah selama sel bekerja."
         ],
-        answer: 1,
-        bahas: "Seorang anak perempuan menerima satu kromosom X dari ibu dan satu kromosom X dari ayah. Agar bergenotipe <b>X<sup>b</sup>X<sup>b</sup></b>, sang ayah wajib menyumbangkan alel <b>X<sup>b</sup></b>, sehingga genotipe ayah pasti <b>X<sup>b</sup>Y</b> (menderita buta warna)."
+        answer: 4,
+        bahas: "Anode adalah Fe (massa Fe berkurang karena teroksidasi menjadi Fe²⁺) dan Katode adalah Ni (ion Ni²⁺ tereduksi menjadi endapan Ni sehingga massa Ni bertambah). Jadi pernyataan E salah."
       },
       {
-        no: 14, type: "PG", cog: "C1 • L1", topic: "Hasil Siklus Krebs",
-        narasi: "Siklus Krebs (siklus asam sitrat) berlangsung di dalam matriks mitokondria dengan mengoksidasi gugus asetil dari <b>2 molekul asetil-KoA</b> (setara dengan katabolisme 1 molekul glukosa).",
-        question: "Hasil total yang diproduksi pada tahap Siklus Krebs untuk setiap 1 molekul glukosa (2 molekul asetil-KoA) adalah...",
+        no: 17, type: "PG", cog: "C4 (Lv.3)", topic: "Memprediksi Kespontanan Reaksi Redoks",
+        narasi: `Diketahui data potensial reduksi standar:<br/>• Al<sup>3+</sup> | Al = −1,66 V &nbsp;&nbsp;&nbsp;&nbsp; • Zn<sup>2+</sup> | Zn = −0,76 V<br/>• Cu<sup>2+</sup> | Cu = +0,34 V &nbsp;&nbsp; • Ag<sup>+</sup> | Ag = +0,80 V`,
+        question: "Persamaan reaksi redoks di bawah ini yang berlangsung SPONTAN (<i>E</i>°<sub>sel</sub> > 0) adalah...",
         options: [
-          "2 NADH, 2 FADH₂, 2 ATP, dan 2 CO₂",
-          "6 NADH, 2 FADH₂, 2 ATP, dan 4 CO₂",
-          "2 asam piruvat, 2 NADH, dan 2 ATP",
-          "10 NADH, 4 FADH₂, dan 34 ATP",
-          "2 asetil-KoA, 2 NADH, dan 2 CO₂"
-        ],
-        answer: 1,
-        bahas: "Untuk 1 molekul asetil-KoA, Siklus Krebs menghasilkan 3 NADH, 1 FADH₂, 1 ATP (GTP), dan 2 CO₂. Karena 1 molekul glukosa menghasilkan <b>2 asetil-KoA</b>, total hasil Siklus Krebs adalah <b>6 NADH, 2 FADH₂, 2 ATP, dan 4 CO₂</b>."
-      },
-      {
-        no: 15, type: "PG", cog: "C1 • L1", topic: "Istilah dalam Metabolisme (Fotolisis Air)",
-        narasi: "Dalam metabolisme tumbuhan, dikenal istilah <b>fotolisis air</b>, yaitu peristiwa pemecahan molekul air (H₂O) oleh energi cahaya menjadi ion hidrogen (2H⁺), elektron (2e⁻), dan gas oksigen (O₂).",
-        question: "Proses biologis yang menjadi tempat berlangsungnya peristiwa fotolisis air tersebut adalah...",
-        options: [
-          "Glikolisis di dalam sitoplasma",
-          "Siklus Krebs di dalam matriks mitokondria",
-          "Reaksi terang fotosintesis di membran tilakoid (grana) kloroplas",
-          "Siklus Calvin (reaksi gelap) di dalam stroma kloroplas",
-          "Fermentasi alkohol pada sel ragi"
+          "Cu(<i>s</i>) + Zn<sup>2+</sup>(<i>aq</i>) → Cu<sup>2+</sup>(<i>aq</i>) + Zn(<i>s</i>)",
+          "2Ag(<i>s</i>) + Cu<sup>2+</sup>(<i>aq</i>) → 2Ag<sup>+</sup>(<i>aq</i>) + Cu(<i>s</i>)",
+          "2Al(<i>s</i>) + 3Zn<sup>2+</sup>(<i>aq</i>) → 2Al<sup>3+</sup>(<i>aq</i>) + 3Zn(<i>s</i>)",
+          "3Zn(<i>s</i>) + 2Al<sup>3+</sup>(<i>aq</i>) → 3Zn<sup>2+</sup>(<i>aq</i>) + 2Al(<i>s</i>)",
+          "Cu(<i>s</i>) + 2H<sup>+</sup>(<i>aq</i>) → Cu<sup>2+</sup>(<i>aq</i>) + H<sub>2</sub>(<i>g</i>) &nbsp; (<i>E</i>° H⁺|H₂ = 0,00 V)"
         ],
         answer: 2,
-        bahas: "<b>Fotolisis air</b> berlangsung pada tahap <b>reaksi terang fotosintesis</b> (tepatnya pada Fotosistem II di membran tilakoid/grana kloroplas) untuk memasok elektron bagi P680 dan membebaskan gas O₂."
+        bahas: `Cek nilai <i>E</i>°<sub>sel</sub> = <i>E</i>°<sub>reduksi</sub> − <i>E</i>°<sub>oksidasi</sub>:<br/>• Opsi A: −0,76 − 0,34 = −1,10 V (tidak spontan)<br/>• Opsi B: 0,34 − 0,80 = −0,46 V (tidak spontan)<br/>• Opsi C: −0,76 − (−1,66) = <b>+0,90 V > 0</b> (<b>Spontan!</b>)<br/>• Opsi D: −1,66 − (−0,76) = −0,90 V (tidak spontan)<br/>• Opsi E: 0,00 − 0,34 = −0,34 V (tidak spontan)`
       },
       {
-        no: 16, type: "PG", cog: "C2 • L1", topic: "Bahan Baku Awal Siklus Krebs",
-        narasi: "Pada tahap awal Siklus Krebs di matriks mitokondria, terjadi reaksi kondensasi yang dikatalisis oleh enzim sitrat sintase untuk membentuk molekul asam sitrat berkarbon 6 (6C).",
-        question: "Dua bahan baku utama yang berikatan pada langkah paling awal Siklus Krebs tersebut adalah...",
-        options: [
-          "Glukosa (6C) dan ATP",
-          "Asam piruvat (3C) dan NADH",
-          "Asetil-KoA (2C) dan Asam Oksaloasetat (4C)",
-          "RuBP (5C) dan gas karbon dioksida (CO₂)",
-          "Asam laktat (3C) dan oksigen (O₂)"
-        ],
+        no: 18, type: "PG", cog: "C3 (Lv.2)", topic: "Elektrolisis • Menghitung pH di Anode",
+        narasi: `Sebanyak 500 mL larutan CuSO<sub>4</sub> 0,5 M dielektrolisis menggunakan elektrode inert (Pt) dengan muatan listrik sebesar 0,05 Faraday.`,
+        question: "Besarnya nilai pH larutan di sekitar anode setelah proses elektrolisis selesai adalah...",
+        options: ["1", "2", "3", "12", "13"],
+        answer: 0,
+        bahas: `• Anode inert (Pt) dengan sisa asam oksi (SO<sub>4</sub><sup>2−</sup>): air teroksidasi.<br/>• 2H<sub>2</sub>O → 4H<sup>+</sup> + O<sub>2</sub> + 4e<sup>−</sup><br/>• <i>n</i>(H<sup>+</sup>) = <i>n</i>(e<sup>−</sup>) = 0,05 mol.<br/>• [H<sup>+</sup>] = ${frac('0,05 mol', '0,5 L')} = 0,1 M = 10<sup>−1</sup> M → <b>pH = 1</b>.`
+      },
+      {
+        no: 19, type: "PG", cog: "C3 (Lv.2)", topic: "Hukum Faraday II • Sel Elektrolisis Seri",
+        narasi: `Perhatikan gambar dua sel elektrolisis yang dirangkai seri berikut:` + SVG_ELEKTROLISIS_SERI + `Pada katode Sel I mengendap 6,35 gram logam tembaga (<i>A<sub>r</sub></i> Cu = 63,5). Diketahui <i>A<sub>r</sub></i> Ag = 108.`,
+        question: "Massa logam perak (Ag) yang mengendap pada katode Sel II adalah...",
+        options: ["5,4 gram", "10,8 gram", "21,6 gram", "32,4 gram", "43,2 gram"],
         answer: 2,
-        bahas: "Pada reaksi pembuka Siklus Krebs, gugus asetil berkarbon 2 dari <b>Asetil-KoA</b> bergabung dengan senyawa akseptor berkarbon 4 yaitu <b>Asam Oksaloasetat</b> membentuk asam sitrat (6C)."
+        bahas: `Hukum Faraday II untuk rangkaian seri:<br/>• BE Cu = ${frac('63,5', '2')} = 31,75; &nbsp; BE Ag = ${frac('108', '1')} = 108.<br/>• ${frac('<i>m</i><sub>Ag</sub>', 'BE<sub>Ag</sub>')} = ${frac('<i>m</i><sub>Cu</sub>', 'BE<sub>Cu</sub>')} → <i>m</i><sub>Ag</sub> = ${frac('6,35', '31,75')} × 108 = 0,2 × 108 = <b>21,6 gram</b>.`
       },
       {
-        no: 17, type: "PG", cog: "C2 • L1", topic: "Proses dan Hasil Glikolisis",
-        narasi: "Glikolisis merupakan lintasan metabolisme awal dalam respirasi seluler yang ditemukan pada hampir seluruh makhluk hidup.",
-        question: "Pernyataan yang paling benar mengenai tempat berlangsung, sifat, dan hasil akhir glikolisis dari 1 molekul glukosa adalah...",
-        options: [
-          "Berlangsung di matriks mitokondria, membutuhkan O₂, dan menghasilkan 6 CO₂ serta 36 ATP.",
-          "Berlangsung di sitoplasma, tidak membutuhkan oksigen (anaerob), memecah 1 glukosa (6C) menjadi 2 asam piruvat (3C) dengan hasil bersih 2 ATP dan 2 NADH.",
-          "Berlangsung di membran tilakoid dan menghasilkan glukosa serta oksigen.",
-          "Berlangsung di krista mitokondria dan menghasilkan 2 FADH₂ serta asam laktat.",
-          "Berlangsung di dalam nukleus untuk mengubah asam piruvat menjadi asetil-KoA."
-        ],
-        answer: 1,
-        bahas: "<b>Glikolisis</b> terjadi di <b>sitoplasma/sitosol</b> tanpa memerlukan O₂, memecah 1 molekul glukosa menjadi <b>2 molekul asam piruvat</b>, dengan pemakaian 2 ATP dan pembentukan 4 ATP sehingga menghasilkan laba bersih <b>2 ATP dan 2 NADH</b>."
-      },
-      {
-        no: 18, type: "PG", cog: "C2 • L1", topic: "Tipe Kromosom Berdasarkan Letak Sentromer",
-        narasi: "Perhatikan gambar struktur kromosom yang diamati pada tahap metafase berikut ini:" + SVG_BIO_Q18,
-        question: "Berdasarkan posisi sentromer dan perbandingan panjang kedua lengannya pada gambar tersebut, tipe kromosom tersebut adalah...",
-        options: ["Metasentrik", "Submetasentrik", "Telosentrik", "Politena", "Sentrosom"],
-        answer: 1,
-        bahas: `Tipe kromosom berdasarkan letak sentromer:<br/>• <b>Metasentrik:</b> sentromer tepat di tengah, kedua lengan sama panjang (bentuk V).<br/>• <b>Submetasentrik:</b> sentromer agak jauh dari tengah, satu lengan pendek (p) dan satu lengan panjang (q) terlihat jelas (bentuk L/J).<br/>• <b>Akrosentrik:</b> sentromer sangat dekat ke ujung, satu lengan amat pendek.<br/>• <b>Telosentrik:</b> sentromer tepat di ujung, hanya memiliki satu lengan.`
-      },
-      {
-        no: 19, type: "PG", cog: "C4 • L3", topic: "Gen Komplementer (AaBb × AaBb)",
-        narasi: "Pada bunga kacang manis (<i>Lathyrus odoratus</i>), warna bunga dikendalikan oleh pola <b>gen komplementer</b>. Gen dominan <b>A</b> mengkode enzim pembuat bahan dasar pigmen, sedangkan gen dominan <b>B</b> mengkode enzim pengubah bahan dasar menjadi pigmen antosianin ungu. Dilakukan persilangan dihibrid antara tanaman berbunga ungu heterozigot sesamanya (<b>AaBb &times; AaBb</b>) yang menghasilkan rasio fenotipe <b>9 ungu : 7 putih</b>.",
-        question: "Berdasarkan mekanisme biokimiawi gen komplementer tersebut, syarat genetik mutlak munculnya fenotipe bunga berwarna <b>ungu</b> pada keturunan adalah...",
-        options: [
-          "Cukup memiliki salah satu alel dominan saja (A_bb atau aaB_) tanpa kehadiran alel dominan pasangannya.",
-          "Harus memiliki kedua pasangan gen dalam kondisi homozigot resesif ganda (aabb).",
-          "Harus terdapat minimal satu alel dominan pada kedua lokus gen secara bersamaan (genotipe A_B_) agar kedua enzim pembentuk pigmen ungu bekerja saling melengkapi.",
-          "Harus bergenotipe homozigot dominan murni AABB saja tanpa heterozigot.",
-          "Alel A harus menghambat kerja alel B secara epistasis resesif."
-        ],
+        no: 20, type: "PG", cog: "C3 (Lv.2)", topic: "Hukum Faraday I • Menghitung Muatan Listrik",
+        narasi: `Pada elektrolisis larutan Na<sub>2</sub>SO<sub>4</sub> menggunakan elektrode platina (inert), di katode dihasilkan 5,6 liter gas hidrogen (H<sub>2</sub>) yang diukur pada keadaan standar (STP, <i>V<sub>m</sub></i> = 22,4 L/mol). Diketahui tetapan Faraday <i>F</i> = 96.500 C/mol.`,
+        question: "Besarnya muatan listrik yang digunakan dalam proses elektrolisis tersebut adalah...",
+        options: ["19.300 Coulomb", "24.125 Coulomb", "48.250 Coulomb", "96.500 Coulomb", "193.000 Coulomb"],
         answer: 2,
-        bahas: "Pada pola <b>gen komplementer</b>, dua gen non-alelik saling melengkapi untuk memunculkan satu fenotipe. Pigmen ungu hanya terbentuk jika <b>alel dominan A dan alel dominan B hadir bersama (A_B_)</b>. Jika salah satu atau keduanya resesif homozigot (A_bb, aaB_, atau aabb), jalur sintesis terputus sehingga bunga berwarna putih."
+        bahas: `• <i>n</i>(H<sub>2</sub>) = 5,6 / 22,4 = 0,25 mol.<br/>• Reaksi katode: 2H<sub>2</sub>O + 2e<sup>−</sup> → H<sub>2</sub> + 2OH<sup>−</sup><br/>• <i>n</i>(e<sup>−</sup>) = 2 × <i>n</i>(H<sub>2</sub>) = 2 × 0,25 = 0,5 mol e<sup>−</sup> = 0,5 Faraday.<br/>• <i>Q</i> = 0,5 × 96.500 = <b>48.250 Coulomb</b>.`
       },
       {
-        no: 20, type: "PG", cog: "C4 • L3", topic: "Strategi Klasifikasi Penyusunan Kariotipe",
-        narasi: "Seorang analis sitogenetika memotret kromosom sel darah putih manusia yang sedang berada pada tahap metafase untuk menyusun <b>kariotipe</b> guna mendeteksi kelainan kromosom seperti sindrom Down atau sindrom Turner.",
-        question: "Strategi klasifikasi yang paling tepat digunakan analis tersebut untuk mengelompokkan dan mengurutkan pasangan kromosom homolog dalam kariotipe adalah...",
-        options: [
-          "Mengelompokkan kromosom berdasarkan urutan waktu terjadinya replikasi RNA di ribosom.",
-          "Memasangkan kromosom homolog lalu mengurutkannya berdasarkan ukuran panjang (terpanjang ke terpendek), posisi letak sentromer, serta pola pita pewarnaan (banding), serta memisahkan 22 pasang autosom dari 1 pasang gonosom.",
-          "Mengurutkan kromosom secara acak berdasarkan warna sitoplasma sel sebelum pembelahan.",
-          "Menggabungkan seluruh kromosom autosom dan gonosom menjadi satu baris tanpa membedakan pasangan homolognya.",
-          "Mengurutkan kromosom hanya berdasarkan jumlah ribosom yang menempel pada lengan kromatid."
-        ],
-        answer: 1,
-        bahas: "Dalam penyusunan <b>kariotipe</b> standar (sistem Denver/ISCN), kromosom metafase difoto, dipotong/dipetakan berpasangan secara homolog, lalu diklasifikasikan berurutan dari ukuran paling panjang hingga terpendek, posisi sentromer (metasentrik, submetasentrik, akrosentrik), serta pola pita (<i>G-banding</i>), dengan memisahkan autosom (1–22) dan gonosom (XX/XY)."
-      },
-      {
-        no: 21, type: "PGK_BS", cog: "C5 • L3", topic: "Evaluasi Respirasi Aerob dan Anaerob",
-        narasi: "Sel makhluk hidup memperoleh energi ATP melalui lintasan respirasi aerob (memerlukan oksigen) maupun respirasi anaerob/fermentasi (tanpa oksigen).",
-        question: "Nilailah kebenaran (Benar/Salah) 5 pernyataan berdasarkan konsep respirasi aerob dan anaerob berikut!",
+        no: 21, type: "PGK_BS", cog: "C5 (Lv.3)", topic: "Evaluasi Sifat Koligatif Larutan",
+        narasi: "Dalam suatu percobaan di laboratorium, disiapkan dua wadah masing-masing berisi 500 gram air murni. Ke dalam Wadah I dilarutkan 0,5 mol glukosa (nonelektrolit), sedangkan ke dalam Wadah II dilarutkan 0,5 mol garam dapur NaCl (elektrolit kuat, terionisasi sempurna).",
+        question: "Evaluasilah kebenaran (Benar/Salah) lima pernyataan mengenai pengaruh zat terlarut terhadap sifat koligatif kedua wadah tersebut!",
         statements: [
-          "Tahap glikolisis pada respirasi aerob dan respirasi anaerob sama-sama berlangsung di sitoplasma serta menghasilkan 2 asam piruvat, 2 ATP bersih, dan 2 NADH.",
-          "Pada respirasi aerob, oksigen (O₂) berperan sebagai akseptor elektron terakhir pada rantai transpor elektron di membran dalam mitokondria sehingga terbentuk H₂O.",
-          "Total ATP bersih yang dihasilkan per 1 molekul glukosa pada respirasi aerob (36–38 ATP) jauh lebih sedikit dibandingkan fermentasi anaerob (2 ATP).",
-          "Pada fermentasi asam laktat di sel otot yang kekurangan oksigen, asam piruvat direduksi langsung oleh NADH menjadi asam laktat tanpa membebaskan gas CO₂.",
-          "Tahap dekarboksilasi oksidatif berlangsung di matriks mitokondria dengan mengubah 2 asam piruvat menjadi 2 asetil-KoA, 2 NADH, dan 2 CO₂."
+          "Wadah II mengandung jumlah partikel zat terlarut dua kali lebih banyak daripada Wadah I (1,0 mol ion berbanding 0,5 mol molekul).",
+          "Kenaikan titik didih (Δ<i>T<sub>b</sub></i>) pada Wadah II lebih besar daripada Wadah I.",
+          "Titik beku larutan pada Wadah I lebih rendah daripada titik beku larutan pada Wadah II.",
+          "Penurunan tekanan uap (Δ<i>P</i>) pada Wadah II lebih besar sehingga tekanan uap jenuh larutan Wadah II lebih rendah daripada Wadah I.",
+          "Pada suhu yang sama, tekanan osmotik larutan pada Wadah II bernilai dua kali lipat tekanan osmotik larutan pada Wadah I."
         ],
         answer: ["B", "B", "S", "B", "B"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) SALAH (respirasi aerob menghasilkan energi jauh lebih BESAR, yakni 36–38 ATP, dibanding anaerob yang hanya 2 ATP).\n4) BENAR.\n5) BENAR."
+        bahas: "1) BENAR (NaCl → Na⁺ + Cl⁻, i = 2).<br/>2) BENAR.<br/>3) SALAH (Wadah II memiliki Δ<i>T<sub>f</sub></i> 2 kali lebih besar sehingga titik bekunya justru lebih RENDAH daripada Wadah I).<br/>4) BENAR.<br/>5) BENAR."
       },
       {
-        no: 22, type: "PGK_BS", cog: "C5 • L3", topic: "Evaluasi Hubungan DNA, mRNA, tRNA, Kodon & Translasi",
-        narasi: "Perhatikan ilustrasi mekanisme sintesis protein di dalam sel eukariotik berikut ini:" + SVG_BIO_Q22,
-        question: "Evaluasilah kebenaran (Benar/Salah) 5 pernyataan mengenai hubungan DNA, mRNA, tRNA, kodon, dan translasi tersebut!",
+        no: 22, type: "PGK_BS", cog: "C4 (Lv.3)", topic: "Perbandingan Molalitas & Titik Beku Dua Larutan",
+        narasi: `Perhatikan data percobaan dua larutan berikut (<i>K<sub>f</sub></i> air = 1,86 °C/m):<br/>• <b>Larutan X:</b> 15 gram urea (<i>M<sub>r</sub></i> = 60) dilarutkan dalam 500 gram air.<br/>• <b>Larutan Y:</b> 11,7 gram NaCl (<i>M<sub>r</sub></i> = 58,5; α = 1) dilarutkan dalam 500 gram air.`,
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai molalitas, penurunan titik beku, dan perbandingan titik beku kedua larutan tersebut!",
         statements: [
-          "Proses transkripsi berlangsung di dalam nukleus dengan bantuan enzim RNA polimerase untuk menyintesis rantai tunggal mRNA menggunakan cetakan DNA.",
-          "Kodon triplet pada mRNA dibaca di ribosom dan berpasangan secara spesifik dengan antikodon pada tRNA yang mengangkut asam amino tertentu.",
-          "Proses translasi berlangsung di dalam nukleus sebelum molekul mRNA meninggalkan inti sel melalui pori membran nukleus.",
-          "Enzim RNA polimerase menghubungkan asam-asam amino secara langsung di ribosom tanpa memerlukan peran mRNA maupun tRNA.",
-          "Translasi selalu diawali pada kodon start AUG (metionin) dan berakhir ketika ribosom mencapai salah satu kodon stop (UAA, UAG, atau UGA)."
+          "Molalitas Larutan X adalah 0,5 molal, sedangkan molalitas Larutan Y adalah 0,4 molal.",
+          "Penurunan titik beku (Δ<i>T<sub>f</sub></i>) Larutan X adalah 0,93°C.",
+          "Penurunan titik beku (Δ<i>T<sub>f</sub></i>) Larutan Y adalah 0,744°C.",
+          "Titik beku Larutan Y (−1,488°C) lebih rendah daripada titik beku Larutan X (−0,93°C).",
+          "Meskipun molalitas awal Larutan X lebih besar daripada Larutan Y, jumlah partikel efektif pada Larutan Y lebih banyak karena faktor ionisasi."
         ],
-        answer: ["B", "B", "S", "S", "B"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) SALAH (translasi terjadi di ribosom di sitoplasma/RE kasar, bukan di dalam nukleus).\n4) SALAH (RNA polimerase berperan pada transkripsi; pembentukan rantai asam amino terjadi saat translasi di ribosom dengan bantuan mRNA, tRNA, dan rRNA).\n5) BENAR."
+        answer: ["B", "B", "S", "B", "B"],
+        bahas: `• <i>m<sub>X</sub></i> = (15/60) / 0,5 = 0,25 / 0,5 = 0,5 m → Δ<i>T<sub>fX</sub></i> = 0,5 × 1,86 = 0,93°C.<br/>• <i>m<sub>Y</sub></i> = (11,7/58,5) / 0,5 = 0,2 / 0,5 = 0,4 m; karena NaCl (<i>i</i> = 2), maka Δ<i>T<sub>fY</sub></i> = 0,4 × 1,86 × 2 = 1,488°C (Pernyataan 3 salah).`
       },
       {
-        no: 23, type: "PGK_BS", cog: "C4 • L3", topic: "Analisis Data Tabel Persilangan Kacang Ercis",
-        narasi: `<p>Persilangan kacang ercis (<i>Pisum sativum</i>) berbunga ungu berbatang tinggi heterozigot sesamanya (<b>UuTt &times; UuTt</b>) menghasilkan 320 tanaman F2 dengan rincian tabel berikut (U = ungu dominan atas u = putih; T = tinggi dominan atas t = pendek):</p><table class="data-table"><thead><tr><th>Fenotipe Keturunan F2</th><th>Genotipe</th><th>Jumlah Tanaman</th></tr></thead><tbody><tr><td>Ungu – Tinggi</td><td>U_T_</td><td>180</td></tr><tr><td>Ungu – Pendek</td><td>U_tt</td><td>60</td></tr><tr><td>Putih – Tinggi</td><td>uuT_</td><td>60</td></tr><tr><td>Putih – Pendek</td><td>uutt</td><td>20</td></tr></tbody></table>`,
-        question: "Nilailah kebenaran (Benar/Salah) 5 pernyataan mengenai dominansi, rasio keturunan, dan peluang fenotipe pada tabel di atas!",
+        no: 23, type: "PGK_BS", cog: "C5 (Lv.3)", topic: "Tekanan Osmotik, Osmosis & Osmosis Balik",
+        narasi: `Tekanan osmotik dinyatakan oleh persamaan van't Hoff: <b>π = <i>M</i> × <i>R</i> × <i>T</i></b>. Prinsip ini diterapkan secara luas pada cairan infus di bidang kesehatan serta teknologi osmosis balik (<i>reverse osmosis</i>) untuk pemurnian air laut menjadi air tawar.`,
+        question: "Evaluasilah kebenaran (Benar/Salah) pernyataan mengenai tekanan osmotik, osmosis, dan osmosis balik berikut!",
         statements: [
-          "Sifat warna ungu dan batang tinggi menunjukkan dominansi penuh karena individu heterozigot (UuTt) menampakkan fenotipe ungu dan tinggi.",
-          "Rasio fenotipe keturunan pada tabel di atas memenuhi hukum pemisahan bebas (Hukum II Mendel) dengan perbandingan 9 : 3 : 3 : 1.",
-          "Peluang munculnya keturunan berbunga putih berbatang pendek (uutt) adalah 3/16 atau 18,75%.",
-          "Total tanaman keturunan yang memiliki bunga berwarna ungu (baik tinggi maupun pendek) berjumlah 240 tanaman atau 75% dari seluruh keturunan.",
-          "Peluang munculnya keturunan bergenotipe homozigot dominan murni (UUTT) pada persilangan tersebut adalah 9/16."
+          "Tekanan osmotik suatu larutan berbanding lurus dengan konsentrasi molar (<i>M</i>) dan suhu mutlaknya (<i>T</i>).",
+          "Pada peristiwa osmosis alami, molekul pelarut berpindah melalui membran semipermeabel dari larutan berkonsentrasi lebih tinggi (hipertonik) menuju larutan yang lebih encer (hipotonik).",
+          "Cairan infus medis harus bersifat isotonik dengan cairan sel darah merah agar sel darah tidak mengerut (krenasi) maupun pecah (hemolisis).",
+          "Pada teknologi osmosis balik (reverse osmosis), pemberian tekanan eksternal melebihi tekanan osmotik (<i>P</i><sub>luar</sub> > π) memaksa pelarut murni mengalir dari air laut melewati membran semipermeabel.",
+          "Pada suhu yang sama, dua larutan nonelektrolit dengan molaritas yang sama memiliki tekanan osmotik yang sama."
         ],
-        answer: ["B", "B", "S", "B", "S"],
-        bahas: "1) BENAR.\n2) BENAR (180 : 60 : 60 : 20 = 9 : 3 : 3 : 1).\n3) SALAH (peluang uutt = 20/320 = 1/16 = 6,25%).\n4) BENAR (180 + 60 = 240; 240/320 = 12/16 = 75%).\n5) SALAH (peluang genotipe UUTT hanyalah 1/16; sedangkan 9/16 adalah seluruh fenotipe U_T_)."
+        answer: ["B", "S", "B", "B", "B"],
+        bahas: "1) BENAR.<br/>2) SALAH (pada osmosis alami, pelarut berpindah dari larutan encer/hipotonik menuju larutan pekat/hipertonik).<br/>3) BENAR.<br/>4) BENAR.<br/>5) BENAR."
       },
       {
-        no: 24, type: "PGK_BS", cog: "C4 • L3", topic: "Interpretasi Data Tabel Enzim Katalase",
-        narasi: `<p>Berikut adalah tabel hasil praktikum uji aktivitas enzim katalase dari ekstrak hati terhadap larutan H<sub>2</sub>O<sub>2</sub> pada berbagai variasi suhu:</p><table class="data-table"><thead><tr><th>Suhu (°C)</th><th>Banyak Gelembung Gas</th><th>Nyala Bara Api</th></tr></thead><tbody><tr><td>10°C</td><td>+ (sedikit)</td><td>Redup</td></tr><tr><td>25°C</td><td>++ (sedang)</td><td>Menyala</td></tr><tr><td>37°C</td><td>++++ (sangat banyak)</td><td>Menyala terang</td></tr><tr><td>45°C</td><td>++ (menurun)</td><td>Menyala</td></tr><tr><td>70°C</td><td>− (tidak ada)</td><td>Mati</td></tr></tbody></table>`,
-        question: "Nilailah kebenaran (Benar/Salah) 5 pernyataan interpretasi data dan konsep kerja enzim katalase tersebut!",
+        no: 24, type: "PGK_BS", cog: "C4 (Lv.3)", topic: "Konsep Redoks • Logam & Ion Logam",
+        narasi: `Perhatikan persamaan reaksi redoks berikut:<div class="chem-block">Mg(<i>s</i>) + 2Ag<sup>+</sup>(<i>aq</i>) → Mg<sup>2+</sup>(<i>aq</i>) + 2Ag(<i>s</i>)</div>`,
+        question: "Tentukan kebenaran (Benar/Salah) pernyataan mengenai konsep reaksi redoks tersebut!",
         statements: [
-          "Enzim katalase bekerja optimum pada suhu 37°C yang ditunjukkan oleh gelembung gas paling banyak (++++) dan bara api menyala terang.",
-          "Gelembung gas yang terbentuk dan membuat bara api menyala adalah gas oksigen (O₂) hasil penguraian H₂O₂ menjadi air dan oksigen.",
-          "Pada suhu 10°C, aktivitas enzim menurun karena energi kinetik rendah membuat enzim tidak aktif sementara dan masih dapat aktif kembali jika suhunya dinaikkan ke 37°C.",
-          "Pada suhu 70°C, tidak terbentuk gelembung gas karena enzim katalase mengalami denaturasi akibat kerusakan struktur protein enzim oleh panas tinggi.",
-          "Apabila ekstrak hati yang sudah dipanaskan pada suhu 70°C didinginkan kembali ke suhu 37°C, aktivitas enzim katalasenya akan kembali pulih menghasilkan gelembung ++++."
+          "Logam Mg mengalami reaksi oksidasi karena bilangan oksidasinya meningkat dari 0 menjadi +2.",
+          "Ion Ag⁺ mengalami reaksi reduksi karena bilangan oksidasinya turun dari +1 menjadi 0.",
+          "Dalam reaksi tersebut, logam Mg bertindak sebagai oksidator, sedangkan ion Ag⁺ bertindak sebagai reduktor.",
+          "Jumlah elektron yang dilepaskan oleh 1 mol Mg dan diterima oleh 2 mol Ag⁺ adalah sebanyak 2 mol elektron.",
+          "Hasil oksidasi pada reaksi tersebut adalah ion Mg²⁺, sedangkan hasil reduksinya adalah endapan logam Ag."
         ],
-        answer: ["B", "B", "B", "B", "S"],
-        bahas: "1) BENAR.\n2) BENAR (2 H₂O₂ → 2 H₂O + O₂).\n3) BENAR (suhu dingin hanya menonaktifkan enzim secara reversibel).\n4) BENAR.\n5) SALAH (denaturasi akibat suhu tinggi 70°C bersifat permanen/ireversibel sehingga enzim tidak dapat pulih lagi meskipun didinginkan)."
+        answer: ["B", "B", "S", "B", "B"],
+        bahas: "1) BENAR.<br/>2) BENAR.<br/>3) SALAH (Mg mengalami oksidasi sehingga merupakan REDUKTOR; Ag⁺ mengalami reduksi sehingga merupakan OKSIDATOR).<br/>4) BENAR.<br/>5) BENAR."
       },
       {
-        no: 25, type: "PGK_BS", cog: "C4 • L2", topic: "Perbedaan DNA dan RNA",
-        narasi: "Di dalam sel terdapat dua jenis utama asam nukleat penyimpan dan pelaksana informasi genetik, yaitu DNA (Deoxyribonucleic Acid) dan RNA (Ribonucleic Acid).",
-        question: "Nilailah kebenaran (Benar/Salah) 5 pernyataan mengenai perbedaan DNA dan RNA berikut!",
+        no: 25, type: "PGK_BS", cog: "C5 (Lv.3)", topic: "Evaluasi Sel Daniell",
+        narasi: `Sel Daniell disusun dari elektrode Zn dalam larutan ZnSO<sub>4</sub> (<i>E</i>° Zn<sup>2+</sup>|Zn = −0,76 V) dan elektrode Cu dalam larutan CuSO<sub>4</sub> (<i>E</i>° Cu<sup>2+</sup>|Cu = +0,34 V) yang dihubungkan dengan jembatan garam KNO<sub>3</sub>.`,
+        question: "Evaluasilah kebenaran (Benar/Salah) pernyataan mengenai sel Daniell tersebut!",
         statements: [
-          "Gula pentosa penyusun nukleotida DNA adalah deoksiribosa, sedangkan penyusun RNA adalah ribosa.",
-          "Basa nitrogen kelompok pirimidin pada DNA adalah sitosin (C) dan timin (T), sedangkan pada RNA adalah sitosin (C) dan urasil (U).",
-          "Struktur molekul DNA umumnya berupa rantai ganda berpilin (double helix), sedangkan RNA umumnya berupa rantai tunggal.",
-          "Kadar DNA di dalam sel selalu berubah-ubah drastis mengikuti kecepatan sintesis protein, sedangkan kadar RNA selalu konstan sepanjang hidup sel.",
-          "DNA terutama berada di dalam nukleus (serta mitokondria dan kloroplas), sedangkan RNA tersebar di nukleus, sitoplasma, maupun ribosom."
+          "Elektrode Zn bertindak sebagai anode (kutub negatif) karena memiliki potensial reduksi lebih kecil sehingga mengalami oksidasi.",
+          "Elektrode Cu bertindak sebagai katode (kutub positif) tempat berlangsungnya reaksi reduksi ion Cu²⁺ menjadi endapan Cu.",
+          "Elektron mengalir melalui kawat penghantar luar dari katode (Cu) menuju anode (Zn).",
+          "Potensial sel standar (<i>E</i>°<sub>sel</sub>) yang dihasilkan sel Daniell tersebut adalah +1,10 V.",
+          "Jembatan garam berfungsi menetralkan kelebihan muatan ion di kedua setengah sel dengan mengalirkan anion ke ruang anode dan kation ke ruang katode."
         ],
-        answer: ["B", "B", "B", "S", "B"],
-        bahas: "1) BENAR.\n2) BENAR.\n3) BENAR.\n4) SALAH (terbalik: kadar DNA dalam sel relatif konstan, sedangkan kadar RNA berfluktuasi sesuai kebutuhan sintesis protein).\n5) BENAR."
+        answer: ["B", "B", "S", "B", "B"],
+        bahas: "1) BENAR.<br/>2) BENAR.<br/>3) SALAH (elektron mengalir dari anode Zn menuju katode Cu).<br/>4) BENAR (+0,34 − (−0,76) = +1,10 V).<br/>5) BENAR."
       },
       {
-        no: 26, type: "PGK_CHECK", cog: "C4 • L3", topic: "Enzim dan Mekanisme Replikasi DNA",
-        narasi: "Sebelum sel membelah pada fase S, molekul DNA harus bereplikasi secara tepat dengan bantuan beberapa enzim spesifik.",
-        question: "Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai enzim dan mekanisme replikasi DNA! (Pilih 3 jawaban yang benar)",
+        no: 26, type: "PGK_CHECK", cog: "C4 (Lv.3)", topic: "Penyetaraan & Stoikiometri Redoks",
+        narasi: `Diberikan reaksi redoks antarion dalam suasana asam yang belum setara:<div class="chem-block">MnO<sub>4</sub><sup>−</sup>(<i>aq</i>) + C<sub>2</sub>O<sub>4</sub><sup>2−</sup>(<i>aq</i>) → Mn<sup>2+</sup>(<i>aq</i>) + CO<sub>2</sub>(<i>g</i>)</div>Sebanyak 0,2 mol ion pengoksidasi (MnO<sub>4</sub><sup>−</sup>) direaksikan hingga habis bereaksi dengan ion C<sub>2</sub>O<sub>4</sub><sup>2−</sup> berlebih.`,
+        question: "Pilihlah pernyataan-pernyataan yang BENAR berdasarkan penyetaraan dan stoikiometri reaksi tersebut! (Pilih lebih dari satu)",
         options: [
-          "Enzim helikase berperan membuka pilinan rantai ganda DNA dengan cara memutus ikatan hidrogen di antara pasangan basa nitrogen pada garpu replikasi.",
-          "Enzim DNA polimerase hanya dapat menyintesis untai DNA baru dalam arah 5' → 3', sehingga terbentuk untai kontinu (leading strand) dan untai terputus-putus berupa fragmen Okazaki (lagging strand).",
-          "Enzim DNA ligase bertugas menyambung celah ikatan fosfodiester antarfragmen Okazaki pada untai lagging strand menjadi rantai DNA utuh.",
-          "Enzim RNA primase berfungsi menghentikan replikasi dengan memotong ikatan peptida antar asam amino.",
-          "Kedua untai DNA baru disintesis secara kontinu dalam arah 3' → 5' tanpa membutuhkan primer maupun DNA cetakan."
+          "Bilangan oksidasi Mn berubah dari +7 pada ion MnO₄⁻ menjadi +2 pada ion Mn²⁺.",
+          "Spesi yang bertindak sebagai reduktor dan mengalami oksidasi adalah ion C₂O₄²⁻.",
+          "Perbandingan koefisien setara antara MnO₄⁻ dan C₂O₄²⁻ dalam persamaan reaksi adalah 2 : 5.",
+          "Jumlah mol gas CO₂ (hasil oksidasi) yang terbentuk dari 0,2 mol MnO₄⁻ adalah 0,5 mol.",
+          "Jumlah mol gas CO₂ (hasil oksidasi) yang terbentuk dari 0,2 mol MnO₄⁻ adalah 1,0 mol."
         ],
-        answer: [0, 1, 2],
-        bahas: "Opsi 1 (helikase membuka garpu replikasi), opsi 2 (DNA polimerase arah 5' → 3' membentuk leading & lagging strand), dan opsi 3 (DNA ligase menyambung fragmen Okazaki) adalah mekanisme replikasi DNA yang benar."
+        answer: [0, 1, 2, 4],
+        bahas: `Persamaan setara: 2MnO<sub>4</sub><sup>−</sup> + 5C<sub>2</sub>O<sub>4</sub><sup>2−</sup> + 16H<sup>+</sup> → 2Mn<sup>2+</sup> + 10CO<sub>2</sub> + 8H<sub>2</sub>O.<br/>• Biloks Mn turun +7 → +2; biloks C naik +3 → +4 (C₂O₄²⁻ = reduktor).<br/>• Perbandingan MnO₄⁻ : C₂O₄²⁻ : CO₂ = 2 : 5 : 10.<br/>• Mol CO₂ = (10 / 2) × 0,2 = <b>1,0 mol</b> (Opsi 5 Benar, Opsi 4 Salah).`
       },
       {
-        no: 27, type: "PGK_CHECK", cog: "C4 • L3", topic: "Karakteristik Fermentasi Asam Laktat & Alkohol",
-        narasi: "Fermentasi asam laktat (seperti pada sel otot dan bakteri <i>Lactobacillus</i>) dan fermentasi alkohol (seperti pada ragi <i>Saccharomyces cerevisiae</i>) adalah dua jalur respirasi anaerob yang penting.",
-        question: "Pilihlah seluruh karakteristik berikut yang <b>BERLAKU PADA KEDUANYA</b> (baik fermentasi asam laktat maupun fermentasi alkohol)! (Pilih 3 jawaban yang benar)",
+        no: 27, type: "PGK_CHECK", cog: "C4 (Lv.3)", topic: "Analisis Gambar Sel Volta & Stoikiometri Elektrode",
+        narasi: `Perhatikan gambar rangkaian sel Volta berikut:` + SVG_SEL_VOLTA + `Diketahui: <i>E</i>° Zn<sup>2+</sup>|Zn = −0,76 V (<i>A<sub>r</sub></i> Zn = 65); <i>E</i>° Cu<sup>2+</sup>|Cu = +0,34 V (<i>A<sub>r</sub></i> Cu = 63,5).`,
+        question: "Pilihlah pernyataan-pernyataan yang BENAR mengenai rangkaian sel Volta tersebut! (Pilih lebih dari satu)",
         options: [
-          "Berlangsung secara anaerob di dalam sitoplasma tanpa menggunakan oksigen sebagai akseptor elektron terakhir.",
-          "Diawali oleh tahap glikolisis yang menguraikan 1 molekul glukosa menjadi 2 asam piruvat, 2 ATP bersih, dan 2 NADH.",
-          "Memerlukan reaksi reduksi terhadap asam piruvat atau turunannya untuk meregenerasi NAD⁺ dari NADH agar glikolisis tetap berjalan.",
-          "Sama-sama melepaskan gas karbon dioksida (CO₂) sebagai produk sampingan pada setiap reaksi.",
-          "Menghasilkan total energi bersih sebesar 36–38 ATP untuk setiap 1 molekul glukosa."
+          "Elektrode Zn bertindak sebagai anode sehingga elektron mengalir melalui kawat luar dari Zn menuju Cu.",
+          "Potensial sel standar (<i>E</i>°<sub>sel</sub>) rangkaian tersebut adalah +1,10 V.",
+          "Jika selama sel bekerja mengalir 0,2 mol elektron, maka massa elektrode Zn berkurang 6,5 gram dan massa elektrode Cu bertambah 6,35 gram.",
+          "Jembatan garam berfungsi sebagai kawat penghantar elektron langsung dari larutan CuSO₄ ke larutan ZnSO₄.",
+          "Jembatan garam menjaga netralitas muatan dengan mengalirkan ion NO₃⁻ ke ruang anode dan ion K⁺ ke ruang katode."
         ],
-        answer: [0, 1, 2],
-        bahas: "Karakteristik yang sama-sama dimiliki fermentasi asam laktat dan alkohol adalah opsi 1 (anaerob di sitoplasma), opsi 2 (diawali glikolisis), dan opsi 3 (regenerasi NAD⁺ dari NADH). Pelepasan CO₂ hanya terjadi pada fermentasi alkohol (opsi 4 salah), dan keduanya hanya menghasilkan 2 ATP bersih (opsi 5 salah)."
+        answer: [0, 1, 2, 4],
+        bahas: `• Anode Zn, Katode Cu, <i>E</i>°<sub>sel</sub> = +1,10 V.<br/>• Untuk 0,2 mol e⁻: mol Zn teroksidasi = 0,2 / 2 = 0,1 mol (massa berkurang 0,1 × 65 = 6,5 g); mol Cu tereduksi = 0,1 mol (massa bertambah 0,1 × 63,5 = 6,35 g).<br/>• Jembatan garam menghantarkan ION, bukan elektron (Opsi 4 Salah).`
       },
       {
-        no: 28, type: "PGK_CHECK", cog: "C4 • L3", topic: "Aliran Elektron Siklik Fotosintesis",
-        narasi: "Pada reaksi terang fotosintesis, selain aliran elektron nonsiklik, tumbuhan juga dapat menjalankan lintasan <b>aliran elektron siklik</b> seperti ditunjukkan pada diagram berikut:" + SVG_BIO_Q28,
-        question: "Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai karakteristik aliran elektron siklik tersebut! (Pilih 3 jawaban yang benar)",
+        no: 28, type: "PGK_CHECK", cog: "C4 (Lv.3)", topic: "Analisis Sel Volta (Al & Ni)",
+        narasi: `Diketahui data potensial reduksi standar dua logam yang dirangkai menjadi sel Volta:<br/>• Al<sup>3+</sup>(<i>aq</i>) + 3e<sup>−</sup> → Al(<i>s</i>) &nbsp;&nbsp; <i>E</i>° = −1,66 V<br/>• Ni<sup>2+</sup>(<i>aq</i>) + 2e<sup>−</sup> → Ni(<i>s</i>) &nbsp;&nbsp; <i>E</i>° = −0,25 V`,
+        question: "Pilihlah pernyataan-pernyataan yang BENAR mengenai sel Volta Al dan Ni tersebut! (Pilih lebih dari satu)",
         options: [
-          "Aliran elektron siklik hanya melibatkan Fotosistem I (P700), di mana elektron yang tereksitasi akan kembali lagi ke pusat reaksi P700.",
-          "Perpindahan elektron melalui kompleks sitokrom memompa ion H⁺ untuk menyintesis energi kimia berupa ATP saja.",
-          "Pada aliran elektron siklik tidak terjadi fotolisis air sehingga tidak menghasilkan gas oksigen (O₂) maupun NADPH.",
-          "Aliran elektron siklik melibatkan kerja Fotosistem II (P680) dan menghasilkan NADPH serta gas O₂ dalam jumlah besar.",
-          "Aliran elektron siklik terjadi di dalam stroma untuk memfiksasi CO₂ secara langsung tanpa cahaya."
+          "Logam Al berperan sebagai anode dan logam Ni berperan sebagai katode.",
+          "Elektron mengalir melalui rangkaian luar dari elektrode Al menuju elektrode Ni.",
+          "Potensial sel standar (<i>E</i>°<sub>sel</sub>) yang dihasilkan adalah +1,41 V.",
+          "Selama sel bekerja, massa elektrode Al bertambah sedangkan massa elektrode Ni berkurang.",
+          "Jika 0,2 mol logam Al habis teroksidasi, maka pada katode akan terbentuk 0,3 mol endapan logam Ni."
         ],
-        answer: [0, 1, 2],
-        bahas: "Fotofosforilasi siklik hanya menggunakan Fotosistem I (P700) (opsi 1), menghasilkan ATP saja lewat kemiosmosis kompleks sitokrom (opsi 2), dan tidak melakukan fotolisis air sehingga tidak membebaskan O₂ maupun menghasilkan NADPH (opsi 3)."
+        answer: [0, 1, 2, 4],
+        bahas: `• Reaksi sel setara: 2Al + 3Ni<sup>2+</sup> → 2Al<sup>3+</sup> + 3Ni.<br/>• <i>E</i>°<sub>sel</sub> = −0,25 − (−1,66) = +1,41 V.<br/>• Massa Al berkurang (teroksidasi) dan massa Ni bertambah (tereduksi) → Opsi 4 Salah.<br/>• Rasio Al : Ni = 2 : 3 → dari 0,2 mol Al terbentuk 0,3 mol Ni (Opsi 5 Benar).`
       },
       {
-        no: 29, type: "PGK_CHECK", cog: "C4 • L3", topic: "Hubungan DNA, RNA, dan Protein",
-        narasi: "Aliran informasi genetik di dalam sel menghubungkan DNA, berbagai jenis RNA, dan sintesis protein fungsional.",
-        question: "Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai hubungan DNA, RNA, dan protein dalam sintesis protein! (Pilih 3 jawaban yang benar)",
+        no: 29, type: "PGK_CHECK", cog: "C4 (Lv.3)", topic: "Perhitungan Fraksi Mol, Tekanan Uap & Mr",
+        narasi: `Sebanyak 15 gram zat nonelektrolit dilarutkan ke dalam 180 gram air (<i>M<sub>r</sub></i> H<sub>2</sub>O = 18). Pada suhu tertentu, tekanan uap jenuh air murni adalah 25,5 mmHg dan tekanan uap jenuh larutan terukur sebesar 25,0 mmHg.`,
+        question: "Pilihlah pernyataan-pernyataan yang BENAR berdasarkan data percobaan tersebut! (Pilih lebih dari satu)",
         options: [
-          "Urutan basa nitrogen pada rantai DNA menyimpan kode genetik yang menentukan urutan asam amino penyusun protein.",
-          "Molekul mRNA berfungsi membawa salinan kode genetik (kodon) dari DNA di dalam nukleus menuju ribosom di sitoplasma.",
-          "Molekul tRNA dan rRNA (ribosom) berperan menerjemahkan kodon mRNA dengan merangkai asam amino spesifik melalui ikatan peptida membentuk polipeptida/protein.",
-          "Protein yang sudah terbentuk di ribosom akan ditranskripsi kembali menjadi untai DNA baru untuk menggantikan kromosom induk.",
-          "Urutan basa nitrogen pada mRNA tidak memiliki hubungan sama sekali dengan jenis asam amino yang dirangkai pada protein."
+          "Jumlah mol pelarut air adalah 10 mol.",
+          "Penurunan tekanan uap larutan (Δ<i>P</i>) adalah 0,5 mmHg.",
+          `Fraksi mol zat terlarut (<i>X<sub>t</sub></i>) adalah ${frac('1', '51')}.`,
+          "Jumlah mol zat terlarut adalah 0,5 mol.",
+          "Massa molekul relatif (<i>M<sub>r</sub></i>) zat terlarut tersebut adalah 75."
         ],
-        answer: [0, 1, 2],
-        bahas: "Hubungan fungsional dalam Dogma Sentral Biologi: DNA menyimpan instruksi genetik (opsi 1), mRNA menyalin dan membawa pesan kodon ke ribosom (opsi 2), serta tRNA dan ribosom (rRNA) menerjemahkan kodon menjadi rangkaian asam amino penyusun protein (opsi 3)."
+        answer: [0, 1, 2, 4],
+        bahas: `• <i>n<sub>p</sub></i> = 180 / 18 = 10 mol.<br/>• Δ<i>P</i> = 25,5 − 25,0 = 0,5 mmHg.<br/>• <i>X<sub>t</sub></i> = 0,5 / 25,5 = 1/51.<br/>• ${frac('<i>n<sub>t</sub></i>', '<i>n<sub>t</sub></i> + 10')} = ${frac('1', '51')} → 51<i>n<sub>t</sub></i> = <i>n<sub>t</sub></i> + 10 → 50<i>n<sub>t</sub></i> = 10 → <i>n<sub>t</sub></i> = <b>0,2 mol</b> (Opsi 4 Salah).<br/>• <i>M<sub>r</sub></i> = 15 / 0,2 = <b>75</b>.`
       },
       {
-        no: 30, type: "PGK_CHECK", cog: "C4 • L3", topic: "Persilangan Uji Tanaman Jagung (TtUu × ttuu)",
-        narasi: "Dilakukan persilangan antara tanaman jagung berbatang tinggi berbiji ungu heterozigot ganda (<b>TtUu</b>) dengan tanaman jagung berbatang pendek berbiji putih homozigot resesif (<b>ttuu</b>). Diketahui gen <b>T</b> (tinggi) dominan penuh atas <b>t</b> (pendek), dan gen <b>U</b> (biji ungu) dominan penuh atas <b>u</b> (biji putih).",
-        question: "Pilihlah seluruh pernyataan yang <b>BENAR</b> mengenai macam gamet dan peluang fenotipe keturunan dari persilangan tersebut! (Pilih 3 jawaban yang benar)",
+        no: 30, type: "PGK_CHECK", cog: "C5 (Lv.3)", topic: "Diagram Komposisi Larutan Alami & Sifat Koligatif",
+        narasi: `Perhatikan diagram komposisi suatu sampel larutan garam alami berikut:` + SVG_DIAGRAM_LARUTAN,
+        question: "Berdasarkan data pada diagram di atas, evaluasilah dan pilih pernyataan-pernyataan yang BENAR! (Pilih lebih dari satu)",
         options: [
-          "Induk heterozigot TtUu membentuk 4 macam gamet sama banyak yaitu TU, Tu, tU, dan tu, sedangkan induk ttuu hanya membentuk 1 macam gamet yaitu tu.",
-          "Peluang munculnya keturunan tanaman jagung berbatang tinggi berbiji ungu (TtUu) adalah 25% (1/4).",
-          "Rasio fenotipe keturunannya adalah 1 : 1 : 1 : 1 (masing-masing 25% tinggi-ungu, tinggi-putih, pendek-ungu, dan pendek-putih).",
-          "Peluang munculnya keturunan tanaman berbatang pendek berbiji putih (ttuu) adalah 50%.",
-          "Persilangan tersebut menghasilkan rasio fenotipe 9 : 3 : 3 : 1 karena kedua induk sama-sama heterozigot."
+          `Dengan memperhitungkan ionisasi sempurna, fraksi mol partikel zat terlarut (<i>X<sub>t</sub></i>) adalah ${frac('1', '51')}.`,
+          "Tekanan uap jenuh larutan alami tersebut lebih rendah daripada tekanan uap jenuh air murni pada suhu yang sama.",
+          "Titik didih larutan alami tersebut lebih tinggi daripada titik didih air murni (> 100°C pada 1 atm).",
+          "Jumlah partikel ion terlarut total di dalam larutan tersebut adalah 3,01 × 10<sup>23</sup> partikel.",
+          "Jumlah total partikel ion terlarut adalah 6,02 × 10<sup>23</sup> partikel (1,0 mol ion) dengan konsentrasi ion Na⁺ sekitar 0,56 molal."
         ],
-        answer: [0, 1, 2],
-        bahas: `Persilangan uji (<i>testcross</i>) <b>TtUu &times; ttuu</b>:<br/>• Gamet TtUu: <b>TU, Tu, tU, tu</b> (4 macam); Gamet ttuu: <b>tu</b> (1 macam) (<b>Opsi 1 benar</b>).<br/>• Keturunan: 1 TtUu (tinggi-ungu 25%), 1 Ttuu (tinggi-putih 25%), 1 ttUu (pendek-ungu 25%), 1 ttuu (pendek-putih 25%) (<b>Opsi 2 dan 3 benar</b>).`
+        answer: [0, 1, 2, 4],
+        bahas: `• <i>n</i><sub>total ion</sub> = 0,5 + 0,5 = 1,0 mol ion.<br/>• <i>X<sub>t</sub></i> = ${frac('1,0', '50 + 1,0')} = ${frac('1', '51')} (Opsi 1 Benar).<br/>• Karena ada zat terlarut, <i>P</i> < <i>P</i>° dan <i>T<sub>b</sub></i> > 100°C (Opsi 2 &amp; 3 Benar).<br/>• Jumlah partikel ion = 1,0 × 6,02 × 10<sup>23</sup> = 6,02 × 10<sup>23</sup> partikel; molalitas Na⁺ = 0,5 / 0,9 ≈ 0,56 m (Opsi 5 Benar, Opsi 4 Salah).`
       }
     ];
 
@@ -3438,22 +3285,22 @@
         iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>`
       },
       {
-        id: "b_arab",
-        sourceFile: "sas b.arab.html",
-        name: formatSubjectName("sas b.arab.html"),
-        subtitle: "Kelas XII • Peradaban Islam, Ilmuwan Muslim, Nahwu & Sharaf",
-        formats: "PG, Benar/Salah, Checklist",
-        questions: B_ARAB_QUESTIONS,
-        iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+        id: "pkn",
+        sourceFile: "sas pkn.html",
+        name: formatSubjectName("sas pkn.html"),
+        subtitle: "Kelas XII / Fase F • Gotong Royong, Lembaga Negara, Nilai Kodrati, Demokrasi & Hak Warga Negara",
+        formats: "PG, Benar/Salah, PG Kompleks",
+        questions: PKN_QUESTIONS,
+        iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
       },
       {
-        id: "biologi",
-        sourceFile: "biologi.html",
-        name: formatSubjectName("biologi.html"),
-        subtitle: "Kelas XII • Enzim, Metabolisme, Substansi Genetika, Sintesis Protein & Hereditas",
+        id: "kimia",
+        sourceFile: "sas kimia.html",
+        name: formatSubjectName("sas kimia.html"),
+        subtitle: "Kelas XII / Fase F • Sifat Koligatif Larutan, Reaksi Redoks, Sel Volta & Elektrolisis",
         formats: "PG, Benar/Salah, PG Kompleks",
-        questions: BIOLOGI_QUESTIONS,
-        iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>`
+        questions: KIMIA_QUESTIONS,
+        iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4.5 9A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 14h9"/></svg>`
       }
     ];
 
